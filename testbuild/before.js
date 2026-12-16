@@ -5607,8 +5607,8 @@
   const LABEL = 'before';
   const P = ['color','background-color','background-image','border-top-color','border-right-color','border-bottom-color','border-left-color','outline-color','box-shadow','text-shadow','fill','stroke','caret-color','text-decoration-color','-webkit-text-fill-color','backdrop-filter','filter'];
   const sleep = (ms) => new Promise(r => setTimeout(r, ms));
-  const app = () => document.querySelector('spotifyx-browser-app');
   const deep = (root, sel) => { for (const el of root.querySelectorAll('*')) { if (el.matches(sel)) return el; if (el.shadowRoot) { const r = deep(el.shadowRoot, sel); if (r) return r; } } return null; };
+  let _app = null; const app = () => (_app && _app.isConnected) ? _app : (_app = document.querySelector('spotifyx-browser-app') || deep(document, 'spotifyx-browser-app'));
   const acc = {};
   const snap = () => {
     const read = (el, pseudo, comp, key) => { const cs = getComputedStyle(el, pseudo); if (pseudo && pseudo !== '::placeholder' && cs.content === 'none') return; const v = P.map(p => cs.getPropertyValue(p)).join('|').replace(/url\([^)]*\)/g, 'url()'); ((acc[comp] ||= {})[key] ||= new Set()).add(v); };
