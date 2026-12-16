@@ -166,7 +166,7 @@ const DEFAULTS_SNAPSHOT = {
     queue: { open_on_desktop: false, miniplayer: { enabled: true, shuffle: true, previous: true, next: true, like: true, volume: true, device: true } },
     sonos: { enabled: false, launch_mode: 'local', prefer_sonos: false, debug: false, device_map: [] },
     storage: { sensor: 'sensor.spotify_browser_data', event: 'spotify_browser_store_data', script: null },
-    card: { title: 'Spotify Browser', label: 'launch', icon: 'mdi:spotify', color: '#1DB954' },
+    card: { title: 'Spotify Browser', label: 'launch', icon: 'mdi:spotify', color: '#1DB954', mode: 'popup', height: null },
     integrations: { lastfm: { api_key: null } },
 };
 

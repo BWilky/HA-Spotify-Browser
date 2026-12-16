@@ -215,6 +215,30 @@ export const shellStyles = css`
         }
     }
 
+    /* ================= INLINE (inside a dashboard card) =================
+       The host fills the card's slot and, through contain: layout, is the box
+       every position: fixed layer inside is placed against; paint clips them
+       to it and keeps the app's z-indexes below Home Assistant's dialogs.
+       Wide layout only (the card shows its launch tile on narrow screens). */
+    :host([inline]) {
+        position: relative;
+        width: 100%; height: 100%;
+        z-index: 0;
+        contain: layout paint;
+        border-radius: inherit;
+    }
+    .browser-wrapper.inline {
+        position: absolute;
+        top: 0; left: 0;
+        width: 100%; height: 100%;
+        max-width: none; max-height: none;
+        transform: none;
+        opacity: 1; pointer-events: auto;
+        border-radius: 0;
+        box-shadow: none;
+        transition: none;
+    }
+
     /* --- Page & Transitions --- */
 
     .page-container { position: relative; flex: 1; overflow: hidden; background: var(--spf-bg); box-sizing: border-box; }

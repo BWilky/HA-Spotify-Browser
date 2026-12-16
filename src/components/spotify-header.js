@@ -15,6 +15,7 @@ class SpotifyHeader extends LitElement {
             transparent: { type: Boolean },
             scrollAlpha: { type: Number },
             searchQuery: { type: String },
+            closable: { type: Boolean }, // false inside an inline card: no close button
             minimal: { type: Boolean }, // Mobile: strip chrome to back + title (the whole header drags the panel closed)
             avatarVisible: { type: Boolean, reflect: true }, // Account avatar (home only)
             avatarUrl: { type: String },
@@ -37,6 +38,7 @@ class SpotifyHeader extends LitElement {
         this.transparent = false;
         this.searchQuery = '';
         this.minimal = false;
+        this.closable = true;
         this.avatarVisible = false;
         this.avatarUrl = '';
         this.avatarSwitchable = false;
@@ -187,6 +189,7 @@ class SpotifyHeader extends LitElement {
                     >
                         ${menuIcon}
                     </button>
+                    ${this.closable ? html`
                     <button 
                         class="nav-btn" 
                         id="close-btn"
@@ -194,6 +197,7 @@ class SpotifyHeader extends LitElement {
                     >
                         <svg width="24" height="24" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
                     </button>
+                    ` : ''}
                     
                     <div class="dropdown-menu ${this.menuVisible ? 'visible' : ''}" id="dropdown-menu">
                         <div class="menu-item" @click=${() => this.dispatchEvent(new CustomEvent('menu-item-click', { detail: 'menu-library' }))}>Your Library</div>

@@ -19,6 +19,14 @@ import './spotify-browser-app.js';
  *     icon: mdi:spotify        # default
  *     color: green             # icon color: theme token or hex (default #1DB954)
  *
+ * Inline mode (`card: { mode: inline }`) shows the browser itself inside the
+ * card instead of the tile, on wide screens only (tablets and desktops, the
+ * app's 769px breakpoint); below that the card is the launch tile as usual.
+ * The one app element is moved into the card while it is on the page (see
+ * SpotifyExtension._syncInline and the app's setInline). `card.height` sets
+ * the card's height (any CSS length; default: the screen below Home
+ * Assistant's header).
+ *
  * The card also feeds the extension (both only while it is on the page):
  *   - hass: Lovelace sets `hass` on every card each time Home Assistant's
  *     state changes (the custom-card contract), and the card passes it on, so
@@ -34,6 +42,11 @@ const CARD_DEFAULTS = { title: 'Spotify Browser', label: 'launch', icon: 'mdi:sp
 // the view — the README's recommended setup). Kept at the old 200 ms so the
 // app reacts as quickly as before; each tick is one querySelector and an
 // identity compare.
+const INLINE_MIN_WIDTH_QUERY = '(min-width: 769px)';
+// Fills a panel view under Home Assistant's header. Other layouts set
+// `card.height` (e.g. `100%` in a sections view, where the grid gives the height).
+const INLINE_DEFAULT_HEIGHT = 'calc(100dvh - var(--header-height, 56px) - env(safe-area-inset-top, 0px))';
+
 const FALLBACK_HASS_POLL_MS = 200;
 // While a card IS passing hass on, a slow safety-net poll still runs: if some
 // Home Assistant version kept a card connected without updating its hass
@@ -68,6 +81,9 @@ class SpotifyBrowserCard extends HTMLElement {
             icon: card.icon || CARD_DEFAULTS.icon,
             color: resolveCardColor(card.color),
         };
+        this._inlineMode = String(card.mode || '').toLowerCase() === 'inline';
+        this._inlineHeight = card.height != null && card.height !== '' ? String(card.height) : INLINE_DEFAULT_HEIGHT;
+        this._watchWidth();
         if (this.isConnected) this._render();
         extension?.cardConfigured();
     }
@@ -83,15 +99,81 @@ class SpotifyBrowserCard extends HTMLElement {
 
     get hass() { return this._hass; }
 
-    getCardSize() { return 1; }
+    getCardSize() { return this._showsInline() ? 10 : 1; }
 
-    getGridOptions() { return { rows: 1, columns: 6, min_rows: 1, min_columns: 3 }; }
+    getGridOptions() {
+        return this._showsInline()
+            ? { rows: 8, columns: 'full', min_rows: 6, min_columns: 9 }
+            : { rows: 1, columns: 6, min_rows: 1, min_columns: 3 };
+    }
 
-    connectedCallback() { this._render(); }
+    connectedCallback() {
+        this._watchWidth();
+        this._render();
+    }
 
-    disconnectedCallback() { extension?.cardDisconnected(this); }
+    /** Inline cards only: wide <-> narrow (rotation, window resize) swaps browser and tile. */
+    _watchWidth() {
+        if (!this._inlineMode || !this.isConnected) return;
+        if (!this._wideQuery) {
+            this._wideQuery = window.matchMedia(INLINE_MIN_WIDTH_QUERY);
+            this._onWideChange = () => { if (this.isConnected) this._render(); };
+        }
+        this._wideQuery.addEventListener('change', this._onWideChange);
+    }
+
+    disconnectedCallback() {
+        this._wideQuery?.removeEventListener('change', this._onWideChange);
+        extension?.cardDisconnected(this);
+        extension?.inlineCardGone(this);
+    }
+
+    /** Inline mode is asked for and the screen is wide enough for it. */
+    _showsInline() {
+        return !!this._inlineMode && window.matchMedia(INLINE_MIN_WIDTH_QUERY).matches;
+    }
+
+    /** The element the app lives in while this card shows it inline (else null). */
+    get inlineSlot() {
+        return this._showsInline() ? this.shadowRoot.querySelector('.inline-slot') : null;
+    }
 
     _render() {
+        if (this._showsInline()) this._renderInline();
+        else {
+            extension?.inlineCardGone(this);
+            this._renderTile();
+        }
+    }
+
+    _renderInline() {
+        // Built once: the app may be inside the slot, and rebuilding the
+        // card's content would throw it out.
+        let card = this.shadowRoot.querySelector('ha-card.inline');
+        if (!card) {
+            this.shadowRoot.innerHTML = `
+                <style>
+                    :host { display: block; }
+                    ha-card.inline {
+                        overflow: hidden;
+                        background: #121212;
+                        border: none;
+                    }
+                    .inline-slot { width: 100%; height: 100%; border-radius: inherit; }
+                </style>
+                <ha-card class="inline"><div class="inline-slot"></div></ha-card>
+            `;
+            card = this.shadowRoot.querySelector('ha-card.inline');
+        }
+        // A percentage height needs the host to have one (sections view).
+        this.style.height = /%\s*$/.test(this._inlineHeight) ? '100%' : '';
+        card.style.height = INLINE_DEFAULT_HEIGHT;
+        card.style.height = this._inlineHeight; // ignored if not a valid CSS height
+        extension?.inlineCardReady(this);
+    }
+
+    _renderTile() {
+        if (this._inlineMode) this.style.height = ''; // undo _renderInline's
         const { title, label, icon, color } = this._card || CARD_DEFAULTS;
         this.shadowRoot.innerHTML = `
             <style>
@@ -213,6 +295,12 @@ class SpotifyExtension {
         this._forwardingCards = new Set();
         this._pollTimer = null;
 
+        // Connected cards showing the app inline, and the one that has it
+        // (the first; another takes over when that one leaves the page).
+        this._inlineCards = new Set();
+        this._inlineOwner = null;
+        this._appInline = false; // the app was last told to be inline
+
         // True once init() has looked for a config. From then on, a card that
         // appears while there is still no app makes the extension look again.
         this._searched = false;
@@ -272,6 +360,9 @@ class SpotifyExtension {
 
             this.initialized = true;
 
+            // An inline card that was on the page before the app existed.
+            this._syncInline();
+
             // Initial hash check in case the page loaded with the hash already set
             this._checkHash();
 
@@ -305,6 +396,36 @@ class SpotifyExtension {
     /** A card left the page: if it was the last one passing hass on, poll again. */
     cardDisconnected(card) {
         if (this._forwardingCards.delete(card)) this._updatePoll();
+    }
+
+    /** A connected card is showing its inline slot. */
+    inlineCardReady(card) {
+        this._inlineCards.add(card);
+        this._syncInline();
+    }
+
+    /**
+     * A card stopped showing the app inline (left the page, or went back to
+     * the tile on a narrow screen). Settled a microtask later: Lovelace moves
+     * cards by removing and re-adding them in one go, and such a card is back
+     * (inlineCardReady) before this runs.
+     */
+    inlineCardGone(card) {
+        if (!this._inlineCards.delete(card)) return;
+        queueMicrotask(() => this._syncInline());
+    }
+
+    /** Put the app in the inline card that has it (or the next one), or back on the page as the popup. */
+    _syncInline() {
+        if (!this.app) return;
+        const usable = (c) => c && this._inlineCards.has(c) && c.isConnected && c.inlineSlot;
+        if (!usable(this._inlineOwner)) {
+            this._inlineOwner = [...this._inlineCards].find(usable) || null;
+        }
+        // Nothing to do for a page that never had an inline card.
+        if (!this._inlineOwner && !this._appInline) return;
+        this._appInline = !!this._inlineOwner;
+        this.app.setInline(this._inlineOwner ? this._inlineOwner.inlineSlot : null);
     }
 
     /**

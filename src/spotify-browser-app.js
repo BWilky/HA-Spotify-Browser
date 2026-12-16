@@ -47,6 +47,7 @@ class SpotifyBrowserApp extends LitElement {
             config: { type: Object },
             api: { type: Object },
             _isOpen: { type: Boolean },
+            _inline: { type: Boolean, state: true }, // shown inside a dashboard card (see setInline)
             _entered: { type: Boolean, state: true }, // drives the `open` class for enter transitions
             _currentPageId: { type: String },
             _currentPageData: { type: Object },
@@ -90,6 +91,10 @@ class SpotifyBrowserApp extends LitElement {
         this.router = null;
 
         this._isOpen = false;
+        this._inline = false;
+        this._inlineToken = 0;      // latest setInline() call; an older one that was waiting gives up
+        this._needsRemount = false; // disconnected while open: children must be rebuilt (see setInline)
+        this._keepPage = false;     // the next open keeps the current page (inline rebuild)
         this._entered = false;
         this.hass = null;
         this.config = {};
@@ -136,7 +141,7 @@ class SpotifyBrowserApp extends LitElement {
         // 140px and the panel slides the rest of the way and closes;
         // otherwise it springs back.
         this._panelDrag = new DragDismissController(this, {
-            canStart: () => !this._isDesktop,
+            canStart: () => !this._isDesktop && !this._inline,
             getPanel: () => this.shadowRoot.querySelector('.browser-wrapper'),
             getBackdrop: () => this.shadowRoot.querySelector('.backdrop'),
             threshold: 140,
@@ -284,6 +289,63 @@ class SpotifyBrowserApp extends LitElement {
 
 
 
+        this._bindGlobalListeners();
+
+        this.router.addEventListener('route-changed', (e) => {
+            const { pageId, data, isHeroPage, direction } = e.detail;
+
+            // Update Header State based on Page Type
+            // Instead of blind reset, check if the page is already cached and can report state
+            this._setHeaderScroll(isHeroPage ? 0 : 1, '', 0);
+
+            // Attempt to restore header state if we are navigating back to a cached view
+            if (this.router && this.router.pageCache.has(pageId)) {
+                const cachedPage = this.router.pageCache.get(pageId);
+                // Allow a microtask for the view to be re-attached/visible effectively
+                setTimeout(() => {
+                    if (typeof cachedPage.updateHeaderState === 'function') {
+                        cachedPage.updateHeaderState();
+                    }
+                }, 0);
+            }
+
+            // Close search if navigating away
+            if (pageId !== 'search') {
+                this._searchVisible = false;
+            }
+
+            this._currentPageId = pageId;
+            this._currentPageData = data;
+            // The header steps aside only for the page that is being edited:
+            // leaving it brings the header back, returning hides it again.
+            this._syncEditSessionOnScreen();
+            this.requestUpdate();
+        });
+
+        // A playlist edit session started or ended on some page (forwarded by Router).
+        this.router.addEventListener('edit-session-changed', () => this._syncEditSessionOnScreen());
+
+        // Listen for scroll updates from context views (forwarded by Router)
+        this.router.addEventListener('header-scroll', (e) => {
+            const { alpha, title, textAlpha } = e.detail;
+            if (alpha === this._headerAlpha && title === this._headerTitle
+                && textAlpha === this._headerTitleOpacity) return;
+            // This fires per scroll frame on hero pages, and only the header
+            // reads these values — no root render for it.
+            this._setHeaderScroll(alpha, title, textAlpha);
+        });
+
+        // Initialize API if ready
+        this._initApi();
+    }
+
+    /**
+     * The listeners on window, document, the media query and the host itself.
+     * disconnectedCallback removes them all, so they are bound again each time
+     * the element is connected: the app is moved between document.body and a
+     * dashboard card when inline mode starts or ends (see setInline).
+     */
+    _bindGlobalListeners() {
         // Desktop Media Query Listener (stored on `this` for disconnect cleanup)
         this._mediaQuery = window.matchMedia('(min-width: 769px)');
         this._onMediaQueryChange = (e) => {
@@ -350,7 +412,7 @@ class SpotifyBrowserApp extends LitElement {
         // backdrop), the browser would scroll the dashboard behind it.
         // Ctrl+wheel is the browser's zoom, left alone.
         this._onWheelGuard = (e) => {
-            if (!this._isOpen || e.ctrlKey || e.defaultPrevented) return;
+            if (!this._isOpen || this._inline || e.ctrlKey || e.defaultPrevented) return;
             if (!wheelScrollsInside(e, this)) e.preventDefault();
         };
         this.addEventListener('wheel', this._onWheelGuard, { passive: false });
@@ -367,63 +429,25 @@ class SpotifyBrowserApp extends LitElement {
             this._touchStart = t ? { x: t.clientX, y: t.clientY } : null;
         };
         this._onTouchMoveGuard = (e) => {
-            if (!this._isOpen || !this._touchStart || e.touches.length !== 1) return;
+            if (!this._isOpen || this._inline || !this._touchStart || e.touches.length !== 1) return;
             if (!e.cancelable || e.defaultPrevented) return;
             if (!touchScrollsInside(e, this._touchStart, this)) e.preventDefault();
         };
         this.addEventListener('touchstart', this._onTouchStartGuard, { passive: true });
         this.addEventListener('touchmove', this._onTouchMoveGuard, { passive: false });
+    }
 
-        this.router.addEventListener('route-changed', (e) => {
-            const { pageId, data, isHeroPage, direction } = e.detail;
-
-            // Update Header State based on Page Type
-            // Instead of blind reset, check if the page is already cached and can report state
-            this._setHeaderScroll(isHeroPage ? 0 : 1, '', 0);
-
-            // Attempt to restore header state if we are navigating back to a cached view
-            if (this.router && this.router.pageCache.has(pageId)) {
-                const cachedPage = this.router.pageCache.get(pageId);
-                // Allow a microtask for the view to be re-attached/visible effectively
-                setTimeout(() => {
-                    if (typeof cachedPage.updateHeaderState === 'function') {
-                        cachedPage.updateHeaderState();
-                    }
-                }, 0);
-            }
-
-            // Close search if navigating away
-            if (pageId !== 'search') {
-                this._searchVisible = false;
-            }
-
-            this._currentPageId = pageId;
-            this._currentPageData = data;
-            // The header steps aside only for the page that is being edited:
-            // leaving it brings the header back, returning hides it again.
-            this._syncEditSessionOnScreen();
-            this.requestUpdate();
-        });
-
-        // A playlist edit session started or ended on some page (forwarded by Router).
-        this.router.addEventListener('edit-session-changed', () => this._syncEditSessionOnScreen());
-
-        // Listen for scroll updates from context views (forwarded by Router)
-        this.router.addEventListener('header-scroll', (e) => {
-            const { alpha, title, textAlpha } = e.detail;
-            if (alpha === this._headerAlpha && title === this._headerTitle
-                && textAlpha === this._headerTitleOpacity) return;
-            // This fires per scroll frame on hero pages, and only the header
-            // reads these values — no root render for it.
-            this._setHeaderScroll(alpha, title, textAlpha);
-        });
-
-        // Initialize API if ready
-        this._initApi();
+    connectedCallback() {
+        super.connectedCallback();
+        // The first connection binds from firstUpdated (it needs the router).
+        if (this.hasUpdated) this._bindGlobalListeners();
     }
 
     disconnectedCallback() {
         super.disconnectedCallback();
+        // The elements inside were disconnected too, and not all of them bind
+        // their listeners again on reconnect: setInline rebuilds them.
+        if (this._isOpen) this._needsRemount = true;
         this._stopAwaitingTrack();
         if (this._onOrientation) window.removeEventListener('orientationchange', this._onOrientation);
         if (this._onViewportResize) {
@@ -501,7 +525,9 @@ class SpotifyBrowserApp extends LitElement {
      * field stays visible and the keyboard simply covers the lower edge.
      */
     _updateAppHeight() {
-        if (!this._isOpen) return;
+        // Inline, the card gives the height and the page keeps its own
+        // keyboard behaviour.
+        if (!this._isOpen || this._inline) return;
         const full = this._fullVH || Math.round(window.innerHeight);
         const wrapper = this.shadowRoot?.querySelector('.browser-wrapper');
 
@@ -559,13 +585,14 @@ class SpotifyBrowserApp extends LitElement {
             if (this._isOpen) {
                 // Make the on-screen keyboard overlay the page instead of
                 // resizing the viewport (which shrinks our floating window).
-                this._applyKeyboardOverlayViewport();
+                // (Not inline: the app is part of the dashboard page there.)
+                if (!this._inline) this._applyKeyboardOverlayViewport();
 
                 // Lock the panel height to the full viewport BEFORE any keyboard
                 // appears, so focusing the search field lets the on-screen
                 // keyboard overlay the panel instead of resizing it. (Fallback
                 // for browsers without interactive-widget support.)
-                this._captureAppHeight();
+                if (!this._inline) this._captureAppHeight();
 
                 // Enter transition: the wrapper is mounted in its closed state
                 // (translateY(100%)), then `open` is added on the next frame so
@@ -588,6 +615,10 @@ class SpotifyBrowserApp extends LitElement {
                 // ({ enabled, timeout } — timeout keeps the last page for N seconds)
                 const hoe = this.config.browser.home_on_exit;
                 let shouldReset = hoe.enabled !== false;
+                // An inline rebuild (the card was moved on the page) is not a
+                // new visit: stay on the page that was showing.
+                if (this._keepPage) shouldReset = false;
+                this._keepPage = false;
 
                 if (shouldReset && hoe.timeout > 0 && this._lastCloseTime) {
                     const secondsSinceClose = (Date.now() - this._lastCloseTime) / 1000;
@@ -649,6 +680,40 @@ class SpotifyBrowserApp extends LitElement {
                 }, 30000); // 30 seconds
             }
         }
+    }
+
+    /**
+     * Show the app inside a dashboard card (`slot` is the element in the card
+     * to live in), or go back to being the popup (`slot` null: moved to
+     * document.body, closed).
+     *
+     * Inline, the app is always open, fills the slot, and cannot be closed
+     * (no backdrop, close button, drag or idle close). The host's
+     * `contain: layout` makes it the box every `position: fixed` layer inside
+     * (sheets, pickers, menus) is placed against, so they stay in the card.
+     *
+     * The move is always made closed, and the app is closed and reopened when
+     * it was disconnected while open: closed, the root renders nothing, so
+     * every element inside is built new in its new place.
+     * @param {Element|null} slot
+     */
+    async setInline(slot) {
+        const target = slot || document.body;
+        const inline = !!slot;
+        if (target === this.parentNode && inline === this._inline && !this._needsRemount) return;
+        const token = ++this._inlineToken;
+        if (!inline) this._keepPage = false;
+        if (this._isOpen) {
+            this._keepPage = inline && this._inline;
+            this._isOpen = false;
+            await this.updateComplete;
+            if (token !== this._inlineToken) return;
+        }
+        this._needsRemount = false;
+        if (this.parentNode !== target) target.appendChild(this);
+        this._inline = inline;
+        this.toggleAttribute('inline', inline);
+        if (inline) this._isOpen = true;
     }
 
     open(opts = {}) {
@@ -749,7 +814,7 @@ class SpotifyBrowserApp extends LitElement {
 
         // Dynamic Desktop Styles
         let desktopWrapperStyle = '';
-        if (this._isDesktop) {
+        if (this._isDesktop && !this._inline) {
             const ds = this.config.appearance.desktop;
             if (ds.fullscreen || ds.mode === 'fullscreen') {
                 const mt = ds.margin_top || '0px';
@@ -796,8 +861,8 @@ class SpotifyBrowserApp extends LitElement {
             || (!this._isDesktop && (this._currentPageId === 'search' || this._currentPageId === 'library'));
 
         return html`
-            <div class="backdrop ${this._entered ? 'open' : ''}" @click=${() => this._animateClose()}></div>
-            <div class="browser-wrapper ${this._entered ? 'open' : ''} ${this._queueVisible ? 'queue-open' : ''} anim-${this.config.appearance.animations.browser_open} ${!this.config.appearance.animations.blur ? 'no-blur' : ''}"
+            ${this._inline ? '' : html`<div class="backdrop ${this._entered ? 'open' : ''}" @click=${() => this._animateClose()}></div>`}
+            <div class="browser-wrapper ${this._entered ? 'open' : ''} ${this._queueVisible ? 'queue-open' : ''} ${this._inline ? 'inline no-blur' : `anim-${this.config.appearance.animations.browser_open}`} ${!this._inline && !this.config.appearance.animations.blur ? 'no-blur' : ''}"
                 style="${desktopWrapperStyle}"
                 @show-toast=${this._handleShowToast}
                 @show-alert=${this._handleShowAlert}
@@ -811,6 +876,7 @@ class SpotifyBrowserApp extends LitElement {
                 ${pageOwnsTopBar ? '' : html`
                 <spotify-header
                     .minimal=${!this._isDesktop}
+                    .closable=${!this._inline}
                     @pointerdown=${!this._isDesktop ? this._panelDrag.start : null}
                     .backButtonVisible=${this.router && this.router.history.length > 0}
                     .searchVisible=${this._currentPageId === 'search' || this._searchVisible}
@@ -831,7 +897,7 @@ class SpotifyBrowserApp extends LitElement {
                     @search-keydown=${this._handleSearchKeydown}
                     @queue-click=${() => { this._queueVisible = !this._queueVisible; this._menuVisible = false; }}
                     @menu-click=${this._handleMenuClick}
-                    @close-click=${() => this._isOpen = false}
+                    @close-click=${() => { if (!this._inline) this._isOpen = false; }}
                     @collapse-click=${() => this._animateClose()}
                     @close-menu=${() => this._menuVisible = false}
                     @menu-item-click=${this._handleMenuItemClick}
@@ -1944,6 +2010,7 @@ class SpotifyBrowserApp extends LitElement {
 
     /* Slide the panel down then close (mobile iOS-panel dismiss). */
     _animateClose() {
+        if (this._inline) return; // an inline card has nothing to close to
         if (this._isDesktop) { this._isOpen = false; return; }
         const w = this.shadowRoot.querySelector('.browser-wrapper');
         const backdrop = this.shadowRoot.querySelector('.backdrop');
@@ -1957,7 +2024,7 @@ class SpotifyBrowserApp extends LitElement {
 
     /** Close the mobile sheet when the tab/app goes to background. */
     _handleAppBackgrounded() {
-        if (this._isDesktop || !this._isOpen) return;
+        if (this._isDesktop || this._inline || !this._isOpen) return;
         // Direct close, NOT _animateClose(): transitions/timers are throttled
         // while hidden, and the user shouldn't see a re-animated dismiss on
         // return anyway. updated()'s close branch dismisses all popups/sheets
@@ -1993,6 +2060,15 @@ class SpotifyBrowserApp extends LitElement {
         const ac = this.config?.browser?.auto_close;
         if (!this._isOpen || !ac?.enabled || !(ac.timeout > 0)) return false;
         if ((Date.now() - this._lastActivityTime) / 1000 < ac.timeout) return false;
+        if (this._inline) {
+            // Nothing to close inline: put the card back the way a new visit
+            // finds it (popups shut, home page per home_on_exit), once per
+            // idle spell.
+            this._lastActivityTime = Date.now();
+            this._closeAllPopups();
+            if (this.config.browser.home_on_exit.enabled !== false) this.router?.resetToHome();
+            return false;
+        }
         if (document.hidden) {
             this._isOpen = false;   // hidden: skip animation (timers throttled)
         } else {

@@ -82,6 +82,23 @@ card:
   color: green             # theme token (green/primary/…) or hex like "#1DB954"
 ```
 
+### Show the browser in the dashboard (tablets and desktops)
+
+Set `mode: inline` and the card shows the browser itself instead of a launch tile, so a view can be a Spotify page with Home Assistant's header and sidebar still there. It suits a panel view (one card filling the view):
+
+```yaml
+type: custom:spotify-browser-card
+entity: media_player.spotifyplus_yourname
+card:
+  mode: inline
+  height: 100%   # optional, see below
+```
+
+- **Wide screens only.** Inline needs a screen at least 769px wide (the browser's tablet/desktop layout). On a phone, or a small tablet held upright, the same card is the launch tile and opens the popup.
+- **Height.** By default the card is as tall as the screen below Home Assistant's header, which fills a panel view. In a sections view set `height: 100%` and size the card with the layout's grid rows; anywhere else give a CSS length such as `720px` or `calc(100vh - 120px)`.
+- **No closing.** There is no close button, backdrop or idle close inline. If `browser.auto_close` is set, an idle card goes back to the home page after that time instead.
+- **One at a time.** There is one browser per page: the first inline card showing has it, and while it does, the launch hashes and tiles on that view do nothing. On views without an inline card the popup works as usual.
+
 ## 3. Launch the browser
 
 Anything that navigates to a URL hash opens it:

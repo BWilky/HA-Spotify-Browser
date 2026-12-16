@@ -503,8 +503,10 @@ const SCHEMA = {
     // Consumed by the card element in index.js; registered here so the block is
     // documented and does not trip the unknown-option warning.
     card: {
-        defaults: { title: 'Spotify Browser', label: 'launch', icon: 'mdi:spotify', color: '#1DB954' },
-        fields: { title: str, label: str, icon: str, color: str },
+        // mode: 'popup' (launch tile) or 'inline' (the browser in the card,
+        // wide screens only); height: the inline card's CSS height.
+        defaults: { title: 'Spotify Browser', label: 'launch', icon: 'mdi:spotify', color: '#1DB954', mode: 'popup', height: null },
+        fields: { title: str, label: str, icon: str, color: str, mode: str, height: str },
     },
 
     integrations: {
