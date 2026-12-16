@@ -42,7 +42,7 @@ export class SpotifyConnectPanel extends LitElement {
         return [sheetStyles, deviceRowStyles, css`
             /* --- Active device card --- */
             .card {
-                background: #2a2a2a;
+                background: var(--spf-bg-input);
                 border-radius: 12px;
                 padding: 16px;
                 flex-shrink: 0;
@@ -56,7 +56,7 @@ export class SpotifyConnectPanel extends LitElement {
             .spk {
                 flex-shrink: 0;
                 width: 40px; height: 40px;
-                color: var(--spf-brand, #1ed760);
+                color: var(--spf-brand-text);
             }
             .spk svg { width: 100%; height: 100%; }
             /* A custom icon from devices.icons (deviceIconFor). */
@@ -66,7 +66,7 @@ export class SpotifyConnectPanel extends LitElement {
             .card-sub {
                 display: flex; align-items: center; gap: 8px;
                 margin-top: 6px;
-                color: var(--spf-brand, #1ed760);
+                color: var(--spf-brand-text);
                 font-size: var(--spf-text-base, 13.5px); font-weight: 700;
                 white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
             }
@@ -74,30 +74,30 @@ export class SpotifyConnectPanel extends LitElement {
             .card-sub span { overflow: hidden; text-overflow: ellipsis; }
 
             .vol-row { display: flex; align-items: center; gap: 12px; margin-top: 18px; }
-            .vol-row svg { width: 22px; height: 22px; fill: rgba(255,255,255,0.8); flex-shrink: 0; }
+            .vol-row svg { width: 22px; height: 22px; fill: rgba(var(--spf-ink-rgb), 0.8); flex-shrink: 0; }
             /* The -/+ icons are tap targets: one tap nudges the volume by volumeStep. */
             .vol-btn {
                 background: none; border: none; padding: 8px; margin: -8px; cursor: pointer;
                 display: flex; align-items: center; justify-content: center; border-radius: 50%;
                 color: inherit; -webkit-tap-highlight-color: transparent; flex-shrink: 0;
             }
-            .vol-btn:active { background: rgba(255,255,255,0.12); }
-            .vol-btn:active svg { fill: var(--spf-brand, #1ed760); }
+            .vol-btn:active { background: rgba(var(--spf-ink-rgb), 0.12); }
+            .vol-btn:active svg { fill: var(--spf-brand-text); }
             .vol-row.disabled .vol-btn { cursor: default; pointer-events: none; }
 
             input[type="range"] {
                 -webkit-appearance: none; appearance: none;
                 flex: 1; height: 6px; border-radius: 3px;
-                background: #4d4d4d; outline: none; margin: 0; cursor: pointer;
+                background: var(--spf-track-bg); outline: none; margin: 0; cursor: pointer;
             }
             input[type="range"]::-webkit-slider-thumb {
                 -webkit-appearance: none; appearance: none;
                 width: 16px; height: 16px; border-radius: 50%;
-                background: #fff; border: none; cursor: pointer;
+                background: var(--spf-thumb); border: none; cursor: pointer;
             }
             input[type="range"]::-moz-range-thumb {
                 width: 16px; height: 16px; border-radius: 50%;
-                background: #fff; border: none; cursor: pointer;
+                background: var(--spf-thumb); border: none; cursor: pointer;
             }
 
             .vol-row.disabled input[type="range"] { opacity: 0.4; cursor: default; }
@@ -106,7 +106,7 @@ export class SpotifyConnectPanel extends LitElement {
             .vol-hint {
                 margin-top: 8px;
                 font-size: var(--spf-text-sm, 12px);
-                color: var(--spf-text-sub, #b3b3b3);
+                color: var(--spf-text-sub);
                 text-align: center;
             }
 
@@ -120,9 +120,9 @@ export class SpotifyConnectPanel extends LitElement {
             .more {
                 display: flex; align-items: center; justify-content: center; gap: 8px;
                 margin-top: 6px; padding: 14px;
-                color: var(--spf-text-sub, #b3b3b3); font-size: var(--spf-text-base, 13.5px); font-weight: 700;
+                color: var(--spf-text-sub); font-size: var(--spf-text-base, 13.5px); font-weight: 700;
                 background: none; border: none; cursor: pointer; width: 100%;
-                border-top: 1px solid rgba(255,255,255,0.08);
+                border-top: 1px solid rgba(var(--spf-ink-rgb), 0.08);
             }
             .more svg { width: 18px; height: 18px; fill: currentColor; }
         `];
@@ -200,7 +200,7 @@ export class SpotifyConnectPanel extends LitElement {
     }
 
     _sliderFill(el, v) {
-        el.style.background = `linear-gradient(to right, var(--spf-brand, #1ed760) ${v}%, #4d4d4d ${v}%)`;
+        el.style.background = `linear-gradient(to right, var(--spf-brand) ${v}%, var(--spf-track-bg) ${v}%)`;
     }
 
     _onVolInput(e) {
@@ -267,7 +267,7 @@ export class SpotifyConnectPanel extends LitElement {
                                     @click=${() => this._onVolStep(-1)}>${this._volLow()}</button>
                             <input id="vol-slider" type="range" min="0" max="100" value=${String(vol)}
                                    ?disabled=${volDisabled}
-                                   style="background: linear-gradient(to right, var(--spf-brand, #1ed760) ${vol}%, #4d4d4d ${vol}%);"
+                                   style="background: linear-gradient(to right, var(--spf-brand) ${vol}%, var(--spf-track-bg) ${vol}%);"
                                    @input=${this._onVolInput} @change=${this._onVolCommit}>
                             <button class="vol-btn" aria-label="Volume up" ?disabled=${volDisabled}
                                     @click=${() => this._onVolStep(+1)}>${this._volHigh()}</button>

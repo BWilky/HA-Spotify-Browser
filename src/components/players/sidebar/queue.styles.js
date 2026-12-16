@@ -61,7 +61,7 @@ export const queueListStyles = css`
         gap: 12px; 
         cursor: pointer;
         transition: background 0.2s;
-        border-bottom: 1px solid rgba(255,255,255,0.03);
+        border-bottom: 1px solid rgba(var(--spf-ink-rgb), 0.03);
     }
 
     @media (hover: hover) { .queue-item:hover { background: var(--spf-border-subtle); } }

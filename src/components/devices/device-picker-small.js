@@ -21,11 +21,11 @@ export class SpotifyDevicePickerSmall extends LitElement {
                 left: 12px; 
                 right: 12px;
                 max-height: 240px; /* Increased max height */
-                background: rgba(30,30,30,0.95);
+                background: rgba(var(--spf-popover-rgb), 0.95);
                 border-radius: 12px;
                 overflow: hidden;
                 z-index: 200; 
-                box-shadow: 0 4px 20px rgba(0,0,0,0.6);
+                box-shadow: 0 4px 20px rgba(var(--spf-shadow-rgb), 0.6);
                 backdrop-filter: blur(12px);
                 -webkit-backdrop-filter: blur(12px);
                 display: flex;
@@ -63,39 +63,39 @@ export class SpotifyDevicePickerSmall extends LitElement {
             }
 
             .device-row:hover {
-                background: rgba(255,255,255,0.1);
+                background: rgba(var(--spf-ink-rgb), 0.1);
             }
 
             .device-row.active {
-                background: rgba(30, 215, 96, 0.2);
+                background: var(--spf-brand-tint);
             }
 
             .device-name {
                 flex: 1; 
-                color: #fff; 
+                color: var(--spf-text-main); 
                 font-size: var(--spf-text-base, 13.5px);
                 font-weight: 500;
             }
             .device-row.active .device-name {
-                color: #1ed760;
+                color: var(--spf-brand-hover);
             }
 
-            .device-icon svg { width: 16px; height: 16px; fill: #1ed760; }
+            .device-icon svg { width: 16px; height: 16px; fill: var(--spf-brand-hover); }
             
             .more-devices-row {
                 flex-shrink: 0; /* Prevent shrinking */
-                border-top: 1px solid rgba(255,255,255,0.1);
+                border-top: 1px solid rgba(var(--spf-ink-rgb), 0.1);
                 padding: 12px 16px; /* Match row padding but slightly more side padding */
-                color: #b3b3b3;
-                background: rgba(0,0,0,0.2); /* Slightly darker bg for footer */
+                color: var(--spf-text-sub);
+                background: rgba(var(--spf-scrim-rgb), 0.2); /* Slightly darker bg for footer */
                 display: flex;
                 align-items: center;
                 cursor: pointer;
                 transition: color 0.2s, background 0.2s;
             }
             .more-devices-row:hover {
-                color: #fff;
-                background: rgba(255,255,255,0.1);
+                color: var(--spf-text-main);
+                background: rgba(var(--spf-ink-rgb), 0.1);
             }
             .more-devices-row .device-name {
                 color: inherit; /* Inherit hover color */
@@ -109,7 +109,7 @@ export class SpotifyDevicePickerSmall extends LitElement {
         return html`
             <div class="floating-volume-container ${this.visible ? 'visible' : ''}">
                 ${this.loading
-                ? html`<div style="text-align: center; color: #b3b3b3; padding: 20px;">Scanning...</div>`
+                ? html`<div style="text-align: center; color: var(--spf-text-sub); padding: 20px;">Scanning...</div>`
                 : html`
                     <div class="device-list">
                         ${this.devices.map(device => html`

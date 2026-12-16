@@ -26,7 +26,7 @@ import { css } from "../lit.js";
  */
 export const artFallbackStyles = css`
     .art-fallback {
-        background-color: var(--spf-bg-card-hover, #282828);
+        background-color: var(--spf-bg-card-hover);
         background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%23535353'%3E%3Cpath d='M12 3v10.55c-.59-.34-1.27-.55-2-.55-2.21 0-4 1.79-4 4s1.79 4 4 4 4-1.79 4-4V7h4V3h-6z'/%3E%3C/svg%3E");
         background-size: 45%;
         background-repeat: no-repeat;
@@ -91,20 +91,73 @@ export const sharedStyles = css`
         /* Home-indicator safe area (kept off the footer buttons) */
         --spf-safe-bottom: env(safe-area-inset-bottom, 0px);
 
-        /* --- THEME VARIABLES --- */
-        --spf-brand: #1db954;
+        /* --- THEME VARIABLES ---
+           Every colour in the app comes from this block (tests/colorTokens
+           keeps it that way). The *-rgb ones are bare channel triples, used
+           as rgba(var(--spf-ink-rgb), 0.1) so one colour serves every
+           opacity. */
+
+        /* Brand */
+        --spf-brand: #1db954;            /* filled buttons, progress, toggles */
         --spf-brand-hover: #1ed760;
+        --spf-brand-text: #1db954;       /* brand colour as text or an icon */
+        --spf-brand-tint: rgba(30, 215, 96, 0.2);
+        --spf-on-brand: #000;            /* text and icons on a brand fill */
+
+        /* Surfaces */
         --spf-bg: #121212;
+        --spf-bg-rgb: 18, 18, 18;
         --spf-bg-card: #181818;
         --spf-bg-card-hover: #282828;
+        --spf-bg-elevated: #282828;      /* menus, a row lifted while dragged */
+        --spf-bg-sunken: #000;           /* desktop sidebar */
+        --spf-bg-input: #2a2a2a;
+        --spf-bg-pill: #232323;
+        --spf-bg-pill-hover: #3a3a3a;
+        --spf-popover-rgb: 30, 30, 30;   /* translucent popovers */
+        --spf-miniplayer-bg: rgba(40, 40, 40, 0.95);
+        --spf-np-bg: #101010;            /* mobile Now Playing, under the tint */
         --spf-skeleton-bg: #282828;
+        --spf-art-placeholder: #333;     /* behind artwork that hasn't loaded */
+        --spf-btn-bg: rgba(var(--spf-scrim-rgb), 0.3);
+
+        /* Text, and the "ink" that overlays, borders and softened text are
+           drawn in */
         --spf-text-main: #ffffff;
         --spf-text-sub: #b3b3b3;
-        --spf-hover-white: rgba(255, 255, 255, 0.1);
-        --spf-active-white: rgba(255, 255, 255, 0.2);
-        --spf-btn-bg: rgba(0, 0, 0, 0.3);
-        --spf-border: rgba(255, 255, 255, 0.1);
-        --spf-border-subtle: rgba(255, 255, 255, 0.05);
+        --spf-ink-rgb: 255, 255, 255;
+        --spf-hover-white: rgba(var(--spf-ink-rgb), 0.1);
+        --spf-active-white: rgba(var(--spf-ink-rgb), 0.2);
+        --spf-border: rgba(var(--spf-ink-rgb), 0.1);
+        --spf-border-subtle: rgba(var(--spf-ink-rgb), 0.05);
+
+        /* A surface in the text colour (white pills, the open search box)
+           and what is written on it */
+        --spf-inverse-bg: #fff;
+        --spf-on-inverse: #000;
+
+        /* Over an album-art tint: the hero banners and mobile Now Playing */
+        --spf-on-art: #fff;
+        --spf-on-art-rgb: 255, 255, 255;
+        --spf-on-art-inverse: #000;      /* on a button filled with --spf-on-art */
+
+        /* On a picture, coloured artwork or a scrim: white in every theme */
+        --spf-on-media: #fff;
+
+        /* Scrims (backdrops, overlays on artwork) and shadows */
+        --spf-scrim-rgb: 0, 0, 0;
+        --spf-shadow-rgb: 0, 0, 0;
+
+        /* Controls */
+        --spf-track-bg: #4d4d4d;         /* unfilled part of a slider */
+        --spf-switch-off: #535353;
+        --spf-thumb: #fff;               /* slider thumbs, switch knobs */
+
+        /* Status */
+        --spf-danger: #f15e6c;
+        --spf-danger-hover: #ff8b96;
+        --spf-delete-rgb: 233, 30, 99;
+        --spf-verified: #4cb3ff;
     }
 
     /* Form controls don't inherit font-family by default — keep them on the
@@ -191,7 +244,7 @@ export const sharedStyles = css`
         /* FIX: Reserve square space immediately, even if empty */
         aspect-ratio: 1 / 1; 
         margin-bottom: 12px; 
-        box-shadow: 0 4px 8px rgba(0,0,0,0.3); 
+        box-shadow: 0 4px 8px rgba(var(--spf-shadow-rgb), 0.3); 
     }
     
     .media-image, .card-image-sk { 
@@ -203,8 +256,8 @@ export const sharedStyles = css`
     .play-btn-overlay {
         position: absolute; top: 50%; left: 50%; 
         width: 48px; height: 48px; border-radius: 50%; 
-        background-color: var(--spf-brand); color: black; border: none;
-        box-shadow: 0 8px 16px rgba(0,0,0,0.3); 
+        background-color: var(--spf-brand); color: var(--spf-on-brand); border: none;
+        box-shadow: 0 8px 16px rgba(var(--spf-shadow-rgb), 0.3); 
         display: flex; align-items: center; justify-content: center;
         cursor: pointer; opacity: 0; 
         transform: translate(-50%, -50%) scale(0.5); 

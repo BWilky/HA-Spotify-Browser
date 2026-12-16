@@ -61,7 +61,7 @@ export class SpotifyBottomSheet extends LitElement {
 
             .backdrop {
                 position: absolute; inset: 0;
-                background: var(--spf-sheet-backdrop, rgba(0,0,0,0.5));
+                background: var(--spf-sheet-backdrop, rgba(var(--spf-scrim-rgb), 0.5));
                 backdrop-filter: var(--spf-sheet-backdrop-filter, none);
                 -webkit-backdrop-filter: var(--spf-sheet-backdrop-filter, none);
                 opacity: 0; visibility: hidden;
@@ -83,13 +83,13 @@ export class SpotifyBottomSheet extends LitElement {
                    leave the inset plus 24px of breathing room above the sheet. */
                 max-height: min(var(--spf-sheet-max-h, 88%), calc(100% - var(--spf-safe-top, 0px) - 24px));
                 display: flex; flex-direction: column;
-                background: #181818;
+                background: var(--spf-bg-card);
                 border-radius: 16px 16px 0 0;
                 box-sizing: border-box;
                 padding: var(--spf-sheet-pad-top, 8px) var(--spf-sheet-pad-x, 20px)
                     calc(var(--spf-sheet-pad-bottom, 20px) + var(--spf-safe-bottom, 0px));
-                color: #fff;
-                box-shadow: 0 -8px 40px rgba(0,0,0,0.5);
+                color: var(--spf-text-main);
+                box-shadow: 0 -8px 40px rgba(var(--spf-shadow-rgb), 0.5);
                 transform: translateY(100%);
                 visibility: hidden;
                 transition: transform 0.42s cubic-bezier(0.16, 1, 0.3, 1), visibility 0s linear 0.45s;
@@ -109,8 +109,8 @@ export class SpotifyBottomSheet extends LitElement {
                     max-height: min(var(--spf-sheet-max-h, 88%), 85%);
                     border-radius: 16px;
                     padding: var(--spf-sheet-pad-top, 8px) var(--spf-sheet-pad-x, 20px) var(--spf-sheet-pad-bottom, 20px);
-                    box-shadow: 0 25px 60px rgba(0,0,0,0.8);
-                    border: 1px solid rgba(255,255,255,0.1);
+                    box-shadow: 0 25px 60px rgba(var(--spf-shadow-rgb), 0.8);
+                    border: 1px solid rgba(var(--spf-ink-rgb), 0.1);
                     transform: translate(-50%, -48%) scale(0.97);
                     opacity: 0;
                     transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.25s ease, visibility 0s linear 0.3s;
@@ -133,7 +133,7 @@ export class SpotifyBottomSheet extends LitElement {
             .grip-area:active { cursor: grabbing; }
             .grip {
                 width: 36px; height: 4px; border-radius: 3px;
-                background: rgba(255,255,255,0.3);
+                background: rgba(var(--spf-ink-rgb), 0.3);
             }
 
             .content {

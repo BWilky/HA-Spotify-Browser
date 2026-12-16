@@ -105,7 +105,7 @@ export class SpotifySidebarTrackList extends LitElement {
         }
         return html`
             <div class="queue-empty-state">
-                <svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="#333" stroke-width="1"><path d="M9 17H5v-2h4v2zm9-2h-4v2h4v-2zm-9-4H5v-2h4v2zm9-2h-4v2h4v-2zm-9-4H5V3h4v2zm9-2h-4v2h4V3zM3 21h18v-2H3v2z"/></svg>
+                <svg width="64" height="64" viewBox="0 0 24 24" fill="none" style="stroke: var(--spf-art-placeholder)" stroke-width="1"><path d="M9 17H5v-2h4v2zm9-2h-4v2h4v-2zm-9-4H5v-2h4v2zm9-2h-4v2h4v-2zm-9-4H5V3h4v2zm9-2h-4v2h4V3zM3 21h18v-2H3v2z"/></svg>
                 <div class="empty-text">Queue is empty</div>
                 <div class="empty-sub">Add songs to start listening</div>
                 <button class="device-refresh-btn" style="margin-top:16px;" @click=${() => this.playerController?.refreshQueue()}>Refresh</button>

@@ -40,7 +40,7 @@ class SpotifyReorderDialog extends LitElement {
                     display: contents;
                     --spf-sheet-z: 200000;
                     --spf-sheet-modal-w: 500px;
-                    --spf-sheet-backdrop: rgba(0, 0, 0, 0.9);
+                    --spf-sheet-backdrop: rgba(var(--spf-scrim-rgb), 0.9);
                     /* Header/list/footer bring their own full-bleed spacing. */
                     --spf-sheet-pad-x: 0px;
                     --spf-sheet-pad-bottom: 0px;
@@ -49,7 +49,7 @@ class SpotifyReorderDialog extends LitElement {
                     :host { --spf-sheet-pad-top: 0px; }
                 }
                 spotify-bottom-sheet.blur {
-                    --spf-sheet-backdrop: rgba(0, 0, 0, 0.7);
+                    --spf-sheet-backdrop: rgba(var(--spf-scrim-rgb), 0.7);
                     --spf-sheet-backdrop-filter: blur(12px);
                 }
 
@@ -63,7 +63,7 @@ class SpotifyReorderDialog extends LitElement {
                 /* Header */
                 .dialog-header {
                     padding: 20px;
-                    border-bottom: 1px solid rgba(255,255,255,0.1);
+                    border-bottom: 1px solid rgba(var(--spf-ink-rgb), 0.1);
                     display: flex;
                     justify-content: space-between;
                     align-items: center;
@@ -78,7 +78,7 @@ class SpotifyReorderDialog extends LitElement {
                     margin: 0;
                     font-size: var(--spf-text-lg, 17px);
                     font-weight: bold;
-                    color: #fff;
+                    color: var(--spf-text-main);
                 }
 
                 /* Body & List */
@@ -102,7 +102,7 @@ class SpotifyReorderDialog extends LitElement {
                     align-items: center;
                     padding: 10px 16px;
                     background: transparent;
-                    border-bottom: 1px solid rgba(255,255,255,0.05);
+                    border-bottom: 1px solid rgba(var(--spf-ink-rgb), 0.05);
                     cursor: grab;
                     user-select: none;
                     touch-action: none; 
@@ -118,9 +118,9 @@ class SpotifyReorderDialog extends LitElement {
                 /* GHOST & FLOAT LOGIC */
                 .reorder-item.dragging {
                     z-index: 100;
-                    background: #282828 !important;
+                    background: var(--spf-bg-elevated) !important;
                     transform: scale(1.05);
-                    box-shadow: 0 15px 40px rgba(0,0,0,0.7);
+                    box-shadow: 0 15px 40px rgba(var(--spf-shadow-rgb), 0.7);
                     cursor: grabbing;
                     border-radius: 8px;
                     border-bottom: none;
@@ -128,7 +128,7 @@ class SpotifyReorderDialog extends LitElement {
 
                 .reorder-item.ghost {
                     opacity: 0.2;
-                    background: rgba(255, 255, 255, 0.05);
+                    background: rgba(var(--spf-ink-rgb), 0.05);
                 }
 
                 /* Drop Indicators */
@@ -137,7 +137,7 @@ class SpotifyReorderDialog extends LitElement {
                     position: absolute;
                     top: -1px; left: 0; right: 0;
                     height: 3px;
-                    background: var(--spf-brand, #1DB954);
+                    background: var(--spf-brand);
                     z-index: 10;
                 }
                 
@@ -146,39 +146,39 @@ class SpotifyReorderDialog extends LitElement {
                     position: absolute;
                     bottom: -1px; left: 0; right: 0;
                     height: 3px;
-                    background: var(--spf-brand, #1DB954);
+                    background: var(--spf-brand);
                     z-index: 10;
                 }
 
                 /* Item Content */
-                .handle { color: #b3b3b3; margin-right: 12px; display: flex; }
+                .handle { color: var(--spf-text-sub); margin-right: 12px; display: flex; }
                 .item-thumb {
                     width: 44px; height: 44px;
                     border-radius: 4px;
                     background-size: cover;
                     background-position: center;
                     margin-right: 12px;
-                    background-color: #282828;
+                    background-color: var(--spf-skeleton-bg);
                     flex-shrink: 0;
                 }
                 .item-info { flex: 1; min-width: 0; }
-                .item-title { font-size: var(--spf-text-md, 15px); color: #fff; font-weight: 500; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-                .item-subtitle { font-size: var(--spf-text-sm, 12px); color: #b3b3b3; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+                .item-title { font-size: var(--spf-text-md, 15px); color: var(--spf-text-main); font-weight: 500; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+                .item-subtitle { font-size: var(--spf-text-sm, 12px); color: var(--spf-text-sub); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 
                 /* Action Buttons */
                 .action-btn {
-                    background: none; border: none; color: #b3b3b3;
+                    background: none; border: none; color: var(--spf-text-sub);
                     cursor: pointer; padding: 8px; border-radius: 50%;
                     transition: 0.2s;
                     display: flex;
                 }
-                .action-btn:hover { color: #fff; background: rgba(255,255,255,0.1); }
-                .action-btn.delete:hover { color: #e91e63; background: rgba(233, 30, 99, 0.1); }
+                .action-btn:hover { color: var(--spf-text-main); background: rgba(var(--spf-ink-rgb), 0.1); }
+                .action-btn.delete:hover { color: rgb(var(--spf-delete-rgb)); background: rgba(var(--spf-delete-rgb), 0.1); }
 
                 /* Footer */
                 .dialog-footer {
                     padding: 16px 20px;
-                    border-top: 1px solid rgba(255,255,255,0.1);
+                    border-top: 1px solid rgba(var(--spf-ink-rgb), 0.1);
                     display: flex;
                     justify-content: space-between;
                     align-items: center;
@@ -195,17 +195,17 @@ class SpotifyReorderDialog extends LitElement {
 
                 .library-toggle-btn {
                     background: transparent;
-                    color: #fff;
-                    border: 1px solid rgba(255,255,255,0.3);
+                    color: var(--spf-text-main);
+                    border: 1px solid rgba(var(--spf-ink-rgb), 0.3);
                 }
 
                 .library-toggle-btn.active {
-                    background: var(--spf-brand, #1DB954);
-                    border-color: var(--spf-brand, #1DB954);
-                    color: #000;
+                    background: var(--spf-brand);
+                    border-color: var(--spf-brand);
+                    color: var(--spf-on-brand);
                 }
 
-                .close-btn { background: #fff; color: #000; }
+                .close-btn { background: var(--spf-inverse-bg); color: var(--spf-on-inverse); }
                 .close-btn:hover { transform: scale(1.04); }
             `
         ];
@@ -321,7 +321,7 @@ class SpotifyReorderDialog extends LitElement {
 
                     <div class="dialog-body">
                         ${this.items.length === 0
-                ? html`<div style="text-align:center; padding:40px; color:#b3b3b3;">No pinned items found.</div>`
+                ? html`<div style="text-align:center; padding:40px; color:var(--spf-text-sub);">No pinned items found.</div>`
                 : html`
                                 <ul class="reorder-list"
                                     @pointermove=${(e) => this._drag.move(e)}
@@ -364,20 +364,20 @@ class SpotifyReorderDialog extends LitElement {
                         ${this._showUriInput ? html`
                             <div style="display:flex; width:100%; gap:8px;">
                                 <input type="text" placeholder="Spotify URI (spotify:type:id)" 
-                                    style="flex:1; background:rgba(255,255,255,0.1); border:none; border-radius:4px; padding:0 12px; color:#fff; height:40px;"
+                                    style="flex:1; background:rgba(var(--spf-ink-rgb), 0.1); border:none; border-radius:4px; padding:0 12px; color:var(--spf-text-main); height:40px;"
                                     .value=${this._uriInputValue || ''}
                                     @input=${e => this._uriInputValue = e.target.value}
                                     @keydown=${this._onUriKeyDown}
                                 >
-                                <button class="btn-base" style="background:var(--spf-brand); color:#000; padding:0 16px;" @click=${this._handleAddUri}>Add</button>
-                                <button class="btn-base" style="background:transparent; color:#fff; padding:0 16px;" @click=${() => this._showUriInput = false}>Cancel</button>
+                                <button class="btn-base" style="background:var(--spf-brand); color:var(--spf-on-brand); padding:0 16px;" @click=${this._handleAddUri}>Add</button>
+                                <button class="btn-base" style="background:transparent; color:var(--spf-text-main); padding:0 16px;" @click=${() => this._showUriInput = false}>Cancel</button>
                             </div>
                         ` : html`
                             <div style="display:flex; gap:8px;">
                                 <button class="btn-base library-toggle-btn" @click=${() => this._showUriInput = true}>
                                     + Add Item
                                 </button>
-                                <button class="btn-base library-toggle-btn" style="border-color: #ffffff;" @click=${this._confirmReset}>
+                                <button class="btn-base library-toggle-btn" style="border-color: var(--spf-text-main);" @click=${this._confirmReset}>
                                     Reset
                                 </button>
                             </div>

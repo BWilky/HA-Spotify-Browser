@@ -20,7 +20,7 @@ export const shellStyles = css`
     /* --- Global Backdrop --- */
     .backdrop {
         position: fixed; top: 0; left: 0; width: 100vw; height: 100vh;
-        background: rgba(0, 0, 0, 0.6);
+        background: rgba(var(--spf-scrim-rgb), 0.6);
         opacity: 0; pointer-events: none; 
         transition: opacity 0.3s ease;
         z-index: 9998; 
@@ -37,7 +37,7 @@ export const shellStyles = css`
         transition: opacity 0.4s ease, transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
         z-index: 9999;
         overflow: hidden;
-        box-shadow: 0 10px 40px rgba(0,0,0,0.5);
+        box-shadow: 0 10px 40px rgba(var(--spf-shadow-rgb), 0.5);
         box-sizing: border-box;
     }
 
@@ -50,7 +50,7 @@ export const shellStyles = css`
                desktops fall back to live 85vh. */
             width: 85vw; max-width: 1200px; height: var(--spf-app-height, 85vh);
             border-radius: 16px;
-            box-shadow: 0 20px 50px rgba(0,0,0,0.6);
+            box-shadow: 0 20px 50px rgba(var(--spf-shadow-rgb), 0.6);
             backdrop-filter: blur(20px);
             -webkit-backdrop-filter: blur(20px);
             
@@ -95,8 +95,8 @@ export const shellStyles = css`
         .browser-wrapper.no-blur {
             backdrop-filter: none !important;
             -webkit-backdrop-filter: none !important;
-            background: #121212 !important; /* Solid Opaque */
-            box-shadow: 0 20px 50px rgba(0,0,0,0.9);
+            background: var(--spf-bg) !important; /* Solid Opaque */
+            box-shadow: 0 20px 50px rgba(var(--spf-shadow-rgb), 0.9);
         }
 
         .page-container {
@@ -181,10 +181,10 @@ export const shellStyles = css`
             right: 0;
             height: calc(60px + var(--spf-safe-bottom, 0px));
             padding-bottom: var(--spf-safe-bottom, 0px);
-            background: rgba(18, 18, 18, 0.95);
+            background: rgba(var(--spf-bg-rgb), 0.95);
             backdrop-filter: blur(24px);
             -webkit-backdrop-filter: blur(24px);
-            border-top: 1px solid var(--spf-border-subtle, rgba(255,255,255,0.05));
+            border-top: 1px solid var(--spf-border-subtle);
             display: flex;
             justify-content: space-around;
             align-items: center;
@@ -196,7 +196,7 @@ export const shellStyles = css`
             flex-direction: column;
             align-items: center;
             justify-content: center;
-            color: #b3b3b3;
+            color: var(--spf-text-sub);
             font-size: var(--spf-text-xs, 11px);
             font-weight: 500;
             cursor: pointer;
@@ -211,7 +211,7 @@ export const shellStyles = css`
             fill: currentColor;
         }
         .nav-tab.active {
-            color: #ffffff;
+            color: var(--spf-text-main);
         }
     }
 

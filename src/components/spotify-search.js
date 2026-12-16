@@ -52,20 +52,20 @@ class SpotifySearch extends LitElement {
             }
             .m-bar {
                 flex: 1; display: flex; align-items: center; gap: 10px;
-                height: 44px; padding: 0 12px; border-radius: 8px; background: #2a2a2a;
+                height: 44px; padding: 0 12px; border-radius: 8px; background: var(--spf-bg-input);
             }
             .m-bar svg { flex: 0 0 auto; }
             .m-bar > svg { color: var(--spf-text-sub); } /* the magnifier (searchIcon strokes in currentColor) */
             .m-bar input {
                 flex: 1; min-width: 0; border: none; outline: none;
-                background: transparent; color: #fff; font-size: var(--spf-text-md, 15px);
+                background: transparent; color: var(--spf-text-main); font-size: var(--spf-text-md, 15px);
             }
             .m-bar input::placeholder { color: var(--spf-text-sub); }
             .m-clear { background: none; border: none; color: var(--spf-text-sub); cursor: pointer; padding: 4px; display: flex; }
-            .m-cancel { background: none; border: none; color: #fff; font-size: var(--spf-text-md, 15px); cursor: pointer; white-space: nowrap; padding: 0; }
+            .m-cancel { background: none; border: none; color: var(--spf-text-main); font-size: var(--spf-text-md, 15px); cursor: pointer; white-space: nowrap; padding: 0; }
 
             .body { padding-bottom: 120px; }
-            .section-h { font-size: var(--spf-text-xl, 22px); font-weight: 700; color: #fff; padding: 18px 16px 8px; }
+            .section-h { font-size: var(--spf-text-xl, 22px); font-weight: 700; color: var(--spf-text-main); padding: 18px 16px 8px; }
 
             /* ---- Top result (artist) ---- */
             .top-result { display: flex; align-items: center; gap: 16px; padding: 12px 16px 20px; }
@@ -76,20 +76,20 @@ class SpotifySearch extends LitElement {
             }
             .top-meta { flex: 1; min-width: 0; }
             .top-name {
-                font-size: var(--spf-text-xl, 22px); font-weight: 900; color: #fff;
+                font-size: var(--spf-text-xl, 22px); font-weight: 900; color: var(--spf-text-main);
                 display: flex; align-items: center; gap: 6px;
                 white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
             }
-            .verified { color: #4cb3ff; flex: 0 0 auto; }
+            .verified { color: var(--spf-verified); flex: 0 0 auto; }
             .top-sub { color: var(--spf-text-sub); font-size: var(--spf-text-base, 13.5px); margin-top: 2px; }
             .follow-btn {
-                flex: 0 0 auto; background: transparent; color: #fff;
-                border: 1px solid rgba(255,255,255,0.4); border-radius: 999px;
+                flex: 0 0 auto; background: transparent; color: var(--spf-text-main);
+                border: 1px solid rgba(var(--spf-ink-rgb), 0.4); border-radius: 999px;
                 padding: 7px 18px; font-size: var(--spf-text-base, 13.5px); font-weight: 700; cursor: pointer;
             }
             .play-btn {
                 flex: 0 0 auto; width: 48px; height: 48px; border-radius: 50%;
-                background: var(--spf-brand); color: #000; border: none; cursor: pointer;
+                background: var(--spf-brand); color: var(--spf-on-brand); border: none; cursor: pointer;
                 display: none; align-items: center; justify-content: center;
             }
             .play-btn svg { width: 24px; height: 24px; fill: currentColor; }
@@ -97,7 +97,7 @@ class SpotifySearch extends LitElement {
             /* ---- Result rows (renderListRow): type badge + trailing button ---- */
             .type-badge { display: none; color: var(--spf-text-sub); font-size: var(--spf-text-base, 13.5px); padding: 4px 10px; background: var(--spf-bg-card-hover); border-radius: 4px; white-space: nowrap; }
             .row-btn { background: none; border: none; color: var(--spf-text-sub); cursor: pointer; padding: 8px; display: flex; }
-            @media (hover: hover) { .row-btn:hover { color: #fff; } }
+            @media (hover: hover) { .row-btn:hover { color: var(--spf-text-main); } }
 
             /* ================= MOBILE ================= */
             @media (max-width: 768px) {
@@ -112,10 +112,10 @@ class SpotifySearch extends LitElement {
                 /* Top result becomes a card with a hover play button */
                 .top-result {
                     margin: 8px 16px 24px; padding: 20px; border-radius: 8px;
-                    background: var(--spf-bg-card, #1a1a1a);
+                    background: var(--spf-bg-card);
                     transition: background 0.2s;
                 }
-                .top-result:hover { background: var(--spf-bg-card-hover, #2a2a2a); }
+                .top-result:hover { background: var(--spf-bg-card-hover); }
                 .top-avatar { width: 80px; height: 80px; }
                 .top-name { font-size: var(--spf-text-2xl, 26px); }
                 .top-result:hover .play-btn { display: flex; }
@@ -303,7 +303,7 @@ class SpotifySearch extends LitElement {
                 <div class="top-meta">
                     <div class="top-name">
                         ${artist.name}
-                        <svg class="verified" width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.4 2.4 3.3-.5.6 3.3L21 11l-2.4 2.4.5 3.3-3.3.6L12 21l-2.4-2.4-3.3.5-.6-3.3L3 11l2.4-2.4-.5-3.3 3.3-.6L12 2z"/><path d="M10.6 14.6L7.8 11.8l1.2-1.2 1.6 1.6 4-4 1.2 1.2-5.2 5.2z" fill="#000"/></svg>
+                        <svg class="verified" width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.4 2.4 3.3-.5.6 3.3L21 11l-2.4 2.4.5 3.3-3.3.6L12 21l-2.4-2.4-3.3.5-.6-3.3L3 11l2.4-2.4-.5-3.3 3.3-.6L12 2z"/><path d="M10.6 14.6L7.8 11.8l1.2-1.2 1.6 1.6 4-4 1.2 1.2-5.2 5.2z" style="fill: var(--spf-on-brand)"/></svg>
                     </div>
                     <div class="top-sub">Artist</div>
                 </div>

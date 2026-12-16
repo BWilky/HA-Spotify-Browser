@@ -43,21 +43,21 @@ export class SpotifyAccountPanel extends LitElement {
             .av {
                 width: 48px; height: 48px; border-radius: 50%; flex-shrink: 0;
                 background-size: cover; background-position: center;
-                background-color: #333;
+                background-color: var(--spf-art-placeholder);
                 display: flex; align-items: center; justify-content: center;
-                color: rgba(255,255,255,0.85);
+                color: rgba(var(--spf-ink-rgb), 0.85);
             }
             .av svg { width: 28px; height: 28px; fill: currentColor; }
             .row-text { min-width: 0; flex: 1; }
             .row-name {
-                font-size: var(--spf-text-lg, 17px); font-weight: 700; color: #fff;
+                font-size: var(--spf-text-lg, 17px); font-weight: 700; color: var(--spf-text-main);
                 white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
             }
-            .row.active .row-name { color: var(--spf-brand, #1ed760); }
+            .row.active .row-name { color: var(--spf-brand-text); }
             .badge {
                 flex-shrink: 0;
                 font-size: var(--spf-text-sm, 12px); font-weight: 700;
-                color: #000; background: var(--spf-brand, #1ed760);
+                color: var(--spf-on-brand); background: var(--spf-brand);
                 padding: 3px 10px; border-radius: 999px;
             }
         `];

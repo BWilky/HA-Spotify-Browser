@@ -53,12 +53,12 @@ export class SpotifySidebarNowPlaying extends LitElement {
             .queue-art.large { 
                 width: 56px; 
                 height: 56px; 
-                box-shadow: 0 4px 12px rgba(0,0,0,0.3); 
+                box-shadow: 0 4px 12px rgba(var(--spf-shadow-rgb), 0.3); 
                 border-radius: 4px;
                 background-size: cover;
                 background-position: center;
                 flex-shrink: 0;
-                background-color: #282828;
+                background-color: var(--spf-skeleton-bg);
                 animation: imageFadeIn 0.5s ease-out;
                 cursor: pointer;
                 transition: transform 0.2s ease;
@@ -87,17 +87,17 @@ export class SpotifySidebarNowPlaying extends LitElement {
             .queue-title { 
                 font-size: var(--spf-text-base, 13.5px); 
                 font-weight: 700; 
-                color: #fff; 
+                color: var(--spf-text-main); 
                 white-space: nowrap; 
                 overflow: hidden; 
                 text-overflow: ellipsis;
                 line-height: 1.2;
             }
-            .queue-title.active { color: var(--spf-brand, #1ed760); }
+            .queue-title.active { color: var(--spf-brand-text); }
             
             .queue-artist {
                 font-size: var(--spf-text-sm, 12px);
-                color: #b3b3b3;
+                color: var(--spf-text-sub);
                 white-space: nowrap; 
                 overflow: hidden; 
                 text-overflow: ellipsis;
@@ -110,7 +110,7 @@ export class SpotifySidebarNowPlaying extends LitElement {
                 gap: 4px;
                 font-size: var(--spf-text-xs, 11px); 
                 font-weight: 500;
-                color: var(--spf-brand, #1ed760);
+                color: var(--spf-brand-text);
                 opacity: 0.9;
                 margin-top: 2px;
                 line-height: 1.2;
@@ -141,10 +141,10 @@ export class SpotifySidebarNowPlaying extends LitElement {
             .queue-play-btn.large-side-btn {
                 width: 48px; height: 48px;
                 border-radius: 50%;
-                background: #fff; 
-                color: black; 
+                background: var(--spf-inverse-bg); 
+                color: var(--spf-on-inverse); 
                 border: none;
-                box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+                box-shadow: 0 4px 12px rgba(var(--spf-shadow-rgb), 0.3);
                 display: flex; align-items: center; justify-content: center;
                 cursor: pointer; 
                 transition: transform 0.2s;
@@ -153,10 +153,10 @@ export class SpotifySidebarNowPlaying extends LitElement {
 
             .queue-play-btn.large-side-btn:hover {
                 transform: scale(1.05);
-                background: var(--spf-brand-hover, #1fdf64);
+                background: var(--spf-brand-hover);
             }
 
-            .queue-play-btn.large-side-btn svg { fill: black; width: 28px; height: 28px; }
+            .queue-play-btn.large-side-btn svg { fill: var(--spf-on-inverse); width: 28px; height: 28px; }
 
             /* --- Controls Row --- */
             .queue-mini-controls {
@@ -184,8 +184,8 @@ export class SpotifySidebarNowPlaying extends LitElement {
 
             .mini-btn:hover { color: var(--spf-text-main); transform: scale(1.1); }
             .mini-btn svg { width: 20px; height: 20px; fill: currentColor; }
-            .mini-btn.is-favorite { color: var(--spf-brand, #1ed760); }
-            .mini-btn.is-favorite svg { fill: var(--spf-brand, #1ed760); }
+            .mini-btn.is-favorite { color: var(--spf-brand-text); }
+            .mini-btn.is-favorite svg { fill: var(--spf-brand-text); }
 
             /* --- FLOATING VOLUME --- */
             .floating-volume-container {
@@ -194,11 +194,11 @@ export class SpotifySidebarNowPlaying extends LitElement {
                 left: 12px; 
                 right: 12px;
                 height: 44px;
-                background: rgba(30,30,30,0.9);
+                background: rgba(var(--spf-popover-rgb), 0.9);
                 border-radius: 12px;
                 overflow: hidden;
                 z-index: 200; /* Above queue content */
-                box-shadow: 0 4px 20px rgba(0,0,0,0.6);
+                box-shadow: 0 4px 20px rgba(var(--spf-shadow-rgb), 0.6);
                 backdrop-filter: blur(12px);
                 -webkit-backdrop-filter: blur(12px);
                 display: flex;
@@ -236,7 +236,7 @@ export class SpotifySidebarNowPlaying extends LitElement {
 
             .volume-hint {
                 font-size: var(--spf-text-xs, 11px);
-                color: rgba(255,255,255,0.6);
+                color: rgba(var(--spf-ink-rgb), 0.6);
                 text-align: center;
                 padding: 0 12px 6px;
                 line-height: 1.2;
@@ -252,7 +252,7 @@ export class SpotifySidebarNowPlaying extends LitElement {
                 /* Mix blend mode for visibility over the fill bar if needed */
                 z-index: 10;
                 pointer-events: none;
-                color: #000;
+                color: var(--spf-on-brand);
                 mix-blend-mode: overlay;
                 opacity: 0.8;
             }
@@ -263,7 +263,7 @@ export class SpotifySidebarNowPlaying extends LitElement {
                 justify-content: space-between;
                 padding: 0 8px 6px;
                 font-size: var(--spf-text-xs, 11px);
-                color: var(--spf-text-sub, #b3b3b3);
+                color: var(--spf-text-sub);
                 font-variant-numeric: tabular-nums;
                 line-height: 1;
             }
@@ -277,13 +277,13 @@ export class SpotifySidebarNowPlaying extends LitElement {
                 height: 2px;        
                 margin: 0;
                 padding: 0;
-                background: rgba(255, 255, 255, 0.1);
+                background: rgba(var(--spf-ink-rgb), 0.1);
                 z-index: 10;
             }
             
             .queue-progress-bar {
                 height: 100%;
-                background: var(--spf-brand, #1ed760);
+                background: var(--spf-brand);
                 width: 0%;
                 border-radius: 0 2px 2px 0;
                 transition: width 0.5s linear;
@@ -291,7 +291,7 @@ export class SpotifySidebarNowPlaying extends LitElement {
 
             .queue-progress-bar::after {
                 content: ''; position: absolute; right: -3px; top: -3px;
-                width: 8px; height: 8px; background: #fff;
+                width: 8px; height: 8px; background: var(--spf-thumb);
                 border-radius: 50%; opacity: 0; transition: opacity 0.2s;
             }
 
@@ -508,7 +508,7 @@ export class SpotifySidebarNowPlaying extends LitElement {
             return html`
                 <div class="queue-now-playing-row">
                     <div class="queue-item-content" style="opacity:0.5">
-                        <div class="queue-art large" style="background-color:#333"></div>
+                        <div class="queue-art large" style="background-color:var(--spf-art-placeholder)"></div>
                         <div class="queue-info">
                             <div class="queue-title">Nothing playing</div>
                             <div class="queue-artist">Select music to start</div>
@@ -524,7 +524,7 @@ export class SpotifySidebarNowPlaying extends LitElement {
             <div class="queue-now-playing-row">
                 <div class="queue-item-content">
                     <div class="queue-art large" 
-                         style="${art ? `background-image: url('${art}')` : 'background-color: #333'}"
+                         style="${art ? `background-image: url('${art}')` : 'background-color: var(--spf-art-placeholder)'}"
                          @click=${this._handleArtClick}></div>
                     <div class="queue-info">
                         <div class="queue-title active">${track.name || 'Unknown Track'}</div>

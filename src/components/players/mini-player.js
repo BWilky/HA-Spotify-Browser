@@ -46,12 +46,12 @@ export class SpotifyMiniPlayer extends LitElement {
                     left: 8px;
                     right: 8px;
                     height: 62px;
-                    background: rgba(40, 40, 40, 0.95);
+                    background: var(--spf-miniplayer-bg);
                     backdrop-filter: blur(12px);
                     -webkit-backdrop-filter: blur(12px);
                     border-radius: 8px;
-                    border: 1px solid rgba(255, 255, 255, 0.08);
-                    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5);
+                    border: 1px solid rgba(var(--spf-ink-rgb), 0.08);
+                    box-shadow: 0 8px 24px rgba(var(--spf-shadow-rgb), 0.5);
                     display: flex;
                     align-items: center;
                     padding: 8px 8px 8px 10px;
@@ -69,7 +69,7 @@ export class SpotifyMiniPlayer extends LitElement {
                     background-position: center;
                     background-color: var(--spf-skeleton-bg);
                     flex-shrink: 0;
-                    box-shadow: 0 2px 8px rgba(0,0,0,0.3);
+                    box-shadow: 0 2px 8px rgba(var(--spf-shadow-rgb), 0.3);
                 }
                 .mini-player-info {
                     flex: 1;
@@ -82,20 +82,20 @@ export class SpotifyMiniPlayer extends LitElement {
                 .mini-player-title {
                     font-size: var(--spf-text-base, 13.5px);
                     font-weight: 700;
-                    color: #ffffff;
+                    color: var(--spf-text-main);
                     white-space: nowrap;
                     overflow: hidden;
                     text-overflow: ellipsis;
                     line-height: 1.2;
                 }
-                .mini-player-sep { color: #b3b3b3; }
-                .mini-player-artist-inline { color: #b3b3b3; font-weight: 500; }
+                .mini-player-sep { color: var(--spf-text-sub); }
+                .mini-player-artist-inline { color: var(--spf-text-sub); font-weight: 500; }
                 .mini-player-device-line {
                     display: flex;
                     align-items: center;
                     gap: 5px;
                     cursor: pointer;
-                    color: var(--spf-brand, #1ed760);
+                    color: var(--spf-brand-text);
                     font-size: var(--spf-text-sm, 12px);
                     font-weight: 700;
                     line-height: 1.2;
@@ -110,7 +110,7 @@ export class SpotifyMiniPlayer extends LitElement {
                 .mini-player-device-btn {
                     background: transparent;
                     border: none;
-                    color: #ffffff;
+                    color: var(--spf-text-main);
                     width: 38px;
                     height: 38px;
                     display: flex;
@@ -122,13 +122,13 @@ export class SpotifyMiniPlayer extends LitElement {
                     border-radius: 50%;
                     transition: transform 0.1s ease, color 0.15s ease;
                 }
-                .mini-player-device-btn.connected { color: var(--spf-brand, #1ed760); }
+                .mini-player-device-btn.connected { color: var(--spf-brand-text); }
                 .mini-player-device-btn:active { transform: scale(0.9); }
                 .mini-player-device-btn svg { width: 22px; height: 22px; }
                 .mini-player-play-btn {
                     background: transparent;
                     border: none;
-                    color: #ffffff;
+                    color: var(--spf-text-main);
                     width: 32px;
                     height: 32px;
                     display: flex;
@@ -154,11 +154,11 @@ export class SpotifyMiniPlayer extends LitElement {
                     left: 0;
                     right: 0;
                     height: 2px;
-                    background: rgba(255, 255, 255, 0.1);
+                    background: rgba(var(--spf-ink-rgb), 0.1);
                 }
                 .mini-player-progress-bar {
                     height: 100%;
-                    background: var(--spf-brand, #1ed760);
+                    background: var(--spf-brand);
                     width: 0%;
                     transition: width 0.5s linear;
                 }

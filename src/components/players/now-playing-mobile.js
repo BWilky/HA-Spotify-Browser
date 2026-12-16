@@ -50,8 +50,8 @@ export class SpotifyNowPlayingMobile extends LitElement {
                 padding: calc(12px + var(--spf-safe-top, 0px)) 20px 28px 20px;
                 box-sizing: border-box;
                 overflow: hidden;
-                color: #fff;
-                background: #101010;
+                color: var(--spf-on-art);
+                background: var(--spf-np-bg);
             }
 
             /* Vibrant album-art accent gradient (Spotify-style). The selectors are
@@ -63,13 +63,13 @@ export class SpotifyNowPlayingMobile extends LitElement {
                     rgb(var(--np-r) var(--np-g) var(--np-b)) 0%,
                     rgb(var(--np-r) var(--np-g) var(--np-b) / 0.55) 26%,
                     rgb(var(--np-r) var(--np-g) var(--np-b) / 0.12) 46%,
-                    #101010 72%);
+                    var(--spf-np-bg) 72%);
                 transition: --np-r 0.6s ease, --np-g 0.6s ease, --np-b 0.6s ease;
                 z-index: 0;
             }
             .np > .np-bg-overlay {
                 position: absolute; inset: 0;
-                background: linear-gradient(180deg, transparent 55%, rgba(0,0,0,0.45) 100%);
+                background: linear-gradient(180deg, transparent 55%, rgba(var(--spf-scrim-rgb), 0.45) 100%);
                 z-index: 0;
             }
             .np > * { position: relative; z-index: 1; }
@@ -86,7 +86,7 @@ export class SpotifyNowPlayingMobile extends LitElement {
                 max-width: 60%; text-align: center;
             }
             .icon-btn {
-                background: none; border: none; color: #fff; cursor: pointer;
+                background: none; border: none; color: var(--spf-on-art); cursor: pointer;
                 width: 40px; height: 40px; display: flex; align-items: center; justify-content: center;
                 flex-shrink: 0; padding: 0;
             }
@@ -107,7 +107,7 @@ export class SpotifyNowPlayingMobile extends LitElement {
                 aspect-ratio: 1 / 1;
                 border-radius: 8px;
                 background-size: cover; background-position: center;
-                background-color: var(--spf-skeleton-bg, #282828);
+                background-color: var(--spf-skeleton-bg);
                 transform: translate(-50%, -50%) translateX(var(--cx, 0px));
                 will-change: transform;
             }
@@ -115,7 +115,7 @@ export class SpotifyNowPlayingMobile extends LitElement {
                neighbours' shadows bleed in as vertical bands at the edges. The
                negative spread keeps it from extending past the art's left/right
                edges, so it grounds the art from below without side shading. */
-            .np-card.is-cur { box-shadow: 0 24px 40px -20px rgba(0,0,0,0.6); }
+            .np-card.is-cur { box-shadow: 0 24px 40px -20px rgba(var(--spf-shadow-rgb), 0.6); }
             .np-card.is-prev { --cx: calc(-1 * (min(78vw, 60vh, 420px) + 28px)); }
             .np-card.is-next { --cx: calc(min(78vw, 60vh, 420px) + 28px); }
 
@@ -130,36 +130,36 @@ export class SpotifyNowPlayingMobile extends LitElement {
                 white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
             }
             .np-artist {
-                font-size: var(--spf-text-md, 15px); color: rgba(255,255,255,0.7); margin-top: 2px;
+                font-size: var(--spf-text-md, 15px); color: rgba(var(--spf-on-art-rgb), 0.7); margin-top: 2px;
                 white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
             }
             .np-like {
                 flex-shrink: 0; width: 32px; height: 32px; border-radius: 50%;
-                border: 2px solid rgba(255,255,255,0.7); background: transparent;
-                color: rgba(255,255,255,0.8); cursor: pointer;
+                border: 2px solid rgba(var(--spf-on-art-rgb), 0.7); background: transparent;
+                color: rgba(var(--spf-on-art-rgb), 0.8); cursor: pointer;
                 display: flex; align-items: center; justify-content: center; padding: 0;
                 transition: all 0.15s ease;
             }
             .np-like svg { width: 18px; height: 18px; fill: currentColor; }
             .np-like.liked {
-                background: var(--spf-brand, #1ed760);
-                border-color: var(--spf-brand, #1ed760);
-                color: #000;
+                background: var(--spf-brand);
+                border-color: var(--spf-brand);
+                color: var(--spf-on-brand);
             }
 
             /* Progress */
             .np-progress { flex-shrink: 0; margin-top: 20px; }
             .np-bar {
                 position: relative; height: 5px; border-radius: 3px;
-                background: rgba(255,255,255,0.28); cursor: pointer;
+                background: rgba(var(--spf-on-art-rgb), 0.28); cursor: pointer;
             }
             .np-bar-fill {
                 position: absolute; top: 0; left: 0; height: 100%;
-                background: #fff; border-radius: 3px; width: 0%;
+                background: var(--spf-on-art); border-radius: 3px; width: 0%;
             }
             .np-times {
                 display: flex; justify-content: space-between;
-                font-size: var(--spf-text-xs, 11px); color: rgba(255,255,255,0.65); margin-top: 6px;
+                font-size: var(--spf-text-xs, 11px); color: rgba(var(--spf-on-art-rgb), 0.65); margin-top: 6px;
                 font-variant-numeric: tabular-nums;
             }
 
@@ -169,23 +169,23 @@ export class SpotifyNowPlayingMobile extends LitElement {
                 flex-shrink: 0; margin-top: 18px;
             }
             .ctrl-btn {
-                background: none; border: none; color: #fff; cursor: pointer;
+                background: none; border: none; color: var(--spf-on-art); cursor: pointer;
                 display: flex; align-items: center; justify-content: center; padding: 8px;
             }
             .ctrl-btn svg { width: 30px; height: 30px; fill: currentColor; }
-            .ctrl-btn.active { color: var(--spf-brand, #1ed760); }
+            .ctrl-btn.active { color: var(--spf-brand-text); }
             .ctrl-btn.active::after {
                 content: ''; display: block; position: absolute;
             }
             .np-play {
                 width: 68px; height: 68px; border-radius: 50%;
-                background: #fff; color: #000; border: none; cursor: pointer;
+                background: var(--spf-on-art); color: var(--spf-on-art-inverse); border: none; cursor: pointer;
                 display: flex; align-items: center; justify-content: center;
-                box-shadow: 0 6px 16px rgba(0,0,0,0.35);
+                box-shadow: 0 6px 16px rgba(var(--spf-shadow-rgb), 0.35);
                 transition: transform 0.12s ease;
             }
             .np-play:active { transform: scale(0.94); }
-            .np-play svg { width: 34px; height: 34px; fill: #000; }
+            .np-play svg { width: 34px; height: 34px; fill: var(--spf-on-art-inverse); }
 
             /* Bottom actions */
             .np-bottom {
@@ -195,9 +195,9 @@ export class SpotifyNowPlayingMobile extends LitElement {
             .np-device {
                 display: flex; align-items: center; gap: 8px;
                 background: none; border: none; cursor: pointer; padding: 0;
-                color: rgba(255,255,255,0.85); max-width: 70%;
+                color: rgba(var(--spf-on-art-rgb), 0.85); max-width: 70%;
             }
-            .np-device.connected { color: var(--spf-brand, #1ed760); }
+            .np-device.connected { color: var(--spf-brand-text); }
             .np-device svg { width: 20px; height: 20px; fill: currentColor; flex-shrink: 0; }
             .np-device-name {
                 font-size: var(--spf-text-base, 13.5px); font-weight: 700;

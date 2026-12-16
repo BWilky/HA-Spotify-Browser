@@ -23,7 +23,7 @@ export const listRowStyles = css`
     }
     .art.circle { border-radius: 50%; }
     .info { min-width: 0; }
-    .name { color: #fff; font-size: var(--spf-text-md, 15px); font-weight: 500; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .name { color: var(--spf-text-main); font-size: var(--spf-text-md, 15px); font-weight: 500; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     .name.playing { color: var(--spf-brand); }
     .sub { color: var(--spf-text-sub); font-size: var(--spf-text-base, 13.5px); margin-top: 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 
@@ -56,9 +56,9 @@ export const filterPillStyles = css`
     .pill {
         flex: 0 0 auto; border: none; cursor: pointer; white-space: nowrap;
         padding: 8px 16px; border-radius: 999px; font-size: var(--spf-text-base, 13.5px); font-weight: 700;
-        background: #232323; color: #fff;
+        background: var(--spf-bg-pill); color: var(--spf-text-main);
     }
-    .pill.active { background: #fff; color: #000; }
+    .pill.active { background: var(--spf-inverse-bg); color: var(--spf-on-inverse); }
 
     @media (max-width: 768px) {
         .pills { padding: 6px 16px 12px; }

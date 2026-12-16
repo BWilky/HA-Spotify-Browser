@@ -55,7 +55,7 @@ export class SpotifySlider extends LitElement {
                 position: absolute;
                 top: 0; left: 0;
                 height: 100%;
-                background: var(--spf-brand, #1ed760);
+                background: var(--spf-brand);
                 opacity: 0.9;
                 transition: width 0.1s linear;
                 /* Add a marker at the end */
@@ -68,7 +68,7 @@ export class SpotifySlider extends LitElement {
                 transform: translateY(-50%);
                 width: 4px;
                 height: 20px;
-                background: rgba(0,0,0,0.5);
+                background: rgba(var(--spf-scrim-rgb), 0.5);
                 border-radius: 2px;
                 pointer-events: none;
             }

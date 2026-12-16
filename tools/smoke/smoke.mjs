@@ -20,11 +20,44 @@ fs.mkdirSync(outDir, { recursive: true });
 const sleep = (ms) => new Promise(r => setTimeout(r, ms));
 const PNG = Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNkYPhfDwAChwGA60e6kgAAAABJRU5ErkJggg==', 'base64');
 
+// Computed colours of every element (through shadow roots, with ::before /
+// ::after / ::placeholder), captured beside each screenshot and written to
+// <label>-styles.json. Two builds that should look the same must produce the
+// same file: compare with `node tools/smoke/styles-diff.cjs a.json b.json`.
+const styleShots = {};
+const COLOR_PROPS = ['color', 'background-color', 'background-image', 'border-top-color', 'border-right-color', 'border-bottom-color', 'border-left-color', 'outline-color', 'box-shadow', 'text-shadow', 'fill', 'stroke', 'caret-color', 'text-decoration-color', '-webkit-text-fill-color', 'accent-color', 'scrollbar-color', 'backdrop-filter', 'filter', 'mask-image', '-webkit-mask-image'];
+function withStyles(page) {
+  const shoot = page.screenshot.bind(page);
+  page.screenshot = async (opts) => {
+    const key = path.basename(opts.path, '.png').slice(label.length + 1);
+    styleShots[key] = await page.evaluate((props) => {
+      const res = {};
+      const read = (el, pseudo, key) => { const cs = getComputedStyle(el, pseudo); if (pseudo && pseudo !== '::placeholder' && cs.content === 'none') return; res[key] = props.map(p => cs.getPropertyValue(p)).join(' | '); };
+      const walk = (root, prefix) => {
+        const seen = {};
+        for (const el of root.children) {
+          if (el.tagName === 'SCRIPT' || el.tagName === 'STYLE') continue;
+          const base = el.tagName.toLowerCase() + (typeof el.className === 'string' && el.className.trim() ? '.' + el.className.trim().split(/\s+/).sort().join('.') : '');
+          seen[base] = (seen[base] || 0) + 1;
+          const key = `${prefix}/${base}[${seen[base]}]`;
+          read(el, null, key); read(el, '::before', key + '::before'); read(el, '::after', key + '::after');
+          if (el.tagName === 'INPUT' || el.tagName === 'TEXTAREA') read(el, '::placeholder', key + '::placeholder');
+          if (el.shadowRoot) walk(el.shadowRoot, key + '/#shadow');
+          walk(el, key);
+        }
+      };
+      walk(document.body, '');
+      return res;
+    }, COLOR_PROPS);
+    return shoot(opts);
+  };
+}
+
 const browser = await chromium.launch();
 const out = { label, errors: [], images: {}, phases: {} };
 for (const vp of [{ name: 'desktop', width: 1400, height: 900 }, { name: 'mobile', width: 390, height: 844 }]) {
   const ctx = await browser.newContext({ viewport: { width: vp.width, height: vp.height }, deviceScaleFactor: 1, hasTouch: vp.name === 'mobile', isMobile: vp.name === 'mobile' });
-  const page = await ctx.newPage();
+  const page = await ctx.newPage(); withStyles(page);
   const imgs = {};
   await page.route('https://img.test/**', (route) => { const m = route.request().url().match(/img\.test\/(\d+)\//); const k = m ? m[1] : '?'; imgs[k] = (imgs[k] || 0) + 1; route.fulfill({ status: 200, contentType: 'image/png', body: PNG }); });
   await page.route(/^https?:\/\/(?!img\.test)/, (route) => route.abort());
@@ -294,7 +327,7 @@ for (const vp of [{ name: 'desktop', width: 1400, height: 900 }, { name: 'mobile
 // headless Chromium otherwise reads as low-power, see detectLite).
 async function variant(name, cardConfig, walk) {
   const ctx = await browser.newContext({ viewport: { width: 1400, height: 900 }, deviceScaleFactor: 1 });
-  const page = await ctx.newPage();
+  const page = await ctx.newPage(); withStyles(page);
   await page.route('https://img.test/**', (route) => route.fulfill({ status: 200, contentType: 'image/png', body: PNG }));
   await page.route(/^https?:\/\/(?!img\.test)/, (route) => route.abort());
   page.on('pageerror', (e) => out.errors.push(`[${name}] pageerror: ${String(e.stack || e).slice(0, 500)}`));
@@ -334,4 +367,6 @@ await variant('desktop_full_power', { entity: 'media_player.spotify_test', appea
 });
 await browser.close();
 fs.writeFileSync(path.join(outDir, `${label}.json`), JSON.stringify(out, null, 2));
+fs.writeFileSync(path.join(outDir, `${label}-styles.json`), JSON.stringify(styleShots, null, 1));
 console.log(JSON.stringify(out, null, 1));
+console.log('styles:', Object.entries(styleShots).map(([k, v]) => `${k}=${Object.keys(v).length}`).join(' '));

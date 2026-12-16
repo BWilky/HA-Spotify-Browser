@@ -6,7 +6,7 @@ import '../bottom-sheet.js';
 
 /**
  * Spotify-style "Add to playlist" sheet: near-full-height, multi-select.
- * Header (Cancel / Add to playlist), a white "New playlist" pill, a
+ * Header (Cancel / Add to playlist), a var(--spf-text-main) "New playlist" pill, a
  * "Find playlist" filter, then Liked Songs + the current account's OWN
  * playlists with selection circles. A floating green Done applies everything
  * at once: liked-state toggle via track favorites, adds to each selected
@@ -56,15 +56,15 @@ export class SpotifyPlaylistPicker extends LitElement {
             .hdr-cancel {
                 position: absolute; left: 0;
                 background: transparent; border: none; cursor: pointer;
-                color: var(--spf-text-main, #fff);
+                color: var(--spf-text-main);
                 font-size: var(--spf-text-md, 15px); font-weight: 700; font-family: inherit;
                 padding: 6px 4px;
             }
-            .hdr-title { font-size: var(--spf-text-lg, 17px); font-weight: 900; color: var(--spf-text-main, #fff); }
+            .hdr-title { font-size: var(--spf-text-lg, 17px); font-weight: 900; color: var(--spf-text-main); }
 
             .newpl-row { display: flex; justify-content: center; flex-shrink: 0; margin: 2px 0 18px; }
             .newpl {
-                background: #fff; color: #000;
+                background: var(--spf-inverse-bg); color: var(--spf-on-inverse);
                 border: none; border-radius: 999px;
                 font-size: var(--spf-text-md, 15px); font-weight: 700; font-family: inherit;
                 padding: 13px 30px; cursor: pointer;
@@ -75,29 +75,29 @@ export class SpotifyPlaylistPicker extends LitElement {
             .search {
                 flex-shrink: 0;
                 display: flex; align-items: center; gap: 10px;
-                background: var(--spf-bg-card-hover, #2a2a2a);
+                background: var(--spf-bg-card-hover);
                 border-radius: 8px;
                 padding: 11px 12px;
                 margin-bottom: 14px;
             }
-            .search svg { width: 18px; height: 18px; flex-shrink: 0; stroke: var(--spf-text-sub, #b3b3b3); }
+            .search svg { width: 18px; height: 18px; flex-shrink: 0; stroke: var(--spf-text-sub); }
             .search input {
                 flex: 1; min-width: 0;
                 background: transparent; border: none; outline: none;
-                color: var(--spf-text-main, #fff);
+                color: var(--spf-text-main);
                 font-size: var(--spf-text-md, 15px); font-family: inherit;
             }
-            .search input::placeholder { color: var(--spf-text-sub, #b3b3b3); }
+            .search input::placeholder { color: var(--spf-text-sub); }
 
             .list-label {
                 flex-shrink: 0;
                 display: flex; align-items: center; gap: 8px;
                 background: none; border: none; cursor: pointer;
                 font-size: var(--spf-text-base, 13.5px); font-weight: 700; font-family: inherit;
-                color: var(--spf-text-main, #fff);
+                color: var(--spf-text-main);
                 padding: 2px 0 8px;
             }
-            .list-label svg { color: var(--spf-text-sub, #b3b3b3); flex-shrink: 0; }
+            .list-label svg { color: var(--spf-text-sub); flex-shrink: 0; }
 
             .list {
                 overflow-y: auto;
@@ -111,39 +111,39 @@ export class SpotifyPlaylistPicker extends LitElement {
                 cursor: pointer;
                 border-radius: 6px;
             }
-            .row:hover { background: var(--spf-hover-white, rgba(255,255,255,0.08)); }
+            .row:hover { background: var(--spf-hover-white); }
             .row.busy { opacity: 0.5; pointer-events: none; }
             .art {
                 width: 52px; height: 52px; border-radius: 4px; flex-shrink: 0;
                 background-size: cover; background-position: center;
-                background-color: #333;
+                background-color: var(--spf-art-placeholder);
                 display: flex; align-items: center; justify-content: center;
             }
             .art.liked { background: linear-gradient(135deg, #4733f0, #8fb5f5); }
-            .art.liked svg { width: 22px; height: 22px; fill: #fff; }
+            .art.liked svg { width: 22px; height: 22px; fill: var(--spf-on-media); }
             .row-text { min-width: 0; flex: 1; }
             .row-name {
-                font-size: var(--spf-text-md, 15px); font-weight: 700; color: var(--spf-text-main, #fff);
+                font-size: var(--spf-text-md, 15px); font-weight: 700; color: var(--spf-text-main);
                 white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
             }
-            .row-sub { font-size: var(--spf-text-base, 13.5px); color: var(--spf-text-sub, #b3b3b3); margin-top: 2px; }
+            .row-sub { font-size: var(--spf-text-base, 13.5px); color: var(--spf-text-sub); margin-top: 2px; }
 
             .sel {
                 flex-shrink: 0;
                 width: 26px; height: 26px; border-radius: 50%;
-                border: 1.5px solid var(--spf-text-sub, #b3b3b3);
+                border: 1.5px solid var(--spf-text-sub);
                 box-sizing: border-box;
                 display: flex; align-items: center; justify-content: center;
             }
             .row.selected .sel {
-                background: var(--spf-brand, #1ed760);
-                border-color: var(--spf-brand, #1ed760);
+                background: var(--spf-brand);
+                border-color: var(--spf-brand);
             }
-            .sel svg { width: 15px; height: 15px; fill: #000; display: none; }
+            .sel svg { width: 15px; height: 15px; fill: var(--spf-on-brand); display: none; }
             .row.selected .sel svg { display: block; }
 
             .empty, .loading-row {
-                text-align: center; color: var(--spf-text-sub, #b3b3b3);
+                text-align: center; color: var(--spf-text-sub);
                 padding: 28px 0; font-size: var(--spf-text-base, 13.5px);
             }
 
@@ -157,11 +157,11 @@ export class SpotifyPlaylistPicker extends LitElement {
             }
             .done-btn {
                 pointer-events: auto;
-                background: var(--spf-brand, #1ed760); color: #000;
+                background: var(--spf-brand); color: var(--spf-on-brand);
                 border: none; border-radius: 999px;
                 font-size: var(--spf-text-md, 15px); font-weight: 700; font-family: inherit;
                 padding: 14px 44px; cursor: pointer;
-                box-shadow: 0 8px 24px rgba(0,0,0,0.5);
+                box-shadow: 0 8px 24px rgba(var(--spf-shadow-rgb), 0.5);
                 transition: transform 0.15s ease, opacity 0.15s ease;
             }
             .done-btn:active { transform: scale(0.97); }

@@ -34,7 +34,7 @@ export class SpotifyDeviceManagerPopup extends LitElement {
             }
             .done {
                 background: none; border: none; cursor: pointer;
-                color: var(--spf-text-main, #fff);
+                color: var(--spf-text-main);
                 font: inherit; font-size: var(--spf-text-md, 15px); font-weight: 700;
                 min-height: 44px; padding: 0 4px;
             }
@@ -53,7 +53,7 @@ export class SpotifyDeviceManagerPopup extends LitElement {
                 margin: 22px 0 4px;
                 font-size: var(--spf-text-xs, 11px); font-weight: 700;
                 letter-spacing: 0.08em; text-transform: uppercase;
-                color: var(--spf-text-sub, #b3b3b3);
+                color: var(--spf-text-sub);
                 min-height: 20px;
             }
             .label:first-child { margin-top: 4px; }
@@ -62,14 +62,14 @@ export class SpotifyDeviceManagerPopup extends LitElement {
             .row {
                 display: flex; align-items: center;
                 min-height: 60px;
-                border-bottom: 1px solid rgba(255,255,255,0.08);
+                border-bottom: 1px solid rgba(var(--spf-ink-rgb), 0.08);
                 position: relative;
                 transition: transform 0.15s ease;
             }
             .row.dragging {
                 transition: none;
-                background: #282828;
-                box-shadow: 0 8px 24px rgba(0,0,0,0.5);
+                background: var(--spf-bg-elevated);
+                box-shadow: 0 8px 24px rgba(var(--spf-shadow-rgb), 0.5);
                 border-radius: 8px;
                 border-bottom-color: transparent;
                 z-index: 1;
@@ -80,19 +80,19 @@ export class SpotifyDeviceManagerPopup extends LitElement {
                 flex-shrink: 0;
                 width: 44px; height: 44px;
                 background: none; border: none; padding: 0;
-                color: var(--spf-text-sub, #b3b3b3);
+                color: var(--spf-text-sub);
                 display: flex; align-items: center; justify-content: center;
                 cursor: pointer;
                 -webkit-tap-highlight-color: transparent;
             }
             .grip { touch-action: none; cursor: grab; }
-            @media (hover: hover) { .more:hover { color: #fff; } }
+            @media (hover: hover) { .more:hover { color: var(--spf-text-main); } }
             .grip svg, .more svg { width: 22px; height: 22px; fill: currentColor; }
 
             .text { flex: 1; min-width: 0; padding: 8px 0; }
             .name {
                 font-size: var(--spf-text-md, 15px); font-weight: 700;
-                color: var(--spf-text-main, #fff);
+                color: var(--spf-text-main);
                 white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
                 cursor: text;
             }
@@ -100,34 +100,34 @@ export class SpotifyDeviceManagerPopup extends LitElement {
                 display: flex; align-items: center; gap: 4px;
                 margin-top: 2px;
                 font-size: var(--spf-text-sm, 12px);
-                color: var(--spf-text-sub, #b3b3b3);
+                color: var(--spf-text-sub);
                 white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
             }
-            .sub.default { color: var(--spf-brand, #1ed760); }
+            .sub.default { color: var(--spf-brand-text); }
             .sub svg { width: 12px; height: 12px; fill: currentColor; flex-shrink: 0; }
 
             .name-input {
                 width: 100%; box-sizing: border-box;
                 background: transparent;
-                border: none; border-bottom: 1px solid rgba(255,255,255,0.35);
-                color: var(--spf-text-main, #fff);
+                border: none; border-bottom: 1px solid rgba(var(--spf-ink-rgb), 0.35);
+                color: var(--spf-text-main);
                 font: inherit; font-size: var(--spf-text-md, 15px); font-weight: 700;
                 padding: 0 0 2px; margin: 0;
                 outline: none;
-                caret-color: var(--spf-brand, #1ed760);
+                caret-color: var(--spf-brand-text);
             }
-            .name-input:focus { border-bottom-color: var(--spf-brand, #1ed760); }
+            .name-input:focus { border-bottom-color: var(--spf-brand-text); }
 
             /* ---- Settings ---- */
             .set {
                 display: flex; align-items: center; gap: 12px;
                 min-height: 64px;
-                border-bottom: 1px solid rgba(255,255,255,0.08);
+                border-bottom: 1px solid rgba(var(--spf-ink-rgb), 0.08);
             }
             .set.child { padding-left: 16px; }
             .set-text { flex: 1; min-width: 0; padding: 10px 0; }
-            .set-label { font-size: var(--spf-text-md, 15px); font-weight: 700; color: var(--spf-text-main, #fff); }
-            .set-desc { font-size: var(--spf-text-sm, 12px); color: var(--spf-text-sub, #b3b3b3); margin-top: 2px; line-height: 1.35; }
+            .set-label { font-size: var(--spf-text-md, 15px); font-weight: 700; color: var(--spf-text-main); }
+            .set-desc { font-size: var(--spf-text-sm, 12px); color: var(--spf-text-sub); margin-top: 2px; line-height: 1.35; }
 
             .switch {
                 position: relative; flex-shrink: 0;
@@ -141,23 +141,23 @@ export class SpotifyDeviceManagerPopup extends LitElement {
             .knob {
                 position: absolute; left: 0; top: 9px;
                 width: 44px; height: 26px; border-radius: 13px;
-                background: #535353;
+                background: var(--spf-switch-off);
                 transition: background 0.2s;
             }
             .knob::before {
                 content: ""; position: absolute;
                 left: 2px; top: 2px; width: 22px; height: 22px; border-radius: 50%;
-                background: #fff;
+                background: var(--spf-thumb);
                 transition: transform 0.2s;
             }
-            .switch input:checked + .knob { background: var(--spf-brand, #1ed760); }
+            .switch input:checked + .knob { background: var(--spf-brand); }
             .switch input:checked + .knob::before { transform: translateX(18px); }
 
             /* ---- Network devices ---- */
             .refresh {
                 width: 44px; height: 44px;
                 background: none; border: none; padding: 0; cursor: pointer;
-                color: var(--spf-text-sub, #b3b3b3);
+                color: var(--spf-text-sub);
                 display: flex; align-items: center; justify-content: center;
             }
             .refresh svg { width: 20px; height: 20px; fill: currentColor; }
@@ -166,7 +166,7 @@ export class SpotifyDeviceManagerPopup extends LitElement {
             .ic {
                 flex-shrink: 0; width: 44px;
                 display: flex; align-items: center; justify-content: center;
-                color: rgba(255,255,255,0.85);
+                color: rgba(var(--spf-ink-rgb), 0.85);
             }
             .ic svg { width: 26px; height: 26px; fill: currentColor; }
             /* 44px tap target; the visible pill is drawn by ::before inside it. */
@@ -174,23 +174,23 @@ export class SpotifyDeviceManagerPopup extends LitElement {
                 position: relative; flex-shrink: 0;
                 min-height: 44px; margin-left: 8px; padding: 0 14px;
                 background: none; border: none;
-                color: var(--spf-text-main, #fff);
+                color: var(--spf-text-main);
                 font: inherit; font-size: var(--spf-text-sm, 12px); font-weight: 700;
                 cursor: pointer;
                 -webkit-tap-highlight-color: transparent;
             }
             .add::before {
                 content: ""; position: absolute; left: 0; right: 0; top: 7px; bottom: 7px;
-                border: 1px solid rgba(255,255,255,0.3); border-radius: 999px;
+                border: 1px solid rgba(var(--spf-ink-rgb), 0.3); border-radius: 999px;
             }
-            .add:active::before { background: rgba(255,255,255,0.12); }
-            @media (hover: hover) { .add:hover::before { border-color: #fff; } }
+            .add:active::before { background: rgba(var(--spf-ink-rgb), 0.12); }
+            @media (hover: hover) { .add:hover::before { border-color: var(--spf-text-main); } }
 
             /* ---- Remove all ---- */
             .reset {
                 width: 100%; min-height: 56px; margin-top: 12px;
                 background: none; border: none; cursor: pointer;
-                color: #f15e6c;
+                color: var(--spf-danger);
                 font: inherit; font-size: var(--spf-text-base, 13.5px); font-weight: 700;
             }
             .reset:active { opacity: 0.6; }

@@ -22,9 +22,9 @@ export const libraryStyles = css`
         padding: calc(var(--spf-safe-top, 0px) + 12px) 16px 8px;
         background: var(--spf-bg);
     }
-    .l-title { flex: 1; min-width: 0; font-size: var(--spf-text-xl, 22px); font-weight: 900; color: #fff; }
+    .l-title { flex: 1; min-width: 0; font-size: var(--spf-text-xl, 22px); font-weight: 900; color: var(--spf-text-main); }
     .l-icon-btn {
-        flex: 0 0 auto; background: none; border: none; color: #fff; cursor: pointer;
+        flex: 0 0 auto; background: none; border: none; color: var(--spf-text-main); cursor: pointer;
         padding: 6px; display: flex; align-items: center; justify-content: center;
     }
     @media (hover: hover) { .l-icon-btn:hover { color: var(--spf-text-sub); } }
@@ -37,13 +37,13 @@ export const libraryStyles = css`
         width: 40px; height: 40px; padding: 0;
         display: flex; align-items: center; justify-content: center;
     }
-    @media (hover: hover) { .row-menu-btn:hover { color: #fff; } }
+    @media (hover: hover) { .row-menu-btn:hover { color: var(--spf-text-main); } }
     .art.liked {
         background: linear-gradient(135deg, #4a35d6 0%, #8d7bf0 100%);
         display: flex; align-items: center; justify-content: center;
     }
     /* Sizes and colours the shared heartIcon(true) (its 18px / currentColor attributes give way). */
-    .art.liked svg { width: 26px; height: 26px; fill: #fff; }
+    .art.liked svg { width: 26px; height: 26px; fill: var(--spf-on-media); }
     /* Flex so the Liked Songs row can lead its subtitle with a pin icon. */
     .sub { display: flex; align-items: center; gap: 5px; }
     .sub .pin { color: var(--spf-brand); flex: 0 0 auto; }

@@ -12,7 +12,7 @@ function recentPillSkeleton() {
     return html`
       <div class="recent-pill skeleton-pulse">
         <div class="recent-pill-img"></div>
-        <div class="recent-pill-text" style="width: 60%; height: 12px; background: #333; border-radius: 4px;"></div>
+        <div class="recent-pill-text" style="width: 60%; height: 12px; background: var(--spf-art-placeholder); border-radius: 4px;"></div>
       </div>
     `;
 }
@@ -256,7 +256,7 @@ class SpotifyHome extends LitElement {
         return html`
         <div class="recent-pill interactive" @click=${() => this._onItemClick(item, item.type)}>
             <div class="recent-pill-img" style="background-image: url('${img}');">
-                 ${isPlaying ? html`<div class="play-btn-overlay mini" style="opacity: 1; background: rgba(0,0,0,0.7);">${playingBarsIcon(18)}</div>` : ''}
+                 ${isPlaying ? html`<div class="play-btn-overlay mini" style="opacity: 1; background: rgba(var(--spf-scrim-rgb), 0.7);">${playingBarsIcon(18)}</div>` : ''}
             </div>
             <div class="recent-pill-text" style="${isPlaying ? 'color: var(--spf-brand); font-weight: bold;' : ''}">${title}</div>
             ${contextPlaying ? html`<div class="pill-eq" aria-label="Now playing">${playingBarsIcon(18)}</div>` : ''}

@@ -15,7 +15,7 @@ export const headerStyles = css`
     .dropdown-menu {
         position: absolute; top: calc(60px + var(--spf-safe-top)); right: 60px;
         background: var(--spf-bg-card-hover); border-radius: 8px;
-        width: 180px; box-shadow: 0 8px 24px rgba(0,0,0,0.5);
+        width: 180px; box-shadow: 0 8px 24px rgba(var(--spf-shadow-rgb), 0.5);
         display: none; flex-direction: column; z-index: 30;
     }
     .dropdown-menu.visible { display: flex; }
@@ -42,7 +42,7 @@ export const headerStyles = css`
         padding-top: var(--spf-safe-top, 0px); /* Push content below Dynamic Island */
         display: flex; justify-content: space-between; align-items: center;
         padding-left: 24px; padding-right: 24px; padding-bottom: 0;
-        background: rgba(18, 18, 18, 1);
+        background: rgba(var(--spf-bg-rgb), 1);
         border-bottom: none !important; /* Force removal */
         z-index: 110; 
         box-sizing: border-box;
@@ -54,7 +54,7 @@ export const headerStyles = css`
     }
 
     .header.transparent {
-        background: rgba(18, 18, 18, var(--header-alpha, 0));
+        background: rgba(var(--spf-bg-rgb), var(--header-alpha, 0));
         box-shadow: none;
         /* Ensure transition applies here too */
         transition: background-color 0.3s ease, border-bottom 0.3s ease, backdrop-filter 0.3s ease;
@@ -87,7 +87,7 @@ export const headerStyles = css`
         background-color: var(--spf-bg-card-hover);
         border: none; padding: 0; cursor: default;
         display: flex; align-items: center; justify-content: center;
-        color: rgba(255,255,255,0.85);
+        color: rgba(var(--spf-ink-rgb), 0.85);
         transition: transform 0.1s ease, box-shadow 0.2s ease;
     }
     .header-avatar.switchable { cursor: pointer; }
@@ -116,7 +116,7 @@ export const headerStyles = css`
     @media (hover: hover) { .search-container:not(.active):hover { background: var(--spf-hover-white); } }
     
     .search-container.active {
-        width: 240px; background: var(--spf-text-main); border-radius: 20px;
+        width: 240px; background: var(--spf-inverse-bg); border-radius: 20px;
         padding: 0 8px; justify-content: flex-start; 
     }
     .search-icon-btn {
@@ -127,11 +127,11 @@ export const headerStyles = css`
         flex-shrink: 0; position: relative; z-index: 2; 
     }
     .search-icon-btn svg { transform: translate(1px, 1px); }
-    .search-container.active .search-icon-btn { color: #000; width: 32px; }
+    .search-container.active .search-icon-btn { color: var(--spf-on-inverse); width: 32px; }
 
     .search-input {
         background: transparent !important; border: none; outline: none;
-        color: #000; font-size: var(--spf-text-base, 13.5px); opacity: 0; width: 0; min-width: 0; 
+        color: var(--spf-on-inverse); font-size: var(--spf-text-base, 13.5px); opacity: 0; width: 0; min-width: 0; 
         padding: 0; margin: 0; pointer-events: none; position: relative; z-index: 1; 
         transition: opacity 0.2s, width 0.3s ease; line-height: 40px; 
     }

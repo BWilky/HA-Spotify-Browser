@@ -51,7 +51,7 @@ export class SpotifyPlaylistCreateSheet extends LitElement {
             }
             .close-btn {
                 background: transparent; border: none; cursor: pointer;
-                color: var(--spf-text-main, #fff);
+                color: var(--spf-text-main);
                 width: 44px; height: 44px;
                 display: flex; align-items: center; justify-content: center;
             }
@@ -60,7 +60,7 @@ export class SpotifyPlaylistCreateSheet extends LitElement {
             .heading {
                 margin: 10vh 0 0;
                 font-size: var(--spf-text-xl, 22px); font-weight: 900;
-                color: var(--spf-text-main, #fff);
+                color: var(--spf-text-main);
                 text-align: center;
             }
 
@@ -69,21 +69,21 @@ export class SpotifyPlaylistCreateSheet extends LitElement {
                 margin-top: 48px;
                 background: transparent;
                 border: none;
-                border-bottom: 1px solid rgba(255,255,255,0.35);
-                color: var(--spf-text-main, #fff);
+                border-bottom: 1px solid rgba(var(--spf-ink-rgb), 0.35);
+                color: var(--spf-text-main);
                 font-size: var(--spf-text-hero, 34px); font-weight: 900; font-family: inherit;
                 text-align: center;
                 padding: 4px 8px 12px;
                 outline: none;
-                caret-color: var(--spf-brand, #1ed760);
+                caret-color: var(--spf-brand-text);
             }
-            .name-input::placeholder { color: rgba(255,255,255,0.35); }
-            .name-input:focus { border-bottom-color: rgba(255,255,255,0.6); }
+            .name-input::placeholder { color: rgba(var(--spf-ink-rgb), 0.35); }
+            .name-input:focus { border-bottom-color: rgba(var(--spf-ink-rgb), 0.6); }
 
             .create-btn {
                 margin-top: 44px;
-                background: var(--spf-brand, #1ed760);
-                color: #000;
+                background: var(--spf-brand);
+                color: var(--spf-on-brand);
                 border: none; border-radius: 999px;
                 font-size: var(--spf-text-md, 15px); font-weight: 700; font-family: inherit;
                 padding: 14px 40px;

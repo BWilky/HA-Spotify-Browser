@@ -37,10 +37,10 @@ export class SpotifyQueuePanel extends LitElement {
             .q-head { flex-shrink: 0; margin-bottom: 8px; }
             .q-title { font-size: var(--spf-text-2xl, 26px); font-weight: 900; }
             .q-sub {
-                font-size: var(--spf-text-base, 13.5px); color: var(--spf-text-sub, #b3b3b3); margin-top: 2px;
+                font-size: var(--spf-text-base, 13.5px); color: var(--spf-text-sub); margin-top: 2px;
                 white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
             }
-            .q-sub b { color: #fff; font-weight: 700; }
+            .q-sub b { color: var(--spf-text-main); font-weight: 700; }
 
             .q-scroll {
                 flex: 1; min-height: 0;
@@ -55,40 +55,40 @@ export class SpotifyQueuePanel extends LitElement {
             .art {
                 width: 52px; height: 52px; border-radius: 4px; flex-shrink: 0;
                 background-size: cover; background-position: center;
-                background-color: var(--spf-skeleton-bg, #282828);
+                background-color: var(--spf-skeleton-bg);
             }
             .meta { flex: 1; min-width: 0; }
             .name {
-                font-size: var(--spf-text-md, 15px); font-weight: 700; color: #fff;
+                font-size: var(--spf-text-md, 15px); font-weight: 700; color: var(--spf-text-main);
                 white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
                 display: flex; align-items: center; gap: 8px;
             }
             .sub {
-                font-size: var(--spf-text-base, 13.5px); color: var(--spf-text-sub, #b3b3b3); margin-top: 2px;
+                font-size: var(--spf-text-base, 13.5px); color: var(--spf-text-sub); margin-top: 2px;
                 white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
             }
-            .row.now .name { color: var(--spf-brand, #1ed760); }
+            .row.now .name { color: var(--spf-brand-text); }
             .eq { width: 16px; height: 16px; flex-shrink: 0; display: inline-flex; }
-            .eq svg { width: 100%; height: 100%; fill: var(--spf-brand, #1ed760); }
+            .eq svg { width: 100%; height: 100%; fill: var(--spf-brand-text); }
 
             .np-toggle {
                 flex-shrink: 0; width: 44px; height: 44px; border-radius: 50%;
-                background: #fff; color: #000; border: none; cursor: pointer;
+                background: var(--spf-inverse-bg); color: var(--spf-on-inverse); border: none; cursor: pointer;
                 display: flex; align-items: center; justify-content: center;
             }
             .np-toggle:active { transform: scale(0.94); }
-            .np-toggle svg { width: 22px; height: 22px; fill: #000; }
+            .np-toggle svg { width: 22px; height: 22px; fill: var(--spf-on-inverse); }
 
             .row-menu-btn {
                 flex-shrink: 0; width: 40px; height: 40px;
                 background: transparent; border: none; cursor: pointer;
                 display: flex; align-items: center; justify-content: center;
-                color: var(--spf-text-sub, #b3b3b3);
+                color: var(--spf-text-sub);
             }
-            .row-menu-btn:hover { color: var(--spf-text-main, #fff); }
+            .row-menu-btn:hover { color: var(--spf-text-main); }
             .row-menu-btn svg { fill: currentColor; }
 
-            .empty { text-align: center; color: var(--spf-text-sub, #b3b3b3); padding: 40px 0; font-size: var(--spf-text-base, 13.5px); }
+            .empty { text-align: center; color: var(--spf-text-sub); padding: 40px 0; font-size: var(--spf-text-base, 13.5px); }
 
             /* Bottom tab switch */
             .tabs {
@@ -96,11 +96,11 @@ export class SpotifyQueuePanel extends LitElement {
             }
             .tab {
                 flex: 1; padding: 12px; border-radius: 8px; cursor: pointer;
-                background: rgba(255,255,255,0.08); color: var(--spf-text-sub, #b3b3b3);
+                background: rgba(var(--spf-ink-rgb), 0.08); color: var(--spf-text-sub);
                 border: none; font-size: var(--spf-text-base, 13.5px); font-weight: 700; text-align: center;
                 transition: color 0.15s ease, background 0.15s ease;
             }
-            .tab.active { background: rgba(255,255,255,0.18); color: #fff; }
+            .tab.active { background: rgba(var(--spf-ink-rgb), 0.18); color: var(--spf-text-main); }
         `];
     }
 

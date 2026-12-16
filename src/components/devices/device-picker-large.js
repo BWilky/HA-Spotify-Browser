@@ -28,7 +28,7 @@ export class SpotifyDevicePickerLarge extends LitElement {
             .x {
                 width: 44px; height: 44px;
                 background: none; border: none; padding: 0; cursor: pointer;
-                color: var(--spf-text-main, #fff);
+                color: var(--spf-text-main);
                 display: flex; align-items: center; justify-content: center;
             }
             .x svg { width: 24px; height: 24px; fill: currentColor; }
@@ -44,21 +44,21 @@ export class SpotifyDevicePickerLarge extends LitElement {
             .foot {
                 flex-shrink: 0;
                 display: flex;
-                border-top: 1px solid rgba(255,255,255,0.08);
+                border-top: 1px solid rgba(var(--spf-ink-rgb), 0.08);
                 margin-top: 6px;
             }
             .act {
                 flex: 1; min-height: 52px;
                 display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px;
                 background: none; border: none; cursor: pointer;
-                color: var(--spf-text-sub, #b3b3b3);
+                color: var(--spf-text-sub);
                 font: inherit; font-size: var(--spf-text-sm, 12px); font-weight: 700;
                 text-align: center; padding: 8px 4px;
                 -webkit-tap-highlight-color: transparent;
             }
             .act svg { width: 18px; height: 18px; fill: currentColor; }
-            .act:active, .act.on { color: #fff; }
-            @media (hover: hover) { .act:hover { color: #fff; } }
+            .act:active, .act.on { color: var(--spf-text-main); }
+            @media (hover: hover) { .act:hover { color: var(--spf-text-main); } }
         `];
     }
 

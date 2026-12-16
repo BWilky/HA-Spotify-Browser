@@ -24,7 +24,7 @@ export const sheetStyles = css`
 
     .title { font-size: var(--spf-text-2xl, 26px); font-weight: 900; margin: 0 0 18px; flex-shrink: 0; }
 
-    .empty { text-align: center; color: var(--spf-text-sub, #b3b3b3); padding: 28px 0; font-size: var(--spf-text-base, 13.5px); }
+    .empty { text-align: center; color: var(--spf-text-sub); padding: 28px 0; font-size: var(--spf-text-base, 13.5px); }
 `;
 
 /**
@@ -39,11 +39,11 @@ export const dialogSheetStyles = css`
     .title {
         margin: 0;
         font-size: var(--spf-text-xl, 22px); font-weight: 900;
-        color: var(--spf-text-main, #fff);
+        color: var(--spf-text-main);
     }
 
     .empty {
-        text-align: center; color: var(--spf-text-sub, #b3b3b3);
+        text-align: center; color: var(--spf-text-sub);
         padding: 28px 12px; font-size: var(--spf-text-base, 13.5px); line-height: 1.5;
     }
 `;

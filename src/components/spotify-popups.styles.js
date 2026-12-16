@@ -32,7 +32,7 @@ export const popupsStyles = css`
         background: var(--spf-bg-card); border: 1px solid var(--spf-border);
         border-radius: 12px; width: 85%; max-width: 320px;
         padding: 24px; text-align: center;
-        box-shadow: 0 12px 40px rgba(0,0,0,0.8);
+        box-shadow: 0 12px 40px rgba(var(--spf-shadow-rgb), 0.8);
         transform: scale(0.9); transition: transform 0.2s cubic-bezier(0.2, 0.8, 0.2, 1);
     }
     .alert-content.mini { max-width: 260px; padding: 20px; }
@@ -51,7 +51,7 @@ export const popupsStyles = css`
         transition: background 0.2s;
     }
     .alert-btn:hover { background: var(--spf-hover-white); }
-    .alert-btn.primary { background: var(--spf-brand); border-color: var(--spf-brand); color: black; }
+    .alert-btn.primary { background: var(--spf-brand); border-color: var(--spf-brand); color: var(--spf-on-brand); }
     .alert-btn.primary:hover { background: var(--spf-brand-hover); }
 
 `;

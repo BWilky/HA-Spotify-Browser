@@ -170,7 +170,7 @@ export function renderCarouselSection({
             <div class="section-header">
                 <div style="display: flex; align-items: center;">
                     <h3 class="section-title">${title}</h3>
-                    ${onToggle ? html`<button class="icon-btn expand-btn" @click=${onToggle} aria-label="Toggle View" style="background:none; border:none; color:var(--secondary-text-color, #b3b3b3); cursor:pointer; margin-left: 8px; padding: 4px; display: flex; align-items: center;">
+                    ${onToggle ? html`<button class="icon-btn expand-btn" @click=${onToggle} aria-label="Toggle View" style="background:none; border:none; color:var(--secondary-text-color, var(--spf-text-sub)); cursor:pointer; margin-left: 8px; padding: 4px; display: flex; align-items: center;">
                         <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="transform: rotate(${expanded ? 180 : 0}deg);">
                             <polyline points="6 9 12 15 18 9"></polyline>
                         </svg>
@@ -304,8 +304,8 @@ export function renderPillSkeletonTemplate() {
 export function renderTrackSkeletonTemplate() {
     return html`
         <div class="track-row skeleton-pulse" style="pointer-events: none;">
-            <div class="track-num" style="width: 16px; height: 16px; background: rgba(255,255,255,0.1); border-radius: 4px;"></div>
-            <div class="track-art-small" style="width: 40px; height: 40px; background: rgba(255,255,255,0.1); border-radius: 4px; margin-right: 12px;"></div>
+            <div class="track-num" style="width: 16px; height: 16px; background: rgba(var(--spf-ink-rgb), 0.1); border-radius: 4px;"></div>
+            <div class="track-art-small" style="width: 40px; height: 40px; background: rgba(var(--spf-ink-rgb), 0.1); border-radius: 4px; margin-right: 12px;"></div>
             <div class="track-info">
                 <div class="card-text-sk" style="width: 40%; margin-bottom: 6px;"></div>
                 <div class="card-text-sk short" style="width: 25%;"></div>
@@ -354,7 +354,7 @@ export function renderTrackRowTemplate(track, index, clickHandler, options = {})
     // Title: the inline equalizer on the playing row; a white title on
     // playlist (non-album) rows.
     const titleBlock = html`
-        <div class="track-name" style="${isPlaying ? '' : (isAlbum ? '' : 'color: white;')}">
+        <div class="track-name" style="${isPlaying ? '' : (isAlbum ? '' : 'color: var(--spf-text-main);')}">
             ${isPlaying ? html`<div class="track-eq" aria-label="Now playing"><span></span><span></span><span></span></div>` : ''}
             <span class="track-name-text">${track.name}</span>
         </div>`;

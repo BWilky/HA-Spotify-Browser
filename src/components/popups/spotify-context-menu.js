@@ -73,24 +73,24 @@ class SpotifyContextMenu extends LitElement {
             .menu-header {
                 display: flex; align-items: center; gap: 13px;
                 padding: 4px 4px 12px;
-                border-bottom: 1px solid rgba(255,255,255,0.1);
+                border-bottom: 1px solid rgba(var(--spf-ink-rgb), 0.1);
                 margin-bottom: 6px;
             }
             .menu-art {
                 width: 46px; height: 46px; border-radius: 4px; flex: 0 0 auto;
                 background-size: cover; background-position: center;
-                background-color: #333;
+                background-color: var(--spf-art-placeholder);
             }
-            .menu-art--icon { display: flex; align-items: center; justify-content: center; color: rgba(255,255,255,0.8); }
+            .menu-art--icon { display: flex; align-items: center; justify-content: center; color: rgba(var(--spf-ink-rgb), 0.8); }
             .menu-art--icon svg { width: 26px; height: 26px; fill: currentColor; }
             .menu-info { min-width: 0; }
             .menu-name {
-                color: #fff; font-size: var(--spf-text-base, 13.5px); font-weight: 700; line-height: 1.35;
+                color: var(--spf-text-main); font-size: var(--spf-text-base, 13.5px); font-weight: 700; line-height: 1.35;
                 display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical;
                 overflow: hidden;
             }
             .menu-sub {
-                color: rgba(255,255,255,0.6); font-size: var(--spf-text-base, 13.5px); margin-top: 2px; line-height: 1.35;
+                color: rgba(var(--spf-ink-rgb), 0.6); font-size: var(--spf-text-base, 13.5px); margin-top: 2px; line-height: 1.35;
                 display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical;
                 overflow: hidden;
             }
@@ -98,14 +98,14 @@ class SpotifyContextMenu extends LitElement {
                 display: flex; align-items: center; gap: 15px;
                 width: 100%; min-height: 56px; padding: 4px 4px;
                 background: none; border: none; cursor: pointer;
-                color: #fff; font-size: var(--spf-text-base, 13.5px); font-weight: 400; font-family: inherit; text-align: left;
+                color: var(--spf-text-main); font-size: var(--spf-text-base, 13.5px); font-weight: 400; font-family: inherit; text-align: left;
             }
-            .menu-item svg { flex: 0 0 auto; width: 22px; height: 22px; color: rgba(255,255,255,0.8); }
-            .menu-item.danger, .menu-item.danger svg { color: #f15e6c; }
+            .menu-item svg { flex: 0 0 auto; width: 22px; height: 22px; color: rgba(var(--spf-ink-rgb), 0.8); }
+            .menu-item.danger, .menu-item.danger svg { color: var(--spf-danger); }
             @media (hover: hover) {
-                .menu-item:hover { color: var(--spf-brand, #1ed760); }
-                .menu-item:hover svg { color: var(--spf-brand, #1ed760); }
-                .menu-item.danger:hover, .menu-item.danger:hover svg { color: #ff8b96; }
+                .menu-item:hover { color: var(--spf-brand-text); }
+                .menu-item:hover svg { color: var(--spf-brand-text); }
+                .menu-item.danger:hover, .menu-item.danger:hover svg { color: var(--spf-danger-hover); }
             }
             .menu-list { overflow-y: auto; min-height: 0; }
 
@@ -121,10 +121,10 @@ class SpotifyContextMenu extends LitElement {
                 display: flex; flex-direction: column;
                 box-sizing: border-box;
                 padding: 12px 14px;
-                background: #282828;
-                border: 1px solid rgba(255,255,255,0.08);
+                background: var(--spf-bg-elevated);
+                border: 1px solid rgba(var(--spf-ink-rgb), 0.08);
                 border-radius: 12px;
-                box-shadow: 0 16px 50px rgba(0,0,0,0.7);
+                box-shadow: 0 16px 50px rgba(var(--spf-shadow-rgb), 0.7);
                 opacity: 0;
                 transform: scale(0.95);
                 transition: opacity 0.15s ease, transform 0.15s cubic-bezier(0.16, 1, 0.3, 1);
@@ -136,7 +136,7 @@ class SpotifyContextMenu extends LitElement {
             .menu-card .menu-art { width: 40px; height: 40px; }
             .menu-card .menu-name { font-size: var(--spf-text-base, 13.5px); }
             .menu-card .menu-sub { font-size: var(--spf-text-sm, 12px); }
-            @media (hover: hover) { .menu-card .menu-item:hover { background: rgba(255,255,255,0.08); } }
+            @media (hover: hover) { .menu-card .menu-item:hover { background: rgba(var(--spf-ink-rgb), 0.08); } }
         `;
     }
 

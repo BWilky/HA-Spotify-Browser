@@ -59,7 +59,7 @@ export const queueSidebarStyles = css`
         border-bottom: 1px solid var(--spf-border-subtle);
         z-index: 5; 
         position: relative;
-        box-shadow: 0 4px 12px rgba(0,0,0,0.4); 
+        box-shadow: 0 4px 12px rgba(var(--spf-shadow-rgb), 0.4); 
         padding: 0 !important; 
         overflow: visible;
     }

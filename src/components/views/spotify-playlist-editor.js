@@ -71,14 +71,14 @@ export class SpotifyPlaylistEditor extends LitElement {
                     gap: 12px;
                     padding: calc(var(--spf-safe-top, 0px) + 12px) 16px 12px;
                     background: var(--spf-bg);
-                    border-bottom: 1px solid var(--spf-border-subtle, rgba(255,255,255,0.08));
+                    border-bottom: 1px solid var(--spf-border-subtle);
                 }
                 .edit-bar-title { font-size: var(--spf-text-md, 15px); font-weight: 700; color: var(--spf-text-main); }
                 .edit-bar-btn {
                     background: transparent; border: none; color: var(--spf-text-sub);
                     font-size: var(--spf-text-md, 15px); font-weight: 700; cursor: pointer; padding: 8px;
                 }
-                .edit-bar-btn.save { color: var(--spf-brand, #1DB954); font-weight: 700; }
+                .edit-bar-btn.save { color: var(--spf-brand-text); font-weight: 700; }
                 .edit-bar-btn:disabled { opacity: 0.5; cursor: default; }
 
                 .edit-fields {
@@ -88,26 +88,26 @@ export class SpotifyPlaylistEditor extends LitElement {
                 .edit-name-input {
                     background: transparent;
                     border: none;
-                    border-bottom: 1px solid rgba(255,255,255,0.25);
+                    border-bottom: 1px solid rgba(var(--spf-ink-rgb), 0.25);
                     color: var(--spf-text-main);
                     font-size: var(--spf-text-xl, 22px); font-weight: 900; font-family: inherit;
                     padding: 2px 2px 10px;
                     outline: none;
-                    caret-color: var(--spf-brand, #1ed760);
+                    caret-color: var(--spf-brand-text);
                 }
-                .edit-name-input:focus { border-bottom-color: rgba(255,255,255,0.55); }
+                .edit-name-input:focus { border-bottom-color: rgba(var(--spf-ink-rgb), 0.55); }
                 .edit-desc-input {
                     background: transparent;
                     border: none;
-                    border-bottom: 1px solid rgba(255,255,255,0.15);
+                    border-bottom: 1px solid rgba(var(--spf-ink-rgb), 0.15);
                     color: var(--spf-text-sub);
                     font-size: var(--spf-text-base, 13.5px); font-family: inherit;
                     padding: 2px 2px 8px;
                     outline: none; resize: none;
-                    caret-color: var(--spf-brand, #1ed760);
+                    caret-color: var(--spf-brand-text);
                 }
-                .edit-desc-input:focus { border-bottom-color: rgba(255,255,255,0.45); color: var(--spf-text-main); }
-                .edit-name-input::placeholder, .edit-desc-input::placeholder { color: rgba(255,255,255,0.3); }
+                .edit-desc-input:focus { border-bottom-color: rgba(var(--spf-ink-rgb), 0.45); color: var(--spf-text-main); }
+                .edit-name-input::placeholder, .edit-desc-input::placeholder { color: rgba(var(--spf-ink-rgb), 0.3); }
 
                 .edit-list { padding: 8px 8px 120px; }
                 .edit-row {
@@ -120,9 +120,9 @@ export class SpotifyPlaylistEditor extends LitElement {
                 }
                 .edit-row.dragging {
                     z-index: 100;
-                    background: #282828 !important;
+                    background: var(--spf-bg-elevated) !important;
                     transform: scale(1.02);
-                    box-shadow: 0 15px 40px rgba(0,0,0,0.7);
+                    box-shadow: 0 15px 40px rgba(var(--spf-shadow-rgb), 0.7);
                     border-radius: 8px;
                     border-bottom: none;
                     cursor: grabbing;
@@ -130,11 +130,11 @@ export class SpotifyPlaylistEditor extends LitElement {
                 .edit-row.ghost { opacity: 0.35; }
                 .edit-row.drop-before::before {
                     content: ''; position: absolute; top: -1px; left: 0; right: 0;
-                    height: 3px; background: var(--spf-brand, #1DB954); z-index: 10;
+                    height: 3px; background: var(--spf-brand); z-index: 10;
                 }
                 .edit-row.drop-after::after {
                     content: ''; position: absolute; bottom: -1px; left: 0; right: 0;
-                    height: 3px; background: var(--spf-brand, #1DB954); z-index: 10;
+                    height: 3px; background: var(--spf-brand); z-index: 10;
                 }
                 .edit-remove {
                     background: transparent; border: none;
@@ -145,13 +145,13 @@ export class SpotifyPlaylistEditor extends LitElement {
                 .edit-remove svg { width: 26px; height: 26px; fill: currentColor; }
                 .edit-art {
                     width: 56px; height: 56px; border-radius: 4px; flex-shrink: 0;
-                    background-size: cover; background-position: center; background-color: #333;
+                    background-size: cover; background-position: center; background-color: var(--spf-art-placeholder);
                     position: relative;
                     display: flex; align-items: center; justify-content: center;
                 }
                 .edit-art-play {
-                    display: flex; color: #fff;
-                    filter: drop-shadow(0 1px 3px rgba(0,0,0,0.7));
+                    display: flex; color: var(--spf-on-media);
+                    filter: drop-shadow(0 1px 3px rgba(var(--spf-shadow-rgb), 0.7));
                 }
                 .edit-text { flex: 1; min-width: 0; }
                 .edit-name {

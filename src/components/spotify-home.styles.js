@@ -14,7 +14,7 @@ export const homeStyles = css`
 
     .scroll-btn {
         position: absolute; top: 45%; transform: translateY(-50%); z-index: 2;
-        background: rgba(0,0,0,0.7); color: var(--spf-text-main); border: none; border-radius: 50%;
+        background: rgba(var(--spf-scrim-rgb), 0.7); color: var(--spf-on-media); border: none; border-radius: 50%;
         width: 32px; height: 32px; cursor: pointer;
         display: flex; align-items: center; justify-content: center;
         opacity: 0; transition: opacity 0.3s; right: -10px;

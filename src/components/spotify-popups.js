@@ -33,7 +33,7 @@ class SpotifyPopups extends LitElement {
             /* --- Generic Popup & Dialog --- */
             .popup-backdrop {
                 position: absolute; top: 0; left: 0; width: 100%; height: 100%;
-                background: rgba(0,0,0,0.6); backdrop-filter: blur(8px);
+                background: rgba(var(--spf-scrim-rgb), 0.6); backdrop-filter: blur(8px);
                 z-index: 200000; /* Must be > header (100002) */
                 display: none; align-items: center; justify-content: center;
                 opacity: 0; pointer-events: none; transition: opacity 0.3s;
@@ -43,13 +43,13 @@ class SpotifyPopups extends LitElement {
             .popup-backdrop.no-blur {
                 backdrop-filter: none !important;
                 -webkit-backdrop-filter: none !important;
-                background: rgba(0,0,0,0.9); /* Darker overlay if no glass */
+                background: rgba(var(--spf-scrim-rgb), 0.9); /* Darker overlay if no glass */
             }
 
             .popup-content {
                 background: var(--spf-bg); width: 90%; max-width: 400px;
                 border-radius: 16px; padding: 24px;
-                box-shadow: 0 10px 40px rgba(0,0,0,0.8);
+                box-shadow: 0 10px 40px rgba(var(--spf-shadow-rgb), 0.8);
                 display: flex; flex-direction: column; gap: 16px;
                 position: relative;
             }
@@ -59,7 +59,7 @@ class SpotifyPopups extends LitElement {
             .alert-dialog { max-width: 320px; text-align: center; }
             .alert-buttons { display: flex; gap: 12px; justify-content: center; margin-top: 8px; }
             .alert-btn { flex: 1; padding: 10px; border-radius: 20px; border: 1px solid var(--spf-border); background: transparent; color: var(--spf-text-main); cursor: pointer; font-weight: 700; }
-            .alert-btn.primary { background: var(--spf-brand); color: black; border: none; }
+            .alert-btn.primary { background: var(--spf-brand); color: var(--spf-on-brand); border: none; }
 
             /* --- Toast Notification --- */
             .toast-container {
@@ -70,7 +70,7 @@ class SpotifyPopups extends LitElement {
             .toast-message {
                 background: var(--spf-bg-card-hover); color: var(--spf-text-main);
                 padding: 12px 16px; border-radius: 8px;
-                box-shadow: 0 4px 12px rgba(0,0,0,0.5);
+                box-shadow: 0 4px 12px rgba(var(--spf-shadow-rgb), 0.5);
                 font-size: var(--spf-text-base, 13.5px); text-align: center;
                 opacity: 0; transform: translateY(20px);
                 animation: toastEnter 0.3s forwards;

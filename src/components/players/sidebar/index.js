@@ -43,7 +43,7 @@ export class SpotifySidebarPlayer extends LitElement {
                     padding: 0 !important; /* Critical: Remove wrapper padding */
                     overflow: visible;      /* Allow floating volume to hang out */
                     background: var(--spf-bg);
-                    box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+                    box-shadow: 0 4px 12px rgba(var(--spf-shadow-rgb), 0.3);
                     z-index: 5;
                 }
             }
@@ -58,7 +58,7 @@ export class SpotifySidebarPlayer extends LitElement {
                     content: '';
                     position: absolute;
                     bottom: 0; left: 0; width: 100%; height: 200vh;
-                    background: rgba(0, 0, 0, 0.3);
+                    background: rgba(var(--spf-scrim-rgb), 0.3);
                     backdrop-filter: blur(12px);
                     -webkit-backdrop-filter: blur(12px);
                     z-index: -1;
@@ -76,7 +76,7 @@ export class SpotifySidebarPlayer extends LitElement {
                     border-top: 1px solid var(--spf-border);
                     padding-bottom: 8px;
                     background: var(--spf-bg);
-                    box-shadow: 0 -10px 40px rgba(0,0,0,0.5);
+                    box-shadow: 0 -10px 40px rgba(var(--spf-shadow-rgb), 0.5);
                     padding-top: 12px;
                     overflow: hidden;
                 }
@@ -92,7 +92,7 @@ export class SpotifySidebarPlayer extends LitElement {
                 display: flex;
                 flex-direction: column;
                 height: 100%;
-                background-color: #000;
+                background-color: var(--spf-bg-sunken);
             }
 
             .queue-header-wrapper {
@@ -122,8 +122,8 @@ export class SpotifySidebarPlayer extends LitElement {
                 display: flex;
                 align-items: center;
                 justify-content: center;
-                background-color: #121212;
-                border-top: 1px solid rgba(255, 255, 255, 0.1);
+                background-color: var(--spf-bg);
+                border-top: 1px solid rgba(var(--spf-ink-rgb), 0.1);
                 padding: 0 16px;
                 height: 60px;
                 width: 100%;
@@ -134,7 +134,7 @@ export class SpotifySidebarPlayer extends LitElement {
             .tab-button {
                 background: transparent;
                 border: none;
-                color: #b3b3b3;
+                color: var(--spf-text-sub);
                 padding: 0 16px;
                 height: 100%;
                 font-size: var(--spf-text-base, 13.5px);
@@ -148,7 +148,7 @@ export class SpotifySidebarPlayer extends LitElement {
             }
 
             .tab-button:hover, .tab-button.active {
-                color: #fff;
+                color: var(--spf-text-main);
             }
 
             .tab-button.active::after {
@@ -159,7 +159,7 @@ export class SpotifySidebarPlayer extends LitElement {
                 width: 100%; 
                 height: 4px;
                 border-radius: 2px 2px 0 0; 
-                background-color: #1ed760; 
+                background-color: var(--spf-brand-hover); 
             }
         `];
     }

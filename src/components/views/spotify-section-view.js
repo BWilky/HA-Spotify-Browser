@@ -40,10 +40,10 @@ export class SpotifySectionView extends LitElement {
                      grid-template-columns: 56px 1fr; /* Image, Details */
                      min-height: 0;
                      transition: background 0.2s;
-                     border-bottom: 1px solid rgba(255,255,255,0.05);
+                     border-bottom: 1px solid rgba(var(--spf-ink-rgb), 0.05);
                  }
-                 .row:hover { background: rgba(255,255,255,0.1); }
-                 .art { box-shadow: 0 2px 4px rgba(0,0,0,0.3); }
+                 .row:hover { background: rgba(var(--spf-ink-rgb), 0.1); }
+                 .art { box-shadow: 0 2px 4px rgba(var(--spf-shadow-rgb), 0.3); }
                  .sub { margin-top: 4px; }
                  /* "Loading more..." */
                  .empty { padding: 20px; }
