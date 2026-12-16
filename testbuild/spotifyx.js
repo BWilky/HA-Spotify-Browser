@@ -5598,3 +5598,13 @@
  * Copyright 2020 Google LLC
  * SPDX-License-Identifier: BSD-3-Clause
  */
+
+;(function(){ if(!/sbdebug/.test(location.search)) return; setInterval(function(){ try {
+const find=(root,sel)=>{const q=[root];while(q.length){const n=q.shift();if(n.querySelector){const f=n.querySelector(sel);if(f)return f;for(const e of n.querySelectorAll('*'))if(e.shadowRoot)q.push(e.shadowRoot);}}return null;};
+const c=find(document,'spotifyx-browser-card'); if(!c) return;
+const r=e=>{const b=e.getBoundingClientRect();return [b.left,b.top,b.width,b.height].map(Math.round).join(',')};
+const hc=c.shadowRoot.querySelector('ha-card');const app=c.shadowRoot.querySelector('spotifyx-browser-app');
+let chain=[];let n=c;for(let i=0;i<16&&n;i++){ if(n.nodeType===1){const cs=getComputedStyle(n);chain.push(n.localName+(n.id?'#'+n.id:'')+' '+r(n)+' st='+(n.scrollTop||0)+' '+cs.position+' pt='+cs.paddingTop+' ov='+cs.overflowY+' h='+cs.height);} n=n.parentNode;if(n&&n.nodeType===11)n=n.host;}
+let d=document.getElementById('sbdbg'); if(!d){d=document.createElement('pre');d.id='sbdbg';d.style.cssText='position:fixed;right:0;bottom:0;z-index:999999;background:#fff;color:#000;font:12px monospace;padding:6px;max-width:80vw;white-space:pre-wrap;margin:0;pointer-events:none';document.body.appendChild(d);}
+d.textContent=['vp '+innerWidth+'x'+innerHeight+' dpr '+devicePixelRatio+' scrollY '+scrollY+' docH '+document.documentElement.scrollHeight+' ua '+(navigator.userAgent.match(/Chrome\/[\d]+/)||[''])[0],'hh ['+getComputedStyle(c).getPropertyValue('--header-height')+'] hacard '+(hc?r(hc)+' style.h='+hc.style.height:'none'),'app '+(app?r(app)+' wrapper '+r(app.shadowRoot.querySelector('.browser-wrapper')):'none'),...chain].join('\n');
+} catch(e){ console.error(e); } }, 2000); })();
