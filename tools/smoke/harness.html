@@ -5,7 +5,7 @@
 const img = (seed) => [640, 300, 64].map(w => ({ url: `https://img.test/${w}/${seed}.png`, width: w, height: w }));
 const artist = (i) => ({ id: `ar${i}`, uri: `spotify:artist:ar${i}`, name: `Artist ${i}`, type: 'artist', images: img(`ar${i}`), genres: ['indie'], followers: { total: 1000 + i } });
 const album = (i) => ({ id: `al${i}`, uri: `spotify:album:al${i}`, name: `Album ${i}`, type: 'album', album_type: 'album', images: img(`al${i}`), artists: [artist(i % 7)], release_date: '2020-01-01', total_tracks: 10 });
-const track = (i) => ({ id: `t${i}`, uri: `spotify:track:t${i}`, name: `Track ${i}`, type: 'track', duration_ms: 180000 + i * 1000, artists: [artist(i % 7)], album: album(i % 13), explicit: false });
+const track = (i) => ({ id: `t${i}`, uri: `spotify:track:t${i}`, name: `Track ${i}`, type: 'track', duration_ms: 180000 + i * 1000, artists: [artist(i % 7)], album: album(i % 13), explicit: i % 4 === 2 });
 const playlist = (i, total = 30) => ({ id: `p${i}`, uri: `spotify:playlist:p${i}`, name: `Playlist ${i}`, type: 'playlist', description: 'desc', images: img(`p${i}`), owner: { id: 'someoneelse', display_name: 'Someone' }, public: true, collaborative: false, snapshot_id: 'snap', tracks: { total } });
 const BIG_TOTAL = 500;
 

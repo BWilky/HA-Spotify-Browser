@@ -769,6 +769,6 @@ test('toggleLike: a failed save shows the card\'s own message and re-checks the 
     assert.deepEqual(notes, ['Failed to update your library.']);
     assert.deepEqual(checks, ['t1']);
     pc.state = { track: { id: 't1' }, isLiked: true };
-    await pc.toggleLike(); // remove succeeds: no message
-    assert.deepEqual(notes, ['Failed to update your library.']);
+    await pc.toggleLike(); // remove succeeds: says so
+    assert.deepEqual(notes, ['Failed to update your library.', 'Removed from Liked Songs']);
 });

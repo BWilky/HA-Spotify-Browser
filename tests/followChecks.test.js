@@ -255,16 +255,16 @@ test('playlist, B15: a toggle supersedes a follow check on its way', async () =>
     assert.equal(view._follow.following, true, 'the toggle stands');
 });
 
-test('playlist: the follow heart is styled by class (follow-heart, following), no inline style', () => {
+test('playlist: the follow button is the album-save circle, plus until followed then a check', () => {
     const { view } = playlistView();
     view.data = PL('A', { name: 'A', images: [{ url: 'a.png' }], owner: { display_name: 'Someone' }, tracks: { items: [], total: 0 } });
     const heart = () => {
         view.willUpdate();
-        const m = normalized(view.render()).match(/<button class="hero-btn-fav[^"]*"[^>]*>/);
-        assert.ok(m, 'the heart renders for a playlist you do not own');
+        const m = normalized(view.render()).match(/<button class="album-save[^"]*"[^>]*aria-label="Follow playlist"[^>]*>/);
+        assert.ok(m, 'the follow button renders for a playlist you do not own');
         return m[0];
     };
-    assert.equal(heart(), '<button class="hero-btn-fav follow-heart" @click=[fn]>');
+    assert.equal(heart(), '<button class="album-save" title="Add to Your Library" aria-label="Follow playlist" @click=[fn]>');
     view._follow.following = true;
-    assert.equal(heart(), '<button class="hero-btn-fav follow-heart following" @click=[fn]>');
+    assert.equal(heart(), '<button class="album-save saved" title="Remove from Your Library" aria-label="Follow playlist" @click=[fn]>');
 });

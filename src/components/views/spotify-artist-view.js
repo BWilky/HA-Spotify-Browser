@@ -72,7 +72,13 @@ export class SpotifyArtistView extends LitElement {
             maxPerCheck: 50,
             verify: 'each',
             onToggled: (liked, ok) => {
-                if (ok) return;
+                if (ok) {
+                    this.dispatchEvent(new CustomEvent('show-toast', {
+                        detail: { message: liked ? 'Added to Liked Songs' : 'Removed from Liked Songs' },
+                        bubbles: true, composed: true,
+                    }));
+                    return;
+                }
                 this.dispatchEvent(new CustomEvent('show-alert', {
                     detail: {
                         title: "Action Failed",

@@ -70,7 +70,7 @@ export const sharedStyles = css`
         /* Spotify's typeface. The @font-face set is registered at document
            level by styles/fonts.js (ensureAppFonts); falls back cleanly when
            the woff2 files aren't deployed. Inherited by every component. */
-        --spf-font-family: 'Circular Std', -apple-system, BlinkMacSystemFont, Roboto, sans-serif;
+        --spf-font-family: 'Circular Std', Roboto, -apple-system, BlinkMacSystemFont, sans-serif;
         font-family: var(--spf-font-family);
 
         /* Type scale (Spotify-compact, anchored to metrics measured off the

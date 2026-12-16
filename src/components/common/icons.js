@@ -20,7 +20,7 @@ const PAUSE_PATH = 'M6 19h4V5H6v14zm8-14v14h4V5h-4z';
 /**
  * Heart / like icon, 18px.
  * Filled variant is solid (no stroke); unfilled is the 2px outline.
- * Used by the pill (top tracks) like button and the legacy track-row save button.
+ * Used on the Liked Songs artwork (library row, playlist picker).
  */
 export function heartIcon(filled) {
     return filled
@@ -28,18 +28,31 @@ export function heartIcon(filled) {
         : html`<svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="${HEART_PATH}"/></svg>`;
 }
 
+const PLUS_CIRCLE_PATH = 'M13 7h-2v4H7v2h4v4h2v-4h4v-2h-4V7zm-1-5C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8z';
+const CHECK_CIRCLE_PATH = 'M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z';
+
 /**
- * Heart / like icon whose fill toggles but always keeps the 2px stroke
- * (the playlist view's optimistic-like styling). 18px rows, 28px hero.
+ * Like / save / follow toggle, as Spotify's design guidelines ask: a plus in
+ * a circle that becomes a filled check once the item is in the library.
+ * `size` null leaves the size to CSS.
  */
-export function heartToggleIcon(filled, size = 18) {
-    const fill = filled ? 'currentColor' : 'none';
-    return size === 28
-        ? html`<svg height="28" width="28" viewBox="0 0 24 24" fill="${fill}" stroke="currentColor" stroke-width="2"><path d="${HEART_PATH}"/></svg>`
-        : html`<svg width="18" height="18" fill="${fill}" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="${HEART_PATH}"/></svg>`;
+export function likeIcon(active, size = 18) {
+    const d = active ? CHECK_CIRCLE_PATH : PLUS_CIRCLE_PATH;
+    return size == null
+        ? html`<svg viewBox="0 0 24 24" fill="currentColor"><path d="${d}"/></svg>`
+        : html`<svg width="${size}" height="${size}" viewBox="0 0 24 24" fill="currentColor"><path d="${d}"/></svg>`;
 }
 
-/** Add-to-queue icon (three lines + dots), 18px outline. */
+// Bare plus, for the outlined round save buttons (they show checkIcon once saved).
+export const plusIcon = html`<svg viewBox="0 0 24 24"><path d="M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6v2z"/></svg>`;
+
+/** "E" badge for a track Spotify marks explicit (nothing for the rest). */
+export function explicitBadge(track) {
+    return track?.explicit
+        ? html`<span class="explicit-badge" title="Explicit" aria-label="Explicit" style="display: inline-flex; align-items: center; justify-content: center; width: 14px; height: 14px; margin-right: 6px; border-radius: 2px; background: var(--spf-text-sub); color: var(--spf-bg); font-size: 9px; font-weight: 700; line-height: 1; vertical-align: -2px; flex-shrink: 0;">E</span>`
+        : '';
+}
+
 export const queueIcon = html`<svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="${QUEUE_PATH}"/></svg>`;
 
 /** Three-dot (horizontal) context-menu icon, 20px. */

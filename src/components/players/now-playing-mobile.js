@@ -3,7 +3,7 @@ import { fireHaptic, getVibrantColor, formatTime } from '../../utils.js';
 import { NowPlayingController } from '../controllers/now-playing-controller.js';
 import { PlayerStateController } from '../controllers/player-state-controller.js';
 import { openTrackMenu } from '../track-menu.js';
-import { checkIcon, playPauseIcon, shuffleIcon, previousIcon, nextIcon } from '../common/icons.js';
+import { checkIcon, plusIcon, playPauseIcon, shuffleIcon, previousIcon, nextIcon } from '../common/icons.js';
 
 /**
  * Full-screen mobile "Now Playing" view, styled after the iOS Spotify app.
@@ -502,11 +502,11 @@ export class SpotifyNowPlayingMobile extends LitElement {
 
                 <div class="np-info">
                     <div class="np-info-text">
-                        <div class="np-title">${title}</div>
-                        <div class="np-artist">${artist}</div>
+                        <div class="np-title" title="${title}">${title}</div>
+                        <div class="np-artist" title="${artist}">${artist}</div>
                     </div>
                     <button class="np-like ${isLiked ? 'liked' : ''}" @click=${this._toggleLike} aria-label="Like">
-                        ${checkIcon}
+                        ${isLiked ? checkIcon : plusIcon}
                     </button>
                 </div>
 

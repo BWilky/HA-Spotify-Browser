@@ -1,6 +1,6 @@
 import { html, nothing } from "../lit.js";
 import { getItemImage, pickImage, IMG_THUMB, IMG_CARD } from "../utils.js";
-import { heartIcon, heartToggleIcon, queueIcon, menuIcon, playIcon, playingBarsIcon } from "./common/icons.js";
+import { likeIcon, explicitBadge, queueIcon, menuIcon, playIcon, playingBarsIcon } from "./common/icons.js";
 import { trackMenuDetail } from "./track-menu.js";
 
 /**
@@ -85,8 +85,8 @@ export function renderListRow(item, type = item?.type, {
         <div class="row" @click=${onClick}>
             <div class="art ${type === 'artist' ? 'circle' : ''} ${!img && fallbackArt ? 'art-fallback' : ''}" style="${img ? `background-image: url('${img}')` : ''}"></div>
             <div class="info">
-                <div class="name ${playing ? 'playing' : ''}">${name}</div>
-                <div class="sub">${subtitle ?? itemSubtitle(item, type)}</div>
+                <div class="name ${playing ? 'playing' : ''}" title="${name}">${name}</div>
+                <div class="sub">${explicitBadge(item)}${subtitle ?? itemSubtitle(item, type)}</div>
             </div>
             ${trailing || ''}
         </div>
@@ -221,7 +221,7 @@ export function renderCardTemplate(item, type, clickHandler) {
                 </div>
                 ` : ''}
             </div>
-            <div class="media-title" style="${isArtist ? 'text-align: center;' : ''}">${name}</div>
+            <div class="media-title" title="${name}" style="${isArtist ? 'text-align: center;' : ''}">${name}</div>
             ${!isArtist ? html`<div class="media-subtitle">${subtitle}</div>` : ''}
         </div>
     `;
@@ -250,7 +250,7 @@ export function renderPillTemplate(item, playHandler, menuHandler, saveHandler, 
                 </button>
             </div>
             <div class="track-info-middle">
-                <div class="track-title" style="${isPlaying ? 'color: var(--spf-brand-text); font-weight: bold;' : ''}">
+                <div class="track-title" title="${name}" style="${isPlaying ? 'color: var(--spf-brand-text); font-weight: bold;' : ''}">
                     ${isPlaying ? html`<svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor" style="margin-right: 4px; display:inline-block; vertical-align: middle;"><rect x="4" y="6" width="3" height="12"><animate attributeName="height" values="6;12;4;12;6" dur="0.8s" repeatCount="indefinite" /><animate attributeName="y" values="12;6;14;6;12" dur="0.8s" repeatCount="indefinite" /></rect><rect x="10" y="3" width="3" height="18"><animate attributeName="height" values="10;18;5;18;10" dur="0.9s" repeatCount="indefinite" /><animate attributeName="y" values="10;3;13;3;10" dur="0.9s" repeatCount="indefinite" /></rect><rect x="16" y="8" width="3" height="12"><animate attributeName="height" values="8;12;5;12;8" dur="1.1s" repeatCount="indefinite" /><animate attributeName="y" values="11;8;13;8;11" dur="1.1s" repeatCount="indefinite" /></rect></svg>` : ''}
                     ${name}
                 </div>
@@ -258,7 +258,7 @@ export function renderPillTemplate(item, playHandler, menuHandler, saveHandler, 
             </div>
             <div class="track-actions-right">
                 <button class="track-action-btn" @click=${saveHandler} style="${isLiked ? 'color: var(--spf-brand-text);' : ''}">
-                   ${heartIcon(isLiked)}
+                   ${likeIcon(isLiked)}
                 </button>
                 <button class="track-action-btn" @click=${menuHandler}>
                      ${menuIcon}
@@ -356,14 +356,14 @@ export function renderTrackRowTemplate(track, index, clickHandler, options = {})
     const titleBlock = html`
         <div class="track-name" style="${isPlaying ? '' : (isAlbum ? '' : 'color: var(--spf-text-main);')}">
             ${isPlaying ? html`<div class="track-eq" aria-label="Now playing"><span></span><span></span><span></span></div>` : ''}
-            <span class="track-name-text">${track.name}</span>
+            <span class="track-name-text" title="${track.name}">${track.name}</span>
         </div>`;
 
     // Row actions require caller-supplied handlers (like / queue / context menu).
     const actions = html`
         ${onSave ? html`
             <button class="track-action-btn ${liked ? 'is-favorite' : ''}" data-action="save" @click=${(e) => onSave(e, track)}>
-               ${heartToggleIcon(liked)}
+               ${likeIcon(liked)}
             </button>` : ''}
         ${onQueue ? html`
             <button class="track-action-btn" data-action="queue" @click=${(e) => onQueue(e, track)}>
@@ -384,7 +384,7 @@ export function renderTrackRowTemplate(track, index, clickHandler, options = {})
 
             <div class="track-info">
                 ${titleBlock}
-                <div class="track-artist">${artistNames}</div>
+                <div class="track-artist" title="${artistNames}">${explicitBadge(track)}${artistNames}</div>
             </div>
 
             <div class="track-actions-right">

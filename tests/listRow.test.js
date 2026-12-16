@@ -28,7 +28,7 @@ function legacyLibraryRow(item, type, playing) {
             <div class="row" @click=${noop}>
                 <div class="art ${isArtist ? 'circle' : ''} ${img ? '' : 'art-fallback'}" style="${img ? `background-image: url('${img}')` : ''}"></div>
                 <div class="info">
-                    <div class="name ${playing ? 'playing' : ''}">${item.name || ''}</div>
+                    <div class="name ${playing ? 'playing' : ''}" title="${item.name || ''}">${item.name || ''}</div>
                     <div class="sub">${sub}</div>
                 </div>
                 ${isArtist ? '' : html`
@@ -59,7 +59,7 @@ function legacySearchRow(item, type) {
             <div class="row" @click=${noop}>
                 <div class="art ${isArtist ? 'circle' : ''}" style="background-image: url('${img}')"></div>
                 <div class="info">
-                    <div class="name">${item.name}</div>
+                    <div class="name" title="${item.name}">${item.name}</div>
                     <div class="sub">${sub}</div>
                 </div>
                 ${searchTrailing(type)}
@@ -167,10 +167,10 @@ test('renderListRow: missing art', () => {
 test('renderListRow: defaults', () => {
     const row = normalized(renderListRow(artist, 'artist'));
     assert.match(row, /<div class="art circle" style="background-image: url\('https:\/\/img.test\/64\/ar1.png'\)">/);
-    assert.match(row, /<div class="name">Artist 1<\/div><div class="sub">Artist<\/div><\/div><\/div>$/);
+    assert.match(row, /<div class="name" title="Artist 1">Artist 1<\/div><div class="sub">Artist<\/div><\/div><\/div>$/);
     // name override (section / discography show "Unknown" for nameless items)
-    assert.match(normalized(renderListRow({ type: 'album' }, 'album', { name: 'Unknown' })), /<div class="name">Unknown<\/div>/);
-    assert.match(normalized(renderListRow({ type: 'album' }, 'album')), /<div class="name"><\/div>/);
+    assert.match(normalized(renderListRow({ type: 'album' }, 'album', { name: 'Unknown' })), /<div class="name" title="Unknown">Unknown<\/div>/);
+    assert.match(normalized(renderListRow({ type: 'album' }, 'album')), /<div class="name" title=""><\/div>/);
     // type defaults to item.type; click listener is attached to the row
     let clicked = 0;
     const tpl = renderListRow(album, undefined, { onClick: () => clicked++ });

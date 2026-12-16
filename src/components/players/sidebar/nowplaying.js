@@ -3,7 +3,7 @@ import { parseDeviceItems, normalizeDevice, parseSpotifyUri, formatTime, IMG_THU
 import { NowPlayingController } from "../../controllers/now-playing-controller.js";
 import { VolumeController } from "../../controllers/volume-controller.js";
 import "../../common/spotify-slider.js";
-import { castIcon, playPauseIcon, shuffleIcon, previousIcon, nextIcon, volumeUpIcon } from "../../common/icons.js";
+import { castIcon, likeIcon, playPauseIcon, shuffleIcon, previousIcon, nextIcon, volumeUpIcon } from "../../common/icons.js";
 import "../../devices/index.js";
 
 
@@ -527,8 +527,8 @@ export class SpotifySidebarNowPlaying extends LitElement {
                          style="${art ? `background-image: url('${art}')` : 'background-color: var(--spf-art-placeholder)'}"
                          @click=${this._handleArtClick}></div>
                     <div class="queue-info">
-                        <div class="queue-title active">${track.name || 'Unknown Track'}</div>
-                        <div class="queue-artist">${np.artistLine || 'Unknown Artist'}</div>
+                        <div class="queue-title active" title="${track.name || ''}">${track.name || 'Unknown Track'}</div>
+                        <div class="queue-artist" title="${np.artistLine || ''}">${np.artistLine || 'Unknown Artist'}</div>
                         <button class="queue-device-row" @click=${(e) => { e.stopPropagation(); this.toggleDeviceOverlay(); }}
                                 title="Switch device" aria-label="Switch device">
                             ${castIcon}
@@ -577,7 +577,7 @@ export class SpotifySidebarNowPlaying extends LitElement {
                 ${miniplayer.next !== false ? html`<button class="mini-btn" @click=${() => np.next()}>${nextIcon(true)}</button>` : ''}
 
                 ${miniplayer.like !== false ? html`<button class="mini-btn ${np.isLiked ? 'is-favorite' : ''}" @click=${() => np.toggleLike()}>
-                    <svg viewBox="0 0 24 24"><path fill="currentColor" d="${np.isLiked ? 'M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z' : 'M16.5 3c-1.74 0-3.41.81-4.5 2.09C10.91 3.81 9.24 3 7.5 3 4.42 3 2 5.42 2 8.5c0 3.78 3.4 6.86 8.55 11.54L12 21.35l1.45-1.32C18.6 15.36 22 12.28 22 8.5 22 5.42 19.58 3 16.5 3zm-4.4 15.55l-.1.1-.1-.1C7.14 14.24 4 11.39 4 8.5 4 6.5 5.5 5 7.5 5c1.54 0 3.04.99 3.57 2.36h1.87C13.46 5.99 14.96 5 16.5 5c2 0 3.5 1.5 3.5 3.5 0 2.89-3.14 5.74-7.9 10.05z'}"/></svg>
+                    ${likeIcon(np.isLiked, null)}
                 </button>` : ''}
 
                 ${miniplayer.volume !== false ? html`<button class="mini-btn ${this._volumeVisible ? 'is-favorite' : ''}" @click=${() => this.toggleVolumeOverlay()}>

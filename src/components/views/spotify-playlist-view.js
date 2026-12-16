@@ -3,7 +3,7 @@ import { sharedStyles } from '../../styles/shared-styles.js';
 import { contextViewStyles, heroPageStyles } from '../../styles/spotify-context-view.styles.js';
 import { fireHaptic, pickImage, IMG_THUMB } from '../../utils.js';
 import { renderTrackRowTemplate } from '../media-templates.js';
-import { heartToggleIcon, playIcon, pauseIcon, menuIcon, pinIcon, checkIcon, heroShuffleIcon } from '../common/icons.js';
+import { plusIcon, playIcon, pauseIcon, menuIcon, pinIcon, checkIcon, heroShuffleIcon } from '../common/icons.js';
 import { HeroScrollController } from '../controllers/hero-scroll-controller.js';
 import { TrackLikesController } from '../controllers/track-likes-controller.js';
 import { OptimisticPlaybackController } from '../controllers/optimistic-playback-controller.js';
@@ -69,7 +69,7 @@ export class SpotifyPlaylistView extends LitElement {
 
                 /* Hero layout/buttons come from spotify-context-view.styles.js;
                    only the playlist-specific differences live here. */
-                .hero-art { width: 220px; height: 220px; background: var(--spf-skeleton-bg); }
+                .hero-art { width: 220px; height: 220px; background: var(--spf-skeleton-bg); border-radius: 8px; }
                 .hero-text { text-shadow: 0 2px 4px rgba(var(--spf-on-art-shadow-rgb), 0.5); }
                 /* Native mobile-only text rows (shown in the mobile media query). */
                 .hero-desc, .hero-owner, .hero-meta { display: none; }
@@ -110,19 +110,9 @@ export class SpotifyPlaylistView extends LitElement {
                 .hero-btn-icon:hover { color: var(--spf-on-art); }
                 .hero-btn-menu svg { fill: currentColor; width: 26px; height: 26px; }
 
-                /* Follow heart (a playlist you don't own): a round outlined
-                   button instead of contextViewStyles' FOLLOW pill. Comes after
-                   .hero-btn-fav:hover, so its border stays put on hover. */
-                .hero-btn-fav.follow-heart {
-                    margin-left: 12px; background: transparent; border: 1px solid rgba(var(--spf-on-art-rgb), 0.3);
-                    border-radius: 50%; width: 56px; height: 56px;
-                    display: flex; align-items: center; justify-content: center;
-                    cursor: pointer; color: var(--spf-on-art); transition: all 0.2s ease;
-                }
-                .hero-btn-fav.follow-heart.following { color: var(--spf-brand-text); }
-
-                /* Album save button — mirrors the now-playing like button: an
-                   outlined circle with a checkmark that fills green when saved. */
+                /* Album save / playlist follow button — mirrors the now-playing
+                   like button: an outlined circle with a plus that becomes a
+                   green-filled check when saved. */
                 .album-save {
                     flex-shrink: 0; width: 56px; height: 56px; border-radius: 50%;
                     border: 2px solid rgba(var(--spf-on-art-rgb), 0.6); background: transparent;
@@ -201,7 +191,7 @@ export class SpotifyPlaylistView extends LitElement {
                     .hero-art {
                         width: min(68vw, 320px) !important;
                         height: min(68vw, 320px) !important;
-                        border-radius: 6px !important;
+                        border-radius: 4px !important;
                         box-shadow: 0 8px 28px rgba(var(--spf-shadow-rgb), 0.55) !important;
                     }
 
@@ -625,14 +615,14 @@ export class SpotifyPlaylistView extends LitElement {
                                 ` : ''}
                                 ${ownerName ? html`
                                     <div class="hero-owner">
-                                        <svg viewBox="0 0 168 168" aria-hidden="true"><path style="fill: var(--spf-brand-hover)" d="M84 0C37.6 0 0 37.6 0 84s37.6 84 84 84 84-37.6 84-84S130.4 0 84 0zm38.5 121.2a5.2 5.2 0 0 1-7.2 1.7c-19.6-12-44.3-14.7-73.4-8a5.2 5.2 0 1 1-2.3-10.2c31.8-7.3 59.1-4.2 81.1 9.3a5.2 5.2 0 0 1 1.8 7.2zm10.3-22.9a6.5 6.5 0 0 1-9 2.1c-22.5-13.8-56.7-17.8-83.3-9.8a6.5 6.5 0 1 1-3.8-12.5c30.4-9.2 68.1-4.7 94 11.2a6.5 6.5 0 0 1 2.1 9zm.9-23.8C107 59.6 64.9 58.3 40.7 65.6a7.8 7.8 0 1 1-4.5-15c27.8-8.4 74.3-6.8 103.8 10.7a7.8 7.8 0 1 1-8 13.4z"/></svg>
+                                        ${data.owner?.id === 'spotify' ? html`<svg viewBox="0 0 168 168" aria-hidden="true"><path style="fill: var(--spf-on-art)" d="M84 0C37.6 0 0 37.6 0 84s37.6 84 84 84 84-37.6 84-84S130.4 0 84 0zm38.5 121.2a5.2 5.2 0 0 1-7.2 1.7c-19.6-12-44.3-14.7-73.4-8a5.2 5.2 0 1 1-2.3-10.2c31.8-7.3 59.1-4.2 81.1 9.3a5.2 5.2 0 0 1 1.8 7.2zm10.3-22.9a6.5 6.5 0 0 1-9 2.1c-22.5-13.8-56.7-17.8-83.3-9.8a6.5 6.5 0 1 1-3.8-12.5c30.4-9.2 68.1-4.7 94 11.2a6.5 6.5 0 0 1 2.1 9zm.9-23.8C107 59.6 64.9 58.3 40.7 65.6a7.8 7.8 0 1 1-4.5-15c27.8-8.4 74.3-6.8 103.8 10.7a7.8 7.8 0 1 1-8 13.4z"/></svg>` : ''}
                                         <span>By&nbsp;<b>${ownerName}</b></span>
                                     </div>` : ''}
                                 ${metaLine && !isAlbum ? html`<div class="hero-meta">${metaLine}</div>` : ''}
                                 ${isAlbum ? html`
                                     <div class="hero-actions">
                                         <button class="album-save ${this._albumLiked ? 'saved' : ''}" title="${this._albumLiked ? 'Remove from library' : 'Save to library'}" @click=${this._toggleLikeAlbum} aria-label="Save album">
-                                            ${checkIcon}
+                                            ${this._albumLiked ? checkIcon : plusIcon}
                                         </button>
                                         ${pinBtnTpl}
                                         <div class="ha-right">
@@ -651,8 +641,8 @@ export class SpotifyPlaylistView extends LitElement {
                                         ` : ''}
                                         ${playBtnTpl}
                                         ${data.type === 'playlist' && !data.isOwner ? html`
-                                            <button class="hero-btn-fav follow-heart ${this._follow.following ? 'following' : ''}" @click=${this._toggleFollowPlaylist}>
-                                                ${heartToggleIcon(this._follow.following, 28)}
+                                            <button class="album-save ${this._follow.following ? 'saved' : ''}" title="${this._follow.following ? 'Remove from Your Library' : 'Add to Your Library'}" aria-label="Follow playlist" @click=${this._toggleFollowPlaylist}>
+                                                ${this._follow.following ? checkIcon : plusIcon}
                                             </button>
                                         ` : ''}
                                         ${pinBtnTpl}

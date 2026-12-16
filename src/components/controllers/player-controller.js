@@ -715,6 +715,7 @@ export class PlayerController extends EventTarget {
         // The api reports these over the websocket, so Home Assistant shows no
         // error of its own: say so here (the re-check below puts the heart back).
         if (res && res.success === false) this.api._notify?.('Failed to update your library.');
+        else this.api._notify?.(liked ? 'Added to Liked Songs' : 'Removed from Liked Songs');
         this.checkTrackFavorites(track.id);
     }
 

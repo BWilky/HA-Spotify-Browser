@@ -5,7 +5,7 @@ import { html } from '../src/lit.js';
 import {
     menuIcon, playPauseIcon, shuffleIcon, previousIcon, nextIcon, volumeUpIcon, closeIcon,
     checkIcon, sortIcon, speakerOutlineIcon, staticBarsIcon, deviceTypeIcon,
-    heroShuffleIcon, searchIcon,
+    heroShuffleIcon, searchIcon, likeIcon, explicitBadge,
 } from '../src/components/common/icons.js';
 import { deviceIconFor } from '../src/components/devices/device-row.js';
 
@@ -76,4 +76,14 @@ test('deviceIconFor: custom icon by id, then name; otherwise the fallback, else 
     assert.equal(deviceIconFor({ id: 'd3', name: 'Kitchen', type: 'TV' }, config, speakerOutlineIcon), speakerOutlineIcon);
     assert.equal(deviceIconFor({ id: 'd3', name: 'Kitchen', type: 'TV' }, {}, speakerOutlineIcon), speakerOutlineIcon);
     assert.equal(normalized(deviceIconFor({ id: 'd3', name: 'Kitchen', type: 'TV' }, config)), normalized(deviceTypeIcon('TV')));
+});
+
+test('likeIcon: a plus in a circle until liked, then a filled check; explicitBadge only for explicit tracks', () => {
+    assert.ok(normalized(likeIcon(false)).includes('M13 7h-2v4H7v2h4v4h2v-4h4v-2h-4V7z'));
+    assert.ok(normalized(likeIcon(true)).includes('l-5-5 1.41-1.41L10 14.17'));
+    assert.ok(normalized(likeIcon(true)).startsWith('<svg width="18" height="18"'));
+    assert.ok(normalized(likeIcon(true, null)).startsWith('<svg viewBox'));
+    assert.equal(explicitBadge({ explicit: false }), '');
+    assert.equal(explicitBadge(undefined), '');
+    assert.match(normalized(explicitBadge({ explicit: true })), /^<span class="explicit-badge" title="Explicit"[^>]*>E<\/span>$/);
 });

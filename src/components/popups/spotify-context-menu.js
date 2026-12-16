@@ -1,6 +1,6 @@
 import { LitElement, html, css, svg } from "../../lit.js";
 import '../bottom-sheet.js';
-import { heartToggleIcon } from '../common/icons.js';
+import { likeIcon } from '../common/icons.js';
 import { popoverPosition } from '../../utils.js';
 import { registerOverlay } from '../controllers/overlay-stack.js';
 
@@ -25,8 +25,8 @@ export const MENU_ICONS = {
     'pencil': stroke(svg`<path d="M4 20h4L19.5 8.5a2.1 2.1 0 0 0-3-3L5 17z"/><path d="M14.5 7.5l3 3"/>`),
     'trash': stroke(svg`<path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/>`),
     'minus-circle': stroke(svg`<circle cx="12" cy="12" r="9"/><path d="M8 12h8"/>`),
-    'heart': heartToggleIcon(false),
-    'heart-filled': heartToggleIcon(true),
+    'heart': likeIcon(false),
+    'heart-filled': likeIcon(true),
     'pin': stroke(svg`<path d="M12 21.5S5 14.6 5 9.5a7 7 0 0 1 14 0c0 5.1-7 12-7 12z"/><circle cx="12" cy="9.5" r="2.4"/>`),
     'lock': stroke(svg`<rect x="5" y="10.5" width="14" height="9.5" rx="2"/><path d="M8.5 10.5V7.5a3.5 3.5 0 0 1 7 0v3"/>`),
     'people': stroke(svg`<circle cx="9" cy="8.5" r="3"/><path d="M3.5 19c1.1-2.6 3-4 5.5-4s4.4 1.4 5.5 4"/><circle cx="16.8" cy="9.5" r="2.4"/><path d="M16.5 15.2c2 .3 3.4 1.5 4.2 3.4"/>`),

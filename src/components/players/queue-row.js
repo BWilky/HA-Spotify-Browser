@@ -1,5 +1,6 @@
 import { html } from "../../lit.js";
 import { pickImage, IMG_THUMB } from "../../utils.js";
+import { explicitBadge } from "../common/icons.js";
 
 /**
  * Shared queue/recent row template: album art + track name + artist(s).
@@ -41,8 +42,8 @@ export function renderQueueRow(track, {
         <div class="${active ? `${v.row} ${v.active}` : v.row}" @click=${onClick}>
             <div class="${v.art} ${art ? '' : 'art-fallback'}" style="${art ? `background-image: url('${art}')` : ''}"></div>
             <div class="${v.info}">
-                <div class="${v.title}">${titleIcon || ''}${track?.name || 'Unknown Track'}</div>
-                <div class="${v.artist}">${artist}</div>
+                <div class="${v.title}" title="${track?.name || ''}">${titleIcon || ''}${track?.name || 'Unknown Track'}</div>
+                <div class="${v.artist}" title="${artist}">${explicitBadge(track)}${artist}</div>
                 ${playedAt ? html`<div class="queue-context-sub">${playedAt}</div>` : ''}
             </div>
             ${trailing || ''}
