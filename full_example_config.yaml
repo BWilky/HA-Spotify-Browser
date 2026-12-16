@@ -66,6 +66,12 @@ browser:
 
 # --- Appearance ---
 appearance:
+  # Colour theme (default 'dark'):
+  #   dark  - Spotify's dark look
+  #   light - light backgrounds, dark text
+  #   auto  - follows Home Assistant's theme, and switches with it
+  theme: dark
+
   # Performance profile (default 'auto'):
   #   auto - best-effort: weak hardware (low RAM/CPU cores) gets the lite profile
   #   high - full visuals

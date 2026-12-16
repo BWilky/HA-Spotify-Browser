@@ -46,11 +46,11 @@ export class SpotifyPlaylistView extends LitElement {
                    here (renderTrackRowTemplate). Kept
                    between sharedStyles and contextViewStyles: their place in
                    the cascade before they moved. */
-                .track-row.playing .track-name { color: var(--spf-brand); }
+                .track-row.playing .track-name { color: var(--spf-brand-text); }
                 .track-name { color: var(--spf-text-main); font-size: var(--spf-text-md, 15px); }
                 .track-artist { color: var(--spf-text-sub); font-size: var(--spf-text-base, 13.5px); }
-                .track-action-btn.is-favorite { color: var(--spf-brand); }
-                .track-action-btn.is-favorite svg { fill: var(--spf-brand); }
+                .track-action-btn.is-favorite { color: var(--spf-brand-text); }
+                .track-action-btn.is-favorite svg { fill: var(--spf-brand-text); }
             `,
             contextViewStyles,
             heroPageStyles,
@@ -70,7 +70,7 @@ export class SpotifyPlaylistView extends LitElement {
                 /* Hero layout/buttons come from spotify-context-view.styles.js;
                    only the playlist-specific differences live here. */
                 .hero-art { width: 220px; height: 220px; background: var(--spf-skeleton-bg); }
-                .hero-text { text-shadow: 0 2px 4px rgba(var(--spf-shadow-rgb), 0.5); }
+                .hero-text { text-shadow: 0 2px 4px rgba(var(--spf-on-art-shadow-rgb), 0.5); }
                 /* Native mobile-only text rows (shown in the mobile media query). */
                 .hero-desc, .hero-owner, .hero-meta { display: none; }
                 /* Album: shuffle + play grouped and pushed to the right edge as a
@@ -88,7 +88,7 @@ export class SpotifyPlaylistView extends LitElement {
                    header's 64px zone now that the hero truly starts at the top. */
                 .liked-hero .hero-banner {
                     height: 300px !important; min-height: 300px !important; max-height: 300px !important;
-                    background: linear-gradient(180deg, #4733b0 0%, #3a2f7a 45%, var(--spf-bg) 100%);
+                    background: linear-gradient(180deg, var(--spf-liked-tint-a) 0%, var(--spf-liked-tint-b) 45%, var(--spf-bg) 100%);
                 }
                 .liked-hero .hero-bg { background: transparent; }
                 /* Over-scroll guard: a block of the gradient's top colour sitting
@@ -98,7 +98,7 @@ export class SpotifyPlaylistView extends LitElement {
                     content: '';
                     position: absolute;
                     left: 0; right: 0; top: -400px; height: 400px;
-                    background: #4733b0;
+                    background: var(--spf-liked-tint-a);
                     z-index: 0;
                     pointer-events: none;
                 }
@@ -594,7 +594,7 @@ export class SpotifyPlaylistView extends LitElement {
                             ${isLiked
                 ? ''
                 : html`<img src="${data.images?.[0]?.url}"
-                                 style="width: 100%; height: 100%; object-fit: cover; filter: blur(20px) brightness(0.6); transform: scale(1.1); opacity: 0.5;">`}
+                                 style="width: 100%; height: 100%; object-fit: cover; filter: var(--spf-hero-art-filter); transform: scale(1.1); opacity: var(--spf-hero-art-opacity);">`}
                         </div>
                         <div class="hero-content">
                         ${!isLiked ? html`

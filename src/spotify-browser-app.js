@@ -1,8 +1,9 @@
 import { LitElement, html } from "./lit.js";
 
 import { SpotifyApi, classifyPlaybackError } from './api.js';
-import { parseDeviceItems, normalizeDevice, fireHaptic, setDebug, debugLog, pickImage, IMG_THUMB, wheelScrollsInside, touchScrollsInside } from './utils.js';
+import { parseDeviceItems, normalizeDevice, fireHaptic, setDebug, debugLog, pickImage, IMG_THUMB, wheelScrollsInside, touchScrollsInside, resolveTheme } from './utils.js';
 import { sharedStyles } from './styles/shared-styles.js';
+import { themeStyles } from './styles/theme.js';
 import { shellStyles } from './spotify-browser-app.styles.js';
 import { Router } from './router.js';
 import './components/spotify-header.js';
@@ -82,7 +83,7 @@ class SpotifyBrowserApp extends LitElement {
 
     static get styles() {
         // shellStyles after sharedStyles: see spotify-browser-app.styles.js.
-        return [sharedStyles, shellStyles];
+        return [sharedStyles, themeStyles, shellStyles];
     }
 
     constructor() {
@@ -189,6 +190,9 @@ class SpotifyBrowserApp extends LitElement {
             // The first hass always renders: updated() creates the api and the
             // managers from it (and does the first fan-out).
             if (!oldHass || !this.hass) return true;
+
+            // appearance.theme: auto follows Home Assistant's theme switch.
+            this._applyTheme();
 
             // The real work, only when an entity we follow changed.
             if (this._hassChangeMatters(oldHass, this.hass)) this._propagateHass();
@@ -549,7 +553,28 @@ class SpotifyBrowserApp extends LitElement {
         }
     }
 
+    /**
+     * The palette in use: appearance.theme, where auto follows Home
+     * Assistant's own theme (hass.themes.darkMode). Set as the host's theme
+     * attribute, which styles/theme.js keys the light palette on.
+     */
+    _resolveTheme() {
+        return resolveTheme(this.config?.appearance?.theme, this.hass?.themes?.darkMode);
+    }
+
+    _applyTheme(force = false) {
+        const theme = this._resolveTheme();
+        if (!force && theme === this._theme) return;
+        this._theme = theme;
+        this.setAttribute('theme', theme);
+        // An inline card paints its own background around the app, outside
+        // this shadow tree where the palette is not defined: hand it ours.
+        const card = this._inline ? this.parentElement?.closest('ha-card') : null;
+        if (card) card.style.background = getComputedStyle(this).getPropertyValue('--spf-bg').trim();
+    }
+
     updated(changedProperties) {
+        this._applyTheme();
         // Lazy init: API and managers are created as soon as hass/config allow
         this._initApi();
         this._ensureManagers();
@@ -713,6 +738,7 @@ class SpotifyBrowserApp extends LitElement {
         if (this.parentNode !== target) target.appendChild(this);
         this._inline = inline;
         this.toggleAttribute('inline', inline);
+        this._applyTheme(true);
         if (inline) this._isOpen = true;
     }
 

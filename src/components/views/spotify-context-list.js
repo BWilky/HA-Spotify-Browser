@@ -54,7 +54,7 @@ export class SpotifyContextList extends LitElement {
                     grid-template-columns: 80px 1fr auto;
                     padding: 12px; min-height: 56px; box-sizing: border-box; border-radius: 4px;
                 }
-                @media (hover: hover) { .row:active { background: var(--spf-active-white); } }
+                @media (hover: hover) { .row:active { background: var(--spf-active); } }
                 .info { min-width: auto; }
                 .name {
                     font-weight: inherit; margin-bottom: 4px;

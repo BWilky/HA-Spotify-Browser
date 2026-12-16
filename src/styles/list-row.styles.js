@@ -15,7 +15,7 @@ export const listRowStyles = css`
         display: grid; grid-template-columns: var(--list-row-art, 48px) 1fr auto;
         align-items: center; gap: var(--list-row-gap, 12px); padding: 8px 16px; cursor: pointer; min-height: 64px;
     }
-    @media (hover: hover) { .row:hover { background: var(--spf-hover-white); } }
+    @media (hover: hover) { .row:hover { background: var(--spf-hover); } }
     .art {
         width: var(--list-row-art, 48px); height: var(--list-row-art, 48px); border-radius: 4px;
         background-size: cover; background-position: center;
@@ -24,7 +24,7 @@ export const listRowStyles = css`
     .art.circle { border-radius: 50%; }
     .info { min-width: 0; }
     .name { color: var(--spf-text-main); font-size: var(--spf-text-md, 15px); font-weight: 500; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-    .name.playing { color: var(--spf-brand); }
+    .name.playing { color: var(--spf-brand-text); }
     .sub { color: var(--spf-text-sub); font-size: var(--spf-text-base, 13.5px); margin-top: 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 
     /* Skeleton rows. skeleton-pulse (shared) fills the whole row; keep it

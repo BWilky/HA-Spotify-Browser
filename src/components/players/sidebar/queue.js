@@ -43,7 +43,7 @@ export class SpotifySidebarTrackList extends LitElement {
                 text-transform: uppercase; letter-spacing: 1px;
                 transition: all 0.2s;
             }
-            .device-refresh-btn:hover { border-color: var(--spf-text-main); background: var(--spf-hover-white); }
+            .device-refresh-btn:hover { border-color: var(--spf-text-main); background: var(--spf-hover); }
         `, queueListStyles, css`
             :host {
                 display: block;

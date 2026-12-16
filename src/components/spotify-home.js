@@ -258,7 +258,7 @@ class SpotifyHome extends LitElement {
             <div class="recent-pill-img" style="background-image: url('${img}');">
                  ${isPlaying ? html`<div class="play-btn-overlay mini" style="opacity: 1; background: rgba(var(--spf-scrim-rgb), 0.7);">${playingBarsIcon(18)}</div>` : ''}
             </div>
-            <div class="recent-pill-text" style="${isPlaying ? 'color: var(--spf-brand); font-weight: bold;' : ''}">${title}</div>
+            <div class="recent-pill-text" style="${isPlaying ? 'color: var(--spf-brand-text); font-weight: bold;' : ''}">${title}</div>
             ${contextPlaying ? html`<div class="pill-eq" aria-label="Now playing">${playingBarsIcon(18)}</div>` : ''}
         </div>
         `;

@@ -342,8 +342,10 @@ const SCHEMA = {
     },
 
     appearance: {
-        defaults: {}, // every field is a nested group
+        defaults: { theme: 'dark' }, // the other fields are nested groups
         fields: {
+            // dark | light | auto (auto follows Home Assistant's theme)
+            theme: enumOf(['dark', 'light', 'auto'], 'dark'),
             performance: {
                 defaults: { mode: 'auto', lite: false },
                 primary: 'mode',

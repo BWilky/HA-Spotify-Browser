@@ -159,7 +159,7 @@ export class SpotifySidebarPlayer extends LitElement {
                 width: 100%; 
                 height: 4px;
                 border-radius: 2px 2px 0 0; 
-                background-color: var(--spf-brand-hover); 
+                background-color: var(--spf-brand); 
             }
         `];
     }

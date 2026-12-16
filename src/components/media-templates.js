@@ -170,7 +170,7 @@ export function renderCarouselSection({
             <div class="section-header">
                 <div style="display: flex; align-items: center;">
                     <h3 class="section-title">${title}</h3>
-                    ${onToggle ? html`<button class="icon-btn expand-btn" @click=${onToggle} aria-label="Toggle View" style="background:none; border:none; color:var(--secondary-text-color, var(--spf-text-sub)); cursor:pointer; margin-left: 8px; padding: 4px; display: flex; align-items: center;">
+                    ${onToggle ? html`<button class="icon-btn expand-btn" @click=${onToggle} aria-label="Toggle View" style="background:none; border:none; color:var(--spf-text-sub); cursor:pointer; margin-left: 8px; padding: 4px; display: flex; align-items: center;">
                         <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="transform: rotate(${expanded ? 180 : 0}deg);">
                             <polyline points="6 9 12 15 18 9"></polyline>
                         </svg>
@@ -250,14 +250,14 @@ export function renderPillTemplate(item, playHandler, menuHandler, saveHandler, 
                 </button>
             </div>
             <div class="track-info-middle">
-                <div class="track-title" style="${isPlaying ? 'color: var(--spf-brand); font-weight: bold;' : ''}">
+                <div class="track-title" style="${isPlaying ? 'color: var(--spf-brand-text); font-weight: bold;' : ''}">
                     ${isPlaying ? html`<svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor" style="margin-right: 4px; display:inline-block; vertical-align: middle;"><rect x="4" y="6" width="3" height="12"><animate attributeName="height" values="6;12;4;12;6" dur="0.8s" repeatCount="indefinite" /><animate attributeName="y" values="12;6;14;6;12" dur="0.8s" repeatCount="indefinite" /></rect><rect x="10" y="3" width="3" height="18"><animate attributeName="height" values="10;18;5;18;10" dur="0.9s" repeatCount="indefinite" /><animate attributeName="y" values="10;3;13;3;10" dur="0.9s" repeatCount="indefinite" /></rect><rect x="16" y="8" width="3" height="12"><animate attributeName="height" values="8;12;5;12;8" dur="1.1s" repeatCount="indefinite" /><animate attributeName="y" values="11;8;13;8;11" dur="1.1s" repeatCount="indefinite" /></rect></svg>` : ''}
                     ${name}
                 </div>
                 <!-- Optional Meta info -->
             </div>
             <div class="track-actions-right">
-                <button class="track-action-btn" @click=${saveHandler} style="${isLiked ? 'color: var(--spf-brand);' : ''}">
+                <button class="track-action-btn" @click=${saveHandler} style="${isLiked ? 'color: var(--spf-brand-text);' : ''}">
                    ${heartIcon(isLiked)}
                 </button>
                 <button class="track-action-btn" @click=${menuHandler}>

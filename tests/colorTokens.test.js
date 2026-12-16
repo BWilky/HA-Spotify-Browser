@@ -1,4 +1,4 @@
-// Colours live in one place: the theme block of src/styles/shared-styles.js.
+// Colours live in one place: the two palettes in src/styles/theme.js.
 // Everything else under src/ refers to them as var(--spf-*), so a second
 // palette (light mode) only has to redefine that block. This test fails when
 // a hard-coded colour creeps back in.
@@ -8,7 +8,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 
 const SRC = path.join(path.dirname(new URL(import.meta.url).pathname), '..', 'src');
-const TOKENS = path.join(SRC, 'styles', 'shared-styles.js');
+const TOKENS = path.join(SRC, 'styles', 'theme.js');
 
 // Colours that are allowed to stay literal, as [file suffix, text on the line].
 const ALLOWED = [
@@ -22,7 +22,6 @@ const ALLOWED = [
     ['pinned-items-manager.js', ''],
     ['spotify-playlist-picker.js', '.art.liked {'],
     ['spotify-library.styles.js', 'linear-gradient(135deg, #4a35d6'],
-    ['spotify-playlist-view.js', '#4733b0'],
 ];
 
 const LITERAL = /#[0-9a-fA-F]{3,8}\b|rgba?\(\s*\d|(?:^|[:\s])(?:white|black)\s*(?:[;!"'}`]|$)/;
@@ -35,17 +34,19 @@ function* files(dir) {
     }
 }
 
-function themeBlock(text) {
-    const start = text.indexOf('--- THEME VARIABLES ---');
-    assert.ok(start > 0, 'theme block marker missing from shared-styles.js');
-    return text.slice(start, text.indexOf('}', start));
+function palette(text, name) {
+    const start = text.indexOf(`--- THEME: ${name} ---`);
+    assert.ok(start > 0, `${name} palette marker missing from theme.js`);
+    const open = text.indexOf('{', start);
+    return text.slice(open, text.indexOf('\n    }', open));
 }
+const names = (block) => block.match(/--spf-[a-z0-9-]+(?=\s*:)/g);
 
-test('no hard-coded colours outside the theme block', () => {
+test('no hard-coded colours outside theme.js', () => {
     const found = [];
     for (const file of files(SRC)) {
         let text = fs.readFileSync(file, 'utf8');
-        if (file === TOKENS) text = text.replace(themeBlock(text), '');
+        if (file === TOKENS) continue;
         text.split('\n').forEach((line, i) => {
             if (!LITERAL.test(line)) return;
             if (ALLOWED.some(([f, s]) => file.endsWith(f) && line.includes(s))) return;
@@ -55,8 +56,8 @@ test('no hard-coded colours outside the theme block', () => {
     assert.deepEqual(found, []);
 });
 
-test('every --spf colour used is defined in the theme block', () => {
-    const defined = new Set(themeBlock(fs.readFileSync(TOKENS, 'utf8')).match(/--spf-[a-z0-9-]+(?=\s*:)/g));
+test('every --spf colour used is defined in the palette', () => {
+    const defined = new Set(names(palette(fs.readFileSync(TOKENS, 'utf8'), 'DARK')));
     // Set per component or at runtime, not part of the palette.
     const LOCAL = /^--spf-(text-(xs|sm|base|md|lg|xl|2xl|hero)|safe-|font-|sheet-|app-)/;
     const missing = new Set();
@@ -68,4 +69,21 @@ test('every --spf colour used is defined in the theme block', () => {
         }
     }
     assert.deepEqual([...missing], []);
+});
+
+test('the light palette defines exactly the variables the dark one does', () => {
+    const text = fs.readFileSync(TOKENS, 'utf8');
+    assert.deepEqual(names(palette(text, 'LIGHT')).sort(), names(palette(text, 'DARK')).sort());
+});
+
+test('colours are declared on the app root only', () => {
+    const offenders = [];
+    for (const file of files(SRC)) {
+        if (file === TOKENS) continue;
+        const text = fs.readFileSync(file, 'utf8');
+        for (const m of text.matchAll(/^\s*(--spf-[a-z0-9-]+)\s*:/gm)) {
+            if (!/^--spf-(text-(xs|sm|base|md|lg|xl|2xl|hero)|safe-|font-|sheet-|app-)/.test(m[1])) offenders.push(`${m[1]} (${path.relative(SRC, file)})`);
+        }
+    }
+    assert.deepEqual(offenders, []);
 });

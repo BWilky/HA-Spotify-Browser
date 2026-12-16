@@ -46,7 +46,7 @@ export const libraryStyles = css`
     .art.liked svg { width: 26px; height: 26px; fill: var(--spf-on-media); }
     /* Flex so the Liked Songs row can lead its subtitle with a pin icon. */
     .sub { display: flex; align-items: center; gap: 5px; }
-    .sub .pin { color: var(--spf-brand); flex: 0 0 auto; }
+    .sub .pin { color: var(--spf-brand-text); flex: 0 0 auto; }
 
     /* ================= MOBILE ================= */
     @media (max-width: 768px) {
@@ -62,7 +62,7 @@ export const libraryStyles = css`
         display: inline-flex; align-items: center; gap: 6px;
     }
     .pill-sort svg { color: var(--spf-text-sub); }
-    @media (hover: hover) { .pill-sort:hover { color: var(--spf-brand); } }
+    @media (hover: hover) { .pill-sort:hover { color: var(--spf-brand-text); } }
 
     .scroll-sentinel { height: 1px; }
 

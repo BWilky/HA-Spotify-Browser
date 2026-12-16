@@ -573,3 +573,16 @@ function scrollsInside(path, dx, dy, host, getStyle) {
     }
     return false;
 }
+
+/**
+ * The palette to use for an appearance.theme setting. 'auto' follows Home
+ * Assistant (hass.themes.darkMode) and stays dark until it says otherwise.
+ * @param {string|undefined} setting dark | light | auto
+ * @param {boolean|undefined} haDarkMode
+ * @returns {'dark'|'light'}
+ */
+export function resolveTheme(setting, haDarkMode) {
+    if (setting === 'light') return 'light';
+    if (setting === 'auto') return haDarkMode === false ? 'light' : 'dark';
+    return 'dark';
+}

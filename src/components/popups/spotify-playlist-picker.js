@@ -111,7 +111,7 @@ export class SpotifyPlaylistPicker extends LitElement {
                 cursor: pointer;
                 border-radius: 6px;
             }
-            .row:hover { background: var(--spf-hover-white); }
+            .row:hover { background: var(--spf-hover); }
             .row.busy { opacity: 0.5; pointer-events: none; }
             .art {
                 width: 52px; height: 52px; border-radius: 4px; flex-shrink: 0;

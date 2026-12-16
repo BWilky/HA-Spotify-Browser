@@ -3,6 +3,7 @@
 //         sed "s/spotify-/spotifyx-/g" x.min.js > x.js   (so it can sit beside the HACS install)
 //         sed "s/__LABEL__/after/" tools/smoke/device-hook.js >> x.js
 // Use:    <dashboard url>?sbt=<pageId>[&sbpop=<flag|devices|trackmenu|picker>]  opens a page / popup
+//         &sbtheme=dark|light|auto overrides appearance.theme for the visit
 //         <dashboard url>?sbt=dump&sbpages=library,search~abc,playlist:<id>,...
 //         walks the app and posts a hash of every computed colour per component as the
 //         persistent notification sbtest_<label>; two builds that look the same post the
@@ -41,6 +42,7 @@
     for (let i = 0; i < 100 && !(app() && app().router); i++) await sleep(300);
     await sleep(4000);
     const a = app(); if (!a) return;
+    const th = q.get('sbtheme'); if (th) { a.config.appearance.theme = th; a._applyTheme(true); }
     const nav = (id, data) => a.router.navigateTo(id, data ?? null);
     if (t !== 'dump') { const [id, arg] = t.split('~'); if (id !== 'home') { await nav(id, arg ? { query: arg } : null); } const p = q.get('sbpop'); if (p) { await sleep(3500); await pop(p); } return; }
     const pages = (q.get('sbpages') || '').split(',').filter(Boolean);
@@ -52,7 +54,7 @@
     if (only) msg = Object.entries(acc[only] || {}).map(([k, s]) => k + ' = ' + [...s].sort().map(hash).join(',')).sort().join('\n');
     else msg = Object.entries(acc).map(([c, m]) => c + ' ' + Object.keys(m).length + ' ' + hash(Object.entries(m).map(([k, s]) => k + '=' + [...s].sort().join('~')).sort().join('\n'))).sort().join('\n');
     const undef = []; const cs = getComputedStyle(a); for (const n of ['--spf-brand','--spf-bg','--spf-text-main','--spf-ink-rgb','--spf-on-brand','--spf-scrim-rgb']) if (!cs.getPropertyValue(n).trim()) undef.push(n);
-    msg = 'label=' + LABEL + ' ' + innerWidth + 'x' + innerHeight + ' dpr=' + devicePixelRatio + ' walked=' + log.join(',') + ' undefinedAtRoot=' + undef.join(',') + '\n' + msg;
+    msg = 'label=' + LABEL + ' theme=' + a.getAttribute('theme') + ' haDark=' + a.hass?.themes?.darkMode + ' ' + innerWidth + 'x' + innerHeight + ' dpr=' + devicePixelRatio + ' walked=' + log.join(',') + ' undefinedAtRoot=' + undef.join(',') + '\n' + msg;
     const ha = document.querySelector('home-assistant');
     await ha.hass.callService('persistent_notification', 'create', { notification_id: 'sbtest_' + LABEL + (only ? '_' + only : ''), title: 'sbtest ' + LABEL, message: '```\n' + msg + '\n```' });
     const d = document.createElement('div'); d.textContent = 'sbtest ' + LABEL + ' done'; d.style.cssText = 'position:fixed;top:0;left:0;z-index:999999;background:#0a0;color:#fff;font:20px sans-serif;padding:6px 12px'; document.body.appendChild(d);

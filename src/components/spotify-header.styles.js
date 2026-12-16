@@ -21,8 +21,8 @@ export const headerStyles = css`
     .dropdown-menu.visible { display: flex; }
 
     .menu-item { padding: 12px 16px; cursor: pointer; font-size: var(--spf-text-base, 13.5px); color: var(--spf-text-main); transition: background 0.2s; }
-    @media (hover: hover) { .menu-item:hover { background: var(--spf-hover-white); } }
-    .menu-item:active { background: var(--spf-active-white); }
+    @media (hover: hover) { .menu-item:hover { background: var(--spf-hover); } }
+    .menu-item:active { background: var(--spf-active); }
     .menu-item:first-child { border-radius: 8px 8px 0 0; }
     .menu-item:last-child { border-radius: 0 0 8px 8px; }
 
@@ -101,8 +101,8 @@ export const headerStyles = css`
         display: flex; align-items: center; justify-content: center;
         cursor: pointer; transition: background 0.2s; flex-shrink: 0;
     }
-    @media (hover: hover) { .nav-btn:hover { background: var(--spf-hover-white); } }
-    .nav-btn:active { background: var(--spf-active-white); }
+    @media (hover: hover) { .nav-btn:hover { background: var(--spf-hover); } }
+    .nav-btn:active { background: var(--spf-active); }
     .nav-btn svg { pointer-events: none; } 
     
     /* --- Search Box --- */
@@ -113,7 +113,7 @@ export const headerStyles = css`
         padding: 0; overflow: hidden;
         transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
     }
-    @media (hover: hover) { .search-container:not(.active):hover { background: var(--spf-hover-white); } }
+    @media (hover: hover) { .search-container:not(.active):hover { background: var(--spf-hover); } }
     
     .search-container.active {
         width: 240px; background: var(--spf-inverse-bg); border-radius: 20px;

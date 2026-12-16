@@ -50,7 +50,7 @@ export const popupsStyles = css`
         text-transform: uppercase; letter-spacing: 1px;
         transition: background 0.2s;
     }
-    .alert-btn:hover { background: var(--spf-hover-white); }
+    .alert-btn:hover { background: var(--spf-hover); }
     .alert-btn.primary { background: var(--spf-brand); border-color: var(--spf-brand); color: var(--spf-on-brand); }
     .alert-btn.primary:hover { background: var(--spf-brand-hover); }
 

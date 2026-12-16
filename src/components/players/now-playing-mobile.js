@@ -65,11 +65,12 @@ export class SpotifyNowPlayingMobile extends LitElement {
                     rgb(var(--np-r) var(--np-g) var(--np-b) / 0.12) 46%,
                     var(--spf-np-bg) 72%);
                 transition: --np-r 0.6s ease, --np-g 0.6s ease, --np-b 0.6s ease;
+                opacity: var(--spf-art-tint-opacity);
                 z-index: 0;
             }
             .np > .np-bg-overlay {
                 position: absolute; inset: 0;
-                background: linear-gradient(180deg, transparent 55%, rgba(var(--spf-scrim-rgb), 0.45) 100%);
+                background: linear-gradient(180deg, transparent 55%, rgba(var(--spf-art-shade-rgb), 0.45) 100%);
                 z-index: 0;
             }
             .np > * { position: relative; z-index: 1; }

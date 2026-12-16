@@ -301,7 +301,7 @@ Unknown or renamed keys log a one-time console warning with a hint.
 | `entity` | string | The SpotifyPlus `media_player` entity. Required unless `accounts` is set. |
 | `accounts` | list | Multiple accounts: `entity`, `name`, `image`, `hash`, `default`, `pinned`. |
 | `browser` | object | Trigger `hash`, `auto_close`, `home_on_exit`, `cache_size`, `debug`. |
-| `appearance` | object | `performance`, `animations`, desktop window sizing. |
+| `appearance` | object | `theme` (dark / light / auto), `performance`, `animations`, desktop window sizing. |
 | `home` | object | Section `sort` and the `pinned` row. |
 | `devices` | object | Default device, picker `icons`, `volume` rules. |
 | `queue` | object | Desktop queue sidebar and mini-player buttons. |
@@ -317,6 +317,7 @@ Unknown or renamed keys log a one-time console warning with a hint.
 * `debug` — verbose console logging.
 
 ### appearance
+* `theme` — `dark` (default), `light`, or `auto`. `auto` follows Home Assistant: light when its theme is light, dark when it is dark, and it switches with it. In light mode the album and playlist headers and the phone Now Playing screen are light as well, washed with the artwork's colour.
 * `performance` — `auto` (default), `high`, or `low` (no blur, less motion). Set `low` for slow tablets; `auto` can't always detect them.
 * `animations` — `false` turns everything off, or set `page_transition` (`fade`/`slide`/`none`), `browser_open`, `blur`.
 * `desktop` — window sizing on desktop: `mode` (`default`/`fixed`/`fullscreen`), `width`, `height`, `margin` (or per-side `margin_top` etc.).
@@ -446,6 +447,7 @@ browser:
   debug: false
 
 appearance:
+  theme: auto            # dark | light | auto (follow Home Assistant)
   performance: auto      # auto | high | low
   animations:
     page_transition: fade # fade | slide | none

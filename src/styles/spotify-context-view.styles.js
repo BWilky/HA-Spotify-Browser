@@ -24,7 +24,7 @@ export const contextViewStyles = css`
     
     .hero-gradient, .artist-hero .hero-gradient { 
         position: absolute; top: 0; left: 0; right: 0; bottom: 0; 
-        background: linear-gradient(to top, var(--spf-bg) 0%, transparent 25%);
+        background: var(--spf-hero-fade);
         z-index: 1; pointer-events: none;
     }
     
@@ -57,7 +57,7 @@ export const contextViewStyles = css`
     .hero-title { font-size: 3rem; font-weight: 900; margin: 0 0 8px 0; line-height: 1; }
     .hero-subtitle { font-size: var(--spf-text-base, 13.5px); color: rgba(var(--spf-on-art-rgb), 0.7); }
     .hero-actions { display: flex; align-items: center; gap: 16px; margin-top: 16px; }
-    .artist-hero-name { position: static; margin-bottom: 16px; font-size: 4rem; font-weight: 900; color: var(--spf-on-art); text-shadow: 0 4px 12px rgba(var(--spf-shadow-rgb), 0.5); }
+    .artist-hero-name { position: static; margin-bottom: 16px; font-size: 4rem; font-weight: 900; color: var(--spf-on-art); text-shadow: 0 4px 12px rgba(var(--spf-on-art-shadow-rgb), 0.5); }
     
     .hero-btn-play {
         width: 56px; height: 56px; border-radius: 50%; background: var(--spf-brand); color: var(--spf-on-brand); border: none;
@@ -72,18 +72,18 @@ export const contextViewStyles = css`
         cursor: pointer; transition: all 0.2s; font-size: var(--spf-text-sm, 12px); font-weight: 700; letter-spacing: 1px;
     }
     .hero-btn-fav:hover { border-color: var(--spf-on-art); transform: scale(1.05); }
-    .hero-btn-fav.is-favorite { color: var(--spf-brand); border-color: var(--spf-brand); }
+    .hero-btn-fav.is-favorite { color: var(--spf-brand-text); border-color: var(--spf-brand-text); }
 
     .artist-track-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 32px; }
     @media (max-width: 600px) { .artist-track-grid { grid-template-columns: 1fr; } .artist-hero-name { font-size: 2.5rem; } }
 
     .artist-top-track { display: flex; align-items: center; background: rgba(var(--spf-ink-rgb), 0.05); border-radius: 6px; overflow: hidden; transition: background 0.2s; height: 56px; cursor: pointer; position: relative; padding-right: 8px; }
     @media (hover: hover) { 
-        .artist-top-track:hover { background: var(--spf-hover-white); } 
-        .artist-top-track:active { background: var(--spf-active-white); }
+        .artist-top-track:hover { background: var(--spf-hover); } 
+        .artist-top-track:active { background: var(--spf-active); }
     }
     
-    .artist-top-track.playing .track-title { color: var(--spf-brand); }
+    .artist-top-track.playing .track-title { color: var(--spf-brand-text); }
     .track-art-left { 
         width: 56px; height: 56px; 
         background-size: cover; background-position: center; 

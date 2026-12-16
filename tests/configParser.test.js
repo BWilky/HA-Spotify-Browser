@@ -1,6 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { ConfigParser } from '../src/config_parser.js';
+import { resolveTheme } from '../src/utils.js';
 
 const parse = (home) => ConfigParser.parse({ entity: 'media_player.x', home }).home;
 
@@ -154,6 +155,7 @@ const DEFAULTS_SNAPSHOT = {
     accounts: [],
     browser: { hash: '#spotify-browser', auto_close: { enabled: false, timeout: 0 }, home_on_exit: { enabled: true, timeout: 0 }, cache_size: 10, debug: false },
     appearance: {
+        theme: 'dark',
         performance: { mode: 'auto', lite: false },
         animations: { page_transition: 'fade', browser_open: 'fade', blur: true },
         desktop: {
@@ -232,4 +234,23 @@ test('appearance.desktop: sizes are trimmed before px is decided (was " 10 px") 
         mode: 'fixed', width: '0px', height: '0px', fullscreen: false,
         margin_top: '12.5px', margin_bottom: '12.5px', margin_left: '12.5px', margin_right: '1e2px',
     });
+});
+
+test('appearance.theme: dark by default, light and auto accepted, anything else falls back to dark', () => {
+    const theme = (appearance) => ConfigParser.parse({ entity: 'media_player.x', appearance }).appearance.theme;
+    assert.equal(theme(undefined), 'dark');
+    assert.equal(theme({}), 'dark');
+    assert.equal(theme(true), 'dark');
+    assert.equal(theme({ theme: 'light' }), 'light');
+    assert.equal(theme({ theme: 'Auto' }), 'auto');
+    assert.equal(theme({ theme: 'sepia' }), 'dark');
+});
+
+test('resolveTheme: auto follows Home Assistant and stays dark until told otherwise', () => {
+    assert.equal(resolveTheme('dark', false), 'dark');
+    assert.equal(resolveTheme('light', true), 'light');
+    assert.equal(resolveTheme('auto', false), 'light');
+    assert.equal(resolveTheme('auto', true), 'dark');
+    assert.equal(resolveTheme('auto', undefined), 'dark');
+    assert.equal(resolveTheme(undefined, false), 'dark');
 });

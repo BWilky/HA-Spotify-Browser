@@ -77,10 +77,10 @@ export class SpotifyDevicePickerSmall extends LitElement {
                 font-weight: 500;
             }
             .device-row.active .device-name {
-                color: var(--spf-brand-hover);
+                color: var(--spf-brand-text);
             }
 
-            .device-icon svg { width: 16px; height: 16px; fill: var(--spf-brand-hover); }
+            .device-icon svg { width: 16px; height: 16px; fill: var(--spf-brand-text); }
             
             .more-devices-row {
                 flex-shrink: 0; /* Prevent shrinking */
