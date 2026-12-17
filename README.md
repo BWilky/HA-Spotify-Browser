@@ -317,7 +317,7 @@ Unknown or renamed keys log a one-time console warning with a hint.
 * `debug` — verbose console logging.
 
 ### appearance
-* `theme` — `dark` (default), `light`, or `auto`. `auto` follows Home Assistant: light when its theme is light, dark when it is dark, and it switches with it. In light mode the album and playlist headers and the phone Now Playing screen are light as well, washed with the artwork's colour.
+* `theme` — `dark` (default), `light`, or `auto`. Light mode is new and off unless you set it here; to try it for one visit without editing YAML, add `?sbtheme=light` (or `auto`, `dark`) to the dashboard address. `auto` follows Home Assistant: light when its theme is light, dark when it is dark, and it switches with it. In light mode the album and playlist headers and the phone Now Playing screen are light as well, washed with the artwork's colour.
 * `performance` — `auto` (default), `high`, or `low` (no blur, less motion). Set `low` for slow tablets; `auto` can't always detect them.
 * `animations` — `false` turns everything off, or set `page_transition` (`fade`/`slide`/`none`), `browser_open`, `blur`.
 * `desktop` — window sizing on desktop: `mode` (`default`/`fixed`/`fullscreen`), `width`, `height`, `margin` (or per-side `margin_top` etc.).

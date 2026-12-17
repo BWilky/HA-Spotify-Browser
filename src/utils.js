@@ -579,9 +579,14 @@ function scrollsInside(path, dx, dy, host, getStyle) {
  * Assistant (hass.themes.darkMode) and stays dark until it says otherwise.
  * @param {string|undefined} setting dark | light | auto
  * @param {boolean|undefined} haDarkMode
+ * @param {string} [search] location.search
  * @returns {'dark'|'light'}
  */
-export function resolveTheme(setting, haDarkMode) {
+export function resolveTheme(setting, haDarkMode, search = '') {
+    // ?sbtheme=dark|light|auto in the page address wins over the config, so a
+    // theme can be tried on one visit without editing YAML.
+    const fromUrl = /[?&]sbtheme=(dark|light|auto)(?:&|$)/i.exec(search || '');
+    if (fromUrl) setting = fromUrl[1].toLowerCase();
     if (setting === 'light') return 'light';
     if (setting === 'auto') return haDarkMode === false ? 'light' : 'dark';
     return 'dark';

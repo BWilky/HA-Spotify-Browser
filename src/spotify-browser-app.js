@@ -554,12 +554,13 @@ class SpotifyBrowserApp extends LitElement {
     }
 
     /**
-     * The palette in use: appearance.theme, where auto follows Home
-     * Assistant's own theme (hass.themes.darkMode). Set as the host's theme
+     * The palette in use: appearance.theme (dark unless the YAML says
+     * otherwise), where auto follows Home Assistant's own theme
+     * (hass.themes.darkMode); ?sbtheme= in the address overrides it. Set as the host's theme
      * attribute, which styles/theme.js keys the light palette on.
      */
     _resolveTheme() {
-        return resolveTheme(this.config?.appearance?.theme, this.hass?.themes?.darkMode);
+        return resolveTheme(this.config?.appearance?.theme, this.hass?.themes?.darkMode, window.location?.search);
     }
 
     _applyTheme(force = false) {

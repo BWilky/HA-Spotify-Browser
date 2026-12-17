@@ -253,4 +253,10 @@ test('resolveTheme: auto follows Home Assistant and stays dark until told otherw
     assert.equal(resolveTheme('auto', true), 'dark');
     assert.equal(resolveTheme('auto', undefined), 'dark');
     assert.equal(resolveTheme(undefined, false), 'dark');
+    // ?sbtheme= in the address wins over the config
+    assert.equal(resolveTheme(undefined, true, '?sbtheme=light'), 'light');
+    assert.equal(resolveTheme('light', true, '?edit=1&sbtheme=dark'), 'dark');
+    assert.equal(resolveTheme('dark', false, '?sbtheme=AUTO&x=1'), 'light');
+    assert.equal(resolveTheme('light', false, '?sbtheme=pink'), 'light');
+    assert.equal(resolveTheme('dark', false, '?notsbtheme=light'), 'dark');
 });
