@@ -243,7 +243,7 @@ export function renderPillTemplate(item, playHandler, menuHandler, saveHandler, 
     // const duration = msToTime(item.duration_ms); // Pass pre-formatted or format here if utils available
 
     return html`
-        <div class="artist-top-track interactive">
+        <div class="artist-top-track interactive" @click=${playHandler}>
             <div class="track-art-left ${imgUrl ? '' : 'art-fallback'}" style="${imgUrl ? `background-image: url('${imgUrl}')` : ''}">
                 <button class="play-btn-overlay mini" @click=${(e) => { e.stopPropagation(); playHandler(e); }}>
                     ${isPlaying ? playingBarsIcon(24) : playIcon()}
