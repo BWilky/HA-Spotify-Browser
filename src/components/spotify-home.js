@@ -2,8 +2,8 @@ import { LitElement, html } from "../lit.js";
 import { sharedStyles } from '../styles/shared-styles.js';
 import { homeStyles } from './spotify-home.styles.js';
 import { renderCardTemplate, renderCardSkeletonTemplate, renderCarouselSection, itemSubtitle, SUBTITLE_STYLE } from './media-templates.js';
-import { loadConfigPins, buildPinnedRow, dedupeRecentAlbums, sectionFetchWindow, homeRefreshDue, HOME_RECENT_TRACKS } from './controllers/home-content.js';
-import { getItemImage, getPlayingTrackId, fireHaptic, isContextPlaying, getPlayerStateObj, playlistSortParams, IMG_THUMB } from '../utils.js';
+import { loadConfigPins, buildPinnedRow, dedupeRecentAlbums, sectionFetchWindow, homeRefreshDue, sectionFailureText, HOME_RECENT_TRACKS } from './controllers/home-content.js';
+import { getItemImage, getPlayingTrackId, fireHaptic, isContextPlaying, getPlayerStateObj, playlistSortParams, rateLimitEnd, IMG_THUMB } from '../utils.js';
 import { playingBarsIcon } from './common/icons.js';
 
 // --- Shared snippets (lit templates) ---
@@ -47,6 +47,9 @@ class SpotifyHome extends LitElement {
         this._totals = { favorites: null, artists: null, albums: null, recent: null };
         this._fetching = { favorites: false, artists: false, albums: false, recent: false };
         this._sectionData = {}; // Stores { sectionKey: [items] }
+        // Sections whose last read failed: { sectionKey: { rateLimitedUntil } }.
+        // Plain: fetchSectionData asks for the render itself.
+        this._sectionFailures = {};
         this._expandedSections = new Set(); // Section ids toggled from carousel to grid
         this._hasLoaded = false;
         this._lastRefreshAt = 0;
@@ -264,6 +267,12 @@ class SpotifyHome extends LitElement {
         `;
     }
 
+    /** The line saying why a section has no items, if its read failed; else undefined. */
+    _failureLine(sectionId) {
+        const failure = this._sectionFailures[sectionId];
+        return failure && html`<div class="section-failure">${sectionFailureText(failure.rateLimitedUntil)}</div>`;
+    }
+
     /** A library section (recent / favorites / artists / albums) as a card carousel. */
     _carouselSection(title, sectionId, items) {
         return renderCarouselSection({
@@ -276,6 +285,7 @@ class SpotifyHome extends LitElement {
             seeAll: (e) => this._onNavigateSection(e, sectionId),
             subtitle: cardSubtitle,
             onItem: (item, type, subtitle) => this._onItemClick(item, type, subtitle),
+            emptyText: this._failureLine(sectionId),
         });
     }
 
@@ -438,7 +448,8 @@ class SpotifyHome extends LitElement {
                 if (!sd['recent']) { // Loading
                     recentContent = Array(6).fill(0).map(() => recentPillSkeleton());
                 } else if (sd['recent'].length === 0) { // Empty
-                    recentContent = 'No recent items.';
+                    const failure = this._failureLine('recent');
+                    recentContent = failure ? html`<div style="padding:20px; opacity:0.5;">${failure}</div>` : 'No recent items.';
                 } else { // Data
                     recentContent = sd['recent'].map(item => this._recentPillTemplate(item, playingId, this._isContextPlaying(item.uri)));
                 }
@@ -560,6 +571,7 @@ class SpotifyHome extends LitElement {
             return;
         }
 
+        const startedAt = Date.now();
         try {
             let data = null;
             let type = 'playlist';
@@ -595,6 +607,7 @@ class SpotifyHome extends LitElement {
 
             // data: a page ({ items, total }) or null (failed / nothing read).
             if (data) {
+                delete this._sectionFailures[sectionKey];
                 if (data.total !== undefined) this._totals[sectionKey] = data.total;
                 this._offsets[sectionKey] = (replace ? 0 : offset) + data.items.length;
 
@@ -610,16 +623,15 @@ class SpotifyHome extends LitElement {
                     [sectionKey]: [...currentItems, ...newItems]
                 };
             } else {
-                // Handle empty/error state if needed (e.g. set flag)
+                this._sectionFailures[sectionKey] = { rateLimitedUntil: rateLimitEnd(this.api, startedAt) };
                 if (offset === 0 && (!this._sectionData[sectionKey])) {
-                    // Mark as empty so we don't show skeleton forever?
-                    // We can set it to empty array explicitly if undefined
+                    // Empty, so the skeletons end; _failureLine says why.
                     this._sectionData = { ...this._sectionData, [sectionKey]: [] };
                 }
             }
         } catch (e) {
             console.error(`Error fetching ${sectionKey}: `, e);
-            // On error, if no data, set to empty to clear skeleton or show error?
+            this._sectionFailures[sectionKey] = { rateLimitedUntil: rateLimitEnd(this.api, startedAt) };
             if (!this._sectionData[sectionKey]) {
                 this._sectionData = { ...this._sectionData, [sectionKey]: [] };
             }

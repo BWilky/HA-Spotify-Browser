@@ -1,4 +1,4 @@
-import { pickImage, IMG_CARD } from '../../utils.js';
+import { pickImage, describeLoadFailure, IMG_CARD } from '../../utils.js';
 
 /**
  * Collapses a recent-tracks history list into unique albums
@@ -45,6 +45,15 @@ export function sectionFetchWindow({ replace = false, offset = 0, loaded = 0 } =
 /** True when enough time has passed since the last home refresh. */
 export function homeRefreshDue(lastRefreshAt, now = Date.now()) {
     return now - (lastRefreshAt || 0) >= HOME_REFRESH_COOLDOWN_MS;
+}
+
+/**
+ * The line an empty home section shows when its read failed, rather than
+ * "No content found.". `rateLimitedUntil`: see describeLoadFailure.
+ */
+export function sectionFailureText(rateLimitedUntil, now = Date.now()) {
+    const { title, message, rateLimited } = describeLoadFailure(rateLimitedUntil, now);
+    return rateLimited ? `${title}. ${message}` : "Couldn't load this section.";
 }
 
 /** Max buttons in the pinned row before it stops topping up with recent items. */

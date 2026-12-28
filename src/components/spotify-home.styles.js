@@ -60,6 +60,10 @@ export const homeStyles = css`
     }
     .recent-grid-layout::-webkit-scrollbar { display: none; }
 
+    /* Why a section is empty when its read failed: as wide as its text, but
+       wrapping at the screen edge (page margins and the line's own padding off). */
+    .section-failure { width: max-content; max-width: calc(100vw - 72px); white-space: normal; }
+
     .recent-pill {
         display: flex; align-items: center;
         background: var(--spf-bg-card); border-radius: 4px;

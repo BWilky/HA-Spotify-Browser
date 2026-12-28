@@ -3,7 +3,7 @@ import { LitElement, html } from "../lit.js";
 import { sharedStyles } from '../styles/shared-styles.js';
 import { contextViewStyles } from '../styles/spotify-context-view.styles.js';
 import { pageLoaders, pageInPlaylistTracks, loadMore, loadSectionMore, LOAD_FAILED, isCacheable } from './controllers/page-loaders.js';
-import { getPlayingTrackId, getCurrentTrackId, isContextPlaying, describeLoadFailure } from '../utils.js';
+import { getPlayingTrackId, getCurrentTrackId, isContextPlaying, describeLoadFailure, rateLimitEnd } from '../utils.js';
 
 // Import new sub-views
 import './views/spotify-context-list.js';
@@ -124,7 +124,10 @@ export class SpotifyContextView extends LitElement {
      * limit behind it, if any, for the message the page shows.
      */
     _commit(patch, { replace = false, cache = true, pageId = this.pageId } = {}) {
-        if (patch?.loadFailed) patch = { ...patch, rateLimitedUntil: this._rateLimitedUntil() };
+        if (patch?.loadFailed) {
+            const load = this._pendingLoad;
+            patch = { ...patch, rateLimitedUntil: load ? rateLimitEnd(this.api, load.startedAt) : null };
+        }
         if (patch) this._contextData = replace ? patch : { ...this._contextData, ...patch };
         if (!cache) return;
         // A failed page, or one with a failed rail, is never cached: a late
@@ -134,17 +137,6 @@ export class SpotifyContextView extends LitElement {
         // albums rail failed) is dropped, so the next visit reads it again.
         if (isCacheable(this._contextData)) SpotifyContextView.cacheSet(pageId, this._contextData);
         else SpotifyContextView.invalidate(pageId);
-    }
-
-    /**
-     * When the Spotify rate limit the load in flight ran into ends (ms
-     * epoch); null if it ran into none. A limit hit before this load began
-     * is not blamed: this page may have failed for a reason of its own.
-     */
-    _rateLimitedUntil() {
-        const limit = this.api?.rateLimit;
-        const load = this._pendingLoad;
-        return limit && load && limit.at >= load.startedAt ? limit.until : null;
     }
 
     /**

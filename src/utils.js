@@ -593,6 +593,19 @@ export function resolveTheme(setting, haDarkMode, search = '') {
 }
 
 /**
+ * When the Spotify rate limit that failed a read ends (ms epoch), or null if
+ * a rate limit was not the cause. A limit hit before the read began is not
+ * blamed: the read may have failed for a reason of its own.
+ * @param {{rateLimit?: {at: number, until: number}|null}|null|undefined} api  the SpotifyApi
+ * @param {number} startedAt  Date.now() when the read began
+ * @returns {number|null}
+ */
+export function rateLimitEnd(api, startedAt) {
+    const limit = api?.rateLimit;
+    return limit && limit.at >= startedAt ? limit.until : null;
+}
+
+/**
  * What a page whose main read failed shows.
  * @param {number|null} [rateLimitedUntil] ms epoch the Spotify rate limit behind
  *   the failure ends at; null/undefined when a rate limit was not the cause
