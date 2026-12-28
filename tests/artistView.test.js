@@ -1,6 +1,8 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { normalized, listeners } from './helpers/lit-env.js';
+import { definedElement } from './helpers/elements.js';
+import '../src/components/views/spotify-artist-view.js';
 import { html, nothing } from '../src/lit.js';
 import {
     renderCarouselSection, renderCardTemplate, renderCardSkeletonTemplate, ARTIST_CAROUSEL,
@@ -265,6 +267,29 @@ const TRACKS = {
     noImages: { id: 't6', name: 'Song', artists: [{ name: 'A' }], album: { name: 'Album', images: [] } },
     unsizedArt: { id: 't7', name: 'Song', artists: [{ name: 'A' }], album: { name: 'Album', images: [{ url: 'https://ha/entity_picture' }] } },
 };
+
+test('Popular tracks play from the row or cover but not the like or menu buttons', () => {
+    const view = Object.create(definedElement('spotify-artist-view').prototype);
+    const calls = [];
+    view._playback = {};
+    view._playPopularTrack = track => calls.push(`play:${track.id}`);
+    view._likes = { isLiked: () => false, toggle: id => calls.push(`like:${id}`) };
+    view.dispatchEvent = e => calls.push(`${e.type}:${e.detail.id}`);
+
+    const pill = view.renderArtistTopTrack(TRACKS.full);
+    assert.match(normalized(pill), /class="artist-top-track interactive" @click=\[fn\]/);
+    const [row, cover, like, menu] = listeners(pill);
+    row({ target: { className: 'artist-top-track' } });
+    row({ target: { className: 'track-title' } });
+    assert.deepEqual(calls, ['play:t1', 'play:t1']);
+
+    for (const handler of [cover, like, menu]) {
+        let stopped = false;
+        handler({ currentTarget: button, preventDefault() {}, stopPropagation() { stopped = true; } });
+        assert.ok(stopped, 'button click must not bubble to the row');
+    }
+    assert.deepEqual(calls, ['play:t1', 'play:t1', 'play:t1', 'like:t1', 'open-track-menu:t1']);
+});
 
 test('top-track menu: openTrackMenu sends the old payload except a thumbnail-size image', () => {
     for (const [name, track] of Object.entries(TRACKS)) {
