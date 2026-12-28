@@ -238,6 +238,26 @@ export const contextViewStyles = css`
             gap: 0 !important;
         }
     }
+
+    /* A page whose main read failed (e.g. a Spotify rate limit) */
+    .load-failed {
+        display: flex; flex-direction: column; align-items: center; justify-content: center;
+        gap: 10px; min-height: 100%; box-sizing: border-box; text-align: center;
+    }
+    .load-failed-icon {
+        display: flex; align-items: center; justify-content: center;
+        width: 64px; height: 64px; margin-bottom: 6px; border-radius: 50%;
+        background: var(--spf-bg-card-hover); color: var(--spf-text-sub);
+    }
+    .load-failed-icon svg { width: 30px; height: 30px; }
+    .load-failed-title { color: var(--spf-text-main); font-size: var(--spf-text-xl, 22px); font-weight: 700; }
+    .load-failed-message { color: var(--spf-text-sub); font-size: var(--spf-text-md, 15px); max-width: 360px; }
+    .load-failed-retry {
+        margin-top: 14px; padding: 10px 28px; border: none; border-radius: 999px; cursor: pointer;
+        background: var(--spf-inverse-bg); color: var(--spf-on-inverse);
+        font-family: inherit; font-size: var(--spf-text-base, 13.5px); font-weight: 700;
+    }
+    .load-failed-retry:active { transform: scale(0.97); }
 `;
 
 /**

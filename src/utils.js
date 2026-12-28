@@ -591,3 +591,26 @@ export function resolveTheme(setting, haDarkMode, search = '') {
     if (setting === 'auto') return haDarkMode === false ? 'light' : 'dark';
     return 'dark';
 }
+
+/**
+ * What a page whose main read failed shows.
+ * @param {number|null} [rateLimitedUntil] ms epoch the Spotify rate limit behind
+ *   the failure ends at; null/undefined when a rate limit was not the cause
+ * @param {number} [now]
+ * @returns {{title: string, message: string, rateLimited: boolean}}
+ */
+export function describeLoadFailure(rateLimitedUntil, now = Date.now()) {
+    if (rateLimitedUntil == null) {
+        return {
+            title: "Couldn't load this page",
+            message: "Spotify didn't send it back. Try again in a moment.",
+            rateLimited: false,
+        };
+    }
+    const about = (n, unit) => `about ${n} ${unit}${n === 1 ? '' : 's'}`;
+    const minutes = Math.round((rateLimitedUntil - now) / 60_000);
+    let wait = 'a moment';
+    if (minutes >= 60) wait = about(Math.round(minutes / 60), 'hour');
+    else if (minutes >= 1) wait = about(minutes, 'minute');
+    return { title: 'Spotify is limiting requests', message: `Try again in ${wait}.`, rateLimited: true };
+}

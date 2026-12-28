@@ -3,7 +3,7 @@ import { LitElement, html } from "../lit.js";
 import { sharedStyles } from '../styles/shared-styles.js';
 import { contextViewStyles } from '../styles/spotify-context-view.styles.js';
 import { pageLoaders, pageInPlaylistTracks, loadMore, loadSectionMore, LOAD_FAILED, isCacheable } from './controllers/page-loaders.js';
-import { getPlayingTrackId, getCurrentTrackId, isContextPlaying } from '../utils.js';
+import { getPlayingTrackId, getCurrentTrackId, isContextPlaying, describeLoadFailure } from '../utils.js';
 
 // Import new sub-views
 import './views/spotify-context-list.js';
@@ -77,7 +77,7 @@ export class SpotifyContextView extends LitElement {
         this._currentUserId = null;
         // Bumped by refresh(): a load started before it is superseded.
         this._loadGeneration = 0;
-        // The load in flight, if any: { generation, options, promise }.
+        // The load in flight, if any: { generation, startedAt, options, promise }.
         this._pendingLoad = null;
         // Derived-from-hass snapshot (plain fields; render binds them and
         // shouldUpdate keeps them fresh before every render pass).
@@ -92,6 +92,17 @@ export class SpotifyContextView extends LitElement {
             if (this.pageId && this.hass && this.api) {
                 this.loadPageData();
             }
+        }
+        // The failed page has no view of its own to drive the app header:
+        // clear what the loading view left there (a list page's opaque bar,
+        // titled "Loading..."). Not while hidden by the router: the header
+        // is another page's then.
+        if (changedProperties.has('_contextData') && this._contextData?.loadFailed && this.getClientRects().length > 0) {
+            this.dispatchEvent(new CustomEvent('header-scroll', {
+                detail: { alpha: 0, textAlpha: 0, title: '' },
+                bubbles: true,
+                composed: true
+            }));
         }
     }
 
@@ -109,9 +120,11 @@ export class SpotifyContextView extends LitElement {
      * The one place page data changes on behalf of a loader: merge `patch`
      * into _contextData (`replace`: make it the data) and write the static
      * cache under `pageId` (`cache: false`: show only). No patch: cache the
-     * data as it stands.
+     * data as it stands. A failure (LOAD_FAILED) is stamped with the rate
+     * limit behind it, if any, for the message the page shows.
      */
     _commit(patch, { replace = false, cache = true, pageId = this.pageId } = {}) {
+        if (patch?.loadFailed) patch = { ...patch, rateLimitedUntil: this._rateLimitedUntil() };
         if (patch) this._contextData = replace ? patch : { ...this._contextData, ...patch };
         if (!cache) return;
         // A failed page, or one with a failed rail, is never cached: a late
@@ -121,6 +134,17 @@ export class SpotifyContextView extends LitElement {
         // albums rail failed) is dropped, so the next visit reads it again.
         if (isCacheable(this._contextData)) SpotifyContextView.cacheSet(pageId, this._contextData);
         else SpotifyContextView.invalidate(pageId);
+    }
+
+    /**
+     * When the Spotify rate limit the load in flight ran into ends (ms
+     * epoch); null if it ran into none. A limit hit before this load began
+     * is not blamed: this page may have failed for a reason of its own.
+     */
+    _rateLimitedUntil() {
+        const limit = this.api?.rateLimit;
+        const load = this._pendingLoad;
+        return limit && load && limit.at >= load.startedAt ? limit.until : null;
     }
 
     /**
@@ -283,7 +307,7 @@ export class SpotifyContextView extends LitElement {
                 get lastFmApiKey() { return host.config?.integrations?.lastfm?.api_key; },
             },
         });
-        const load = this._pendingLoad = { generation: this._loadGeneration, options: ctx.options, promise: null };
+        const load = this._pendingLoad = { generation: this._loadGeneration, startedAt: Date.now(), options: ctx.options, promise: null };
         load.promise = this._runLoader(type, ctx, placeholder).finally(() => {
             if (this._pendingLoad === load) this._pendingLoad = null;
         });
@@ -311,10 +335,10 @@ export class SpotifyContextView extends LitElement {
         // Every successful loader replaces the placeholder. If it is still
         // here, the read failed (a failed call returns null): say so instead
         // of sitting on "Loading..." (which loadPageData would take for a
-        // load more under way). Not cached; refresh() or returning to the
-        // page (updateHeaderState) retries.
+        // load more under way). Not cached; "Try again" (refresh()) or
+        // returning to the page (updateHeaderState) retries.
         if (this._contextData === placeholder) {
-            this._contextData = { ...placeholder, ...LOAD_FAILED };
+            this._commit(LOAD_FAILED, { cache: false });
         }
 
         // Commits that may land at any moment start only now (see page-loaders.js).
@@ -339,10 +363,28 @@ export class SpotifyContextView extends LitElement {
         }
     }
 
+    /** The failed page: why, and a button that reads it again. */
+    _renderLoadFailed() {
+        const { title, message, rateLimited } = describeLoadFailure(this._contextData.rateLimitedUntil);
+        return html`
+            <div class="scroll-content load-failed" role="alert">
+                <div class="load-failed-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <circle cx="12" cy="12" r="9"/><path d="${rateLimited ? 'M12 7v5l3 2' : 'M12 7.5v5M12 16.5v.01'}"/>
+                    </svg>
+                </div>
+                <div class="load-failed-title">${title}</div>
+                <div class="load-failed-message">${message}</div>
+                <button class="load-failed-retry" @click=${() => this.refresh()}>Try again</button>
+            </div>
+        `;
+    }
+
     render() {
         if (!this._contextData) {
             return html`<div class="scroll-content loading"><div class="loading-spinner"></div></div>`;
         }
+        if (this._contextData.loadFailed) return this._renderLoadFailed();
 
         const type = this._contextData.type;
 

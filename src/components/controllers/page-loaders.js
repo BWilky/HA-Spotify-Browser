@@ -55,7 +55,10 @@ import { isPlaylistOwner } from '../playlist-actions.js';
 
 const LIKED_SONGS_IMAGE = 'https://t.scdn.co/images/3099b3803ad9496896c43f22fe9be8c4.png';
 
-/** What a page whose read failed shows: merged into its data, never cached. */
+/**
+ * What a page whose read failed becomes: merged into its data, never cached.
+ * The host shows it as a message with a "Try again" button.
+ */
 export const LOAD_FAILED = Object.freeze({
     isLoading: false, hasMore: false, loadFailed: true, name: "Couldn't load this page"
 });

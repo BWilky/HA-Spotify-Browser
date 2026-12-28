@@ -189,6 +189,9 @@ export class SpotifyApi {
         // Spotify account) and is rebuilt on account switch, so one account's
         // responses can never be served to another.
         this._readCache = new Map();
+        // The last Spotify rate limit a call ran into (see _noteRateLimit):
+        // { at, until } in ms epoch, or null.
+        this.rateLimit = null;
         // The latest recently-played read: { startedAt, promise } (see getRecentTracks).
         this._recentRead = null;
         this._readyScanTimer = null;
@@ -536,6 +539,20 @@ export class SpotifyApi {
         }
     }
 
+    /**
+     * Remember a Spotify rate limit (429), which SpotifyPlus reports as "Too
+     * many requests (retry-after: N seconds)". A later call that works does
+     * not clear it: Spotify can block some endpoints (get_artist, get_track)
+     * while others (search) still answer. Compare `at` with when a read began
+     * to tell whether the limit is what failed it.
+     */
+    _noteRateLimit(error) {
+        const m = /too many requests[^0-9]*retry-after:\s*(\d+)/i.exec(String(error?.message || ''));
+        if (!m) return;
+        const at = Date.now();
+        this.rateLimit = { at, until: at + Number(m[1]) * 1000 };
+    }
+
     /** One uncached SpotifyPlus call. Use fetchSpotifyPlus; this is its transport. */
     async _callSpotifyPlus(service, params = {}, expectResponse = true, logError = true, throwOnError = false) {
         if (!this.hass) return null;
@@ -621,6 +638,8 @@ export class SpotifyApi {
             return response;
 
         } catch (e) {
+            this._noteRateLimit(e);
+
             // Report major errors via callback — but ONLY for playback actions.
             // A background read (get_player_queue_info, get_*, etc.) failing
             // validation must NOT pop the "select a device" picker; that should
